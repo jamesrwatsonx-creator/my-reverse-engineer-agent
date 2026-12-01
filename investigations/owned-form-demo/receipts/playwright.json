@@ -1,0 +1,11 @@
+{
+  "tool_id": "playwright",
+  "result": "BLOCKED",
+  "missing_dependency": "Playwright Chromium browser executable",
+  "error": "BrowserType.launch: Executable doesn't exist at /home/oai/.cache/ms-playwright/chromium_headless_shell-1200/chrome-headless-shell-linux64/chrome-headless-shell",
+  "purpose": "owned fixture browser scenario",
+  "observation": {
+    "path": "investigations/owned-form-demo/evidence/observation.json",
+    "sha256": "0ba65ef4289180041547955943cf3643976e1758739a8e6593e5206eeb7c9932"
+  }
+}

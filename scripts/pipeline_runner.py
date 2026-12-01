@@ -186,6 +186,9 @@ def phase_kit(inv: Path, manifest: dict, parallel_results: dict, research: list,
 
 
 def main():
+    if sys.argv[1:] == ["--demo"]:
+        from demo_runtime import run
+        raise SystemExit(run())
     parser = argparse.ArgumentParser(description="Run the full reverse-engineering pipeline")
     parser.add_argument("--slug", required=True, help="Investigation slug")
     parser.add_argument("--target", required=True, help="Target application or URL")

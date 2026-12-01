@@ -1,0 +1,81 @@
+{
+  "category": "service request intake",
+  "primary_job": "Submit a service issue for follow-up",
+  "main_user_types": [
+    "person reporting a service issue (inferred)"
+  ],
+  "observed_capabilities": [
+    "Request form with issue field",
+    "Submission confirmation",
+    "Reject blank issue"
+  ],
+  "related_apps_and_jobs": [
+    "Service desk: triage incoming issues (inferred)",
+    "Email or messaging: arrange follow-up (inferred)"
+  ],
+  "feature_options": [
+    {
+      "feature": "Request form",
+      "rationale": "Observed form and issue field",
+      "decision": "reproduce",
+      "assumption_that_would_kill_this_in_six_months": "Users still need a standalone intake surface.",
+      "strength": "candidate",
+      "suggested_components": [],
+      "evidence": [
+        "initial"
+      ]
+    },
+    {
+      "feature": "Track request status",
+      "rationale": "Confirmation is visible but no tracking identifier is shown",
+      "decision": "invent",
+      "assumption_that_would_kill_this_in_six_months": "A meaningful share of requests require later follow-up.",
+      "strength": "candidate",
+      "suggested_components": [],
+      "evidence": [
+        "accepted"
+      ]
+    }
+  ],
+  "efficiency_improvements": [
+    {
+      "feature": "Confirmation",
+      "rationale": "Observed confirmation contains only submitted issue",
+      "decision": "improve",
+      "assumption_that_would_kill_this_in_six_months": "Submitters need a way to refer to the request after leaving the page.",
+      "strength": "candidate",
+      "suggested_components": [],
+      "existing_capability": "Submission confirmation",
+      "improvement": "Return a durable request reference if persistence is added.",
+      "evidence": [
+        "accepted"
+      ]
+    },
+    {
+      "feature": "Blank-input validation",
+      "rationale": "Required field and server rejection both observed",
+      "decision": "reproduce",
+      "assumption_that_would_kill_this_in_six_months": "An issue description remains mandatory for triage.",
+      "strength": "candidate",
+      "suggested_components": [],
+      "existing_capability": "Reject blank issue",
+      "improvement": "Retain required-field and server validation.",
+      "evidence": [
+        "initial",
+        "rejected"
+      ]
+    }
+  ],
+  "evolution": {
+    "decision_history": [],
+    "bolted_on_features": [],
+    "intentional_architecture": [],
+    "redesign_candidates": [],
+    "sources_consulted": [],
+    "note": "No historical evidence available for this new fixture."
+  },
+  "sources": [
+    "evidence/observation.json"
+  ],
+  "suggestions_are_advisory": true
+}

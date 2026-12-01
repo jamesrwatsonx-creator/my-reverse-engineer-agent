@@ -16,6 +16,8 @@ import json
 import pathlib
 import sys
 
+from observation_understanding import build_understanding_from_observation
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
@@ -52,6 +54,7 @@ def build_understanding(description: str, sources: list[str] | None = None) -> d
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--slug", required=True)
+    parser.add_argument("--observation", type=pathlib.Path, help="Captured HTML/HTTP observation JSON")
     parser.add_argument("--description", help="Short description of the target")
     parser.add_argument("--description-file", type=pathlib.Path, help="File containing the description")
     parser.add_argument("--sources", nargs="*", default=[], help="Public URLs or observation IDs")
@@ -63,7 +66,8 @@ def main() -> int:
         description = args.description or ""
         if args.description_file:
             description = args.description_file.read_text(encoding="utf-8")
-        data = build_understanding(description, args.sources)
+        data = (build_understanding_from_observation(json.loads(args.observation.read_text(encoding="utf-8")))
+                if args.observation else build_understanding(description, args.sources))
         out = case / "product_understanding.json"
         out.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"written": str(out.relative_to(ROOT)), "category": data["category"]}, indent=2))
