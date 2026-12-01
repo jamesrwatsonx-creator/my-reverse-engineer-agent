@@ -25,11 +25,13 @@ def build_understanding(description: str, sources: list[str] | None = None) -> d
     return {
         "category": "unclassified",
         "primary_job": description[:200] if description else "unknown",
+        "main_user_types": [],
         "observed_capabilities": [],
         "related_apps_and_jobs": [],
-        "adjacent_opportunities": [],
+        "feature_options": [],
+        "efficiency_improvements": [],
         "sources": sources or [],
-        "note": "Placeholder generated from description. Enrich with industry classification, related apps, and adjacent features after observation.",
+        "note": "Placeholder. Enrich after REA and gauntlet tracks: related apps, feature options, and efficiency improvements.",
     }
 
 
