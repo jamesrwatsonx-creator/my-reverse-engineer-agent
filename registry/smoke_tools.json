@@ -1,0 +1,13 @@
+{
+  "fast-check": {
+    "fixture_id": "fast-check-property-v1",
+    "fixture": "fixtures/smoke/fastcheck/example.js",
+    "inputs": ["example.js"],
+    "packages": {
+      "fast-check": {"version": "4.3.0", "license": "MIT"},
+      "pure-rand": {"version": "7.0.1", "license": "MIT"}
+    },
+    "expected": {"seed": 619, "counterexample": [2], "goodRuns": 20},
+    "license_ref": "docs/ADAPTER_CONTRACT.md#local-smoke-license-scope"
+  }
+}

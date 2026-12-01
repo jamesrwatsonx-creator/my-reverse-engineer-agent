@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "target_slug": "runtime-smoke",
+  "assessment": "ASSESSED",
+  "no_gaps_reason": null,
+  "items": [
+    {
+      "id": "fast-check",
+      "feature_id": "owned-fixtures",
+      "obligation_id": "local-property-oracle",
+      "route_id": "edge-cases",
+      "priority": "normal",
+      "limitation": "tool-coverage",
+      "allowed_scope": "Repository-owned local smoke fixture only",
+      "knowledge_status": "UNKNOWN",
+      "functional_status": "NOT_RUN",
+      "disposition": "OPEN",
+      "evidence": [],
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "PASS",
+          "purpose": "SMOKE",
+          "tool_id": "fast-check",
+          "tool_version": "4.3.0",
+          "receipt": "receipts/fast-check-qhvt6xpx/receipt.json",
+          "receipt_sha256": "d41a89ee33eff149d4d3d9e8731a8cdeadc4055f3dd7b2272cbcaa8111a936d4",
+          "finished_at": "2026-12-01T16:23:08.121425Z",
+          "residual": "Tool smoke only. Target behavior and independent functional equivalence remain untested."
+        }
+      ],
+      "acceptance": "Known broken property shrinks and corrected property passes",
+      "residual": "No target equivalence tested",
+      "reason": "Record the smoke result without asserting target functionality"
+    }
+  ]
+}

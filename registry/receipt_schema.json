@@ -1,39 +1,76 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jamesrwatsonx-creator/my-reverse-engineer-agent/registry/receipt_schema.json",
-  "title": "ToolExecutionReceipt",
-  "description": "Receipt produced by an adapter after attempting to run a catalog tool against a fixture or authorized input. Required for any functional_status PASS claim.",
+  "title": "Provider execution receipt",
   "type": "object",
+  "additionalProperties": false,
   "required": [
-    "schema_version",
-    "tool_id",
-    "tool_version",
-    "fixture_id",
-    "started_at",
-    "finished_at",
-    "exit_code",
-    "evidence_label",
-    "license_decision"
+    "schema_version", "target_slug", "gap_id", "tool_id", "tool_version",
+    "tool_commit_or_hash", "host_fingerprint", "fixture_id", "input_artifact_paths",
+    "input_hash", "output_artifact_paths", "output_hashes", "started_at", "finished_at",
+    "exit_code", "stdout_hash", "stderr_hash", "license_decision", "license_ref",
+    "authorization_ref", "evidence_label", "residual_gap", "purpose", "result"
   ],
-  "properties": {
-    "schema_version": { "type": "integer", "const": 1 },
-    "tool_id": { "type": "string" },
-    "tool_version": { "type": "string" },
-    "tool_commit_or_hash": { "type": ["string", "null"] },
-    "host_fingerprint": { "type": "string", "description": "Sanitized host identifier" },
-    "fixture_id": { "type": "string" },
-    "input_hash": { "type": ["string", "null"] },
-    "output_artifact_paths": { "type": "array", "items": { "type": "string" } },
-    "output_hashes": { "type": "array", "items": { "type": "string" } },
-    "started_at": { "type": "string", "format": "date-time" },
-    "finished_at": { "type": "string", "format": "date-time" },
-    "exit_code": { "type": "integer" },
-    "stdout_hash": { "type": ["string", "null"] },
-    "stderr_hash": { "type": ["string", "null"] },
-    "license_decision": { "enum": ["APPROVED", "DEFERRED", "REJECTED", "PENDING"] },
-    "evidence_label": { "enum": ["OBSERVED", "DOCUMENTED", "INFERRED", "UNKNOWN", "BLOCKED"] },
-    "residual_gap": { "type": ["string", "null"] },
-    "notes": { "type": ["string", "null"] }
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "paths": {
+      "type": "array", "uniqueItems": true, "minItems": 1,
+      "items": {"$ref": "#/$defs/text"}
+    }
   },
-  "additionalProperties": false
+  "properties": {
+    "schema_version": {"const": 2},
+    "target_slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "gap_id": {"$ref": "#/$defs/text"},
+    "tool_id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "tool_version": {"$ref": "#/$defs/text"},
+    "tool_commit_or_hash": {
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^(git:[a-f0-9]{40}|sha256:[a-f0-9]{64})$"}
+      ]
+    },
+    "host_fingerprint": {"type": "string", "pattern": "^[a-z0-9]+:[a-z0-9_]+$"},
+    "fixture_id": {"$ref": "#/$defs/text"},
+    "input_artifact_paths": {"$ref": "#/$defs/paths"},
+    "input_hash": {"$ref": "#/$defs/sha256"},
+    "output_artifact_paths": {"$ref": "#/$defs/paths"},
+    "output_hashes": {
+      "type": "array", "minItems": 2,
+      "items": {"$ref": "#/$defs/sha256"}
+    },
+    "started_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "finished_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "exit_code": {"type": ["integer", "null"]},
+    "stdout_hash": {"$ref": "#/$defs/sha256"},
+    "stderr_hash": {"$ref": "#/$defs/sha256"},
+    "license_decision": {"enum": ["APPROVED", "DEFERRED", "REJECTED"]},
+    "license_ref": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+    "authorization_ref": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+    "evidence_label": {"enum": ["OBSERVED", "DOCUMENTED", "INFERRED", "UNKNOWN", "BLOCKED"]},
+    "residual_gap": {"$ref": "#/$defs/text"},
+    "purpose": {"enum": ["SMOKE", "HELD_OUT_EQUIVALENCE"]},
+    "result": {"enum": ["PASS", "FAIL", "BLOCKED"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"result": {"const": "BLOCKED"}}},
+      "then": {"properties": {"exit_code": {"type": "null"}, "evidence_label": {"const": "BLOCKED"}}},
+      "else": {
+        "properties": {
+          "exit_code": {"type": "integer"},
+          "evidence_label": {"const": "OBSERVED"},
+          "license_decision": {"const": "APPROVED"},
+          "license_ref": {"$ref": "#/$defs/text"},
+          "authorization_ref": {"$ref": "#/$defs/text"},
+          "tool_version": {"not": {"const": "unknown"}},
+          "tool_commit_or_hash": {"type": "string"}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"result": {"const": "PASS"}}},
+      "then": {"properties": {"exit_code": {"const": 0}}}
+    }
+  ]
 }
