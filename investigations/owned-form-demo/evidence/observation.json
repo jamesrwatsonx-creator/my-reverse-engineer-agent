@@ -1,0 +1,91 @@
+{
+  "method": "HTTP response and HTML capture (not browser rendering)",
+  "scope": "owned loopback fixture only",
+  "initial": {
+    "method": "GET",
+    "status": 200,
+    "submitted_fields": null,
+    "html": "<!doctype html><html lang=\"en\"><title>Service request</title><h1>Submit a service request</h1><form method=\"post\" action=\"/\"><label for=\"issue\">Issue</label><input id=\"issue\" name=\"issue\" required><button type=\"submit\">Submit request</button></form><p role=\"status\">No request submitted</p></html>",
+    "forms": [
+      {
+        "method": "post",
+        "action": "/"
+      }
+    ],
+    "fields": [
+      {
+        "id": "issue",
+        "name": "issue",
+        "required": null
+      }
+    ],
+    "text": [
+      "Service request",
+      "Submit a service request",
+      "Issue",
+      "Submit request",
+      "No request submitted"
+    ]
+  },
+  "accepted": {
+    "method": "POST",
+    "status": 200,
+    "submitted_fields": {
+      "issue": "Leaking tap"
+    },
+    "html": "<!doctype html><html lang=\"en\"><title>Service request</title><h1>Submit a service request</h1><form method=\"post\" action=\"/\"><label for=\"issue\">Issue</label><input id=\"issue\" name=\"issue\" required><button type=\"submit\">Submit request</button></form><p role=\"status\">Request submitted: Leaking tap</p></html>",
+    "forms": [
+      {
+        "method": "post",
+        "action": "/"
+      }
+    ],
+    "fields": [
+      {
+        "id": "issue",
+        "name": "issue",
+        "required": null
+      }
+    ],
+    "text": [
+      "Service request",
+      "Submit a service request",
+      "Issue",
+      "Submit request",
+      "Request submitted: Leaking tap"
+    ]
+  },
+  "rejected": {
+    "method": "POST",
+    "status": 400,
+    "submitted_fields": {
+      "issue": ""
+    },
+    "html": "<!doctype html><html lang=\"en\"><title>Service request</title><h1>Submit a service request</h1><form method=\"post\" action=\"/\"><label for=\"issue\">Issue</label><input id=\"issue\" name=\"issue\" required><button type=\"submit\">Submit request</button></form><p role=\"status\">Issue is required</p></html>",
+    "forms": [
+      {
+        "method": "post",
+        "action": "/"
+      }
+    ],
+    "fields": [
+      {
+        "id": "issue",
+        "name": "issue",
+        "required": null
+      }
+    ],
+    "text": [
+      "Service request",
+      "Submit a service request",
+      "Issue",
+      "Submit request",
+      "Issue is required"
+    ]
+  },
+  "residuals": [
+    "Browser rendering not verified",
+    "Persistence and delivery not observed",
+    "No upstream REA execution or independent reconstruction"
+  ]
+}

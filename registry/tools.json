@@ -18,6 +18,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/rea",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "investigation"
       ]
     },
     {
@@ -39,6 +42,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/ghidra-reverse-engineering",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "investigation"
       ]
     },
     {
@@ -62,7 +68,10 @@
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
       ],
-      "notes": "README describes early alpha, clean-room default not OS sandbox, Claude first; Codex adapter not live verified in source. Use permitted study and independent verification; actual local interoperability NOT_RUN."
+      "notes": "README describes early alpha, clean-room default not OS sandbox, Claude first; Codex adapter not live verified in source. Use permitted study and independent verification; actual local interoperability NOT_RUN.",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "playwright",
@@ -76,7 +85,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "playwright-mcp",
@@ -90,7 +103,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation",
+        "integration"
+      ]
     },
     {
       "id": "obscura",
@@ -109,6 +126,10 @@
           "url": "https://github.com/h4ckf0r0day/obscura",
           "relationship": "verified original upstream of owner fork"
         }
+      ],
+      "role": [
+        "investigation",
+        "verification"
       ]
     },
     {
@@ -127,6 +148,9 @@
           "url": "https://github.com/superdesigndev/treg",
           "relationship": "verified original upstream of owner fork"
         }
+      ],
+      "role": [
+        "integration"
       ]
     },
     {
@@ -145,6 +169,9 @@
           "url": "https://github.com/OpenSelena/libreget",
           "relationship": "verified original upstream of owner fork"
         }
+      ],
+      "role": [
+        "investigation"
       ]
     },
     {
@@ -163,6 +190,9 @@
           "url": "https://github.com/mvanhorn/last30days-skill",
           "relationship": "verified original upstream of owner fork"
         }
+      ],
+      "role": [
+        "investigation"
       ]
     },
     {
@@ -181,6 +211,9 @@
           "url": "https://github.com/leepokai/jev-guard",
           "relationship": "verified original upstream of owner fork"
         }
+      ],
+      "role": [
+        "reference"
       ]
     },
     {
@@ -200,6 +233,9 @@
           "url": "https://github.com/browser-use/jev-ultrafast",
           "relationship": "verified original upstream of owner fork"
         }
+      ],
+      "role": [
+        "integration"
       ]
     },
     {
@@ -212,7 +248,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "rea-prompts",
@@ -230,6 +269,9 @@
           "url": "https://github.com/JoasASantos/REA-Prompts",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "reference"
       ]
     },
     {
@@ -248,6 +290,9 @@
           "url": "https://github.com/AIshihzong/awesome-reverse-engineer-anything",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "reference"
       ]
     },
     {
@@ -261,7 +306,10 @@
       "source_status": "metadata-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "quicktype",
@@ -275,7 +323,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation",
+        "reconstruction"
+      ]
     },
     {
       "id": "openapi-generator",
@@ -288,7 +340,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "schemathesis",
@@ -300,7 +355,10 @@
       "source_status": "metadata-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "wiremock",
@@ -312,7 +370,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification",
+        "reconstruction"
+      ]
     },
     {
       "id": "pact",
@@ -324,7 +386,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "composio",
@@ -344,6 +409,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/composio",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "integration"
       ]
     },
     {
@@ -358,7 +426,10 @@
       "source_status": "metadata-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "integration"
+      ]
     },
     {
       "id": "activepieces",
@@ -371,7 +442,10 @@
       "source_status": "public-source-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "integration"
+      ]
     },
     {
       "id": "airbyte",
@@ -384,7 +458,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "integration"
+      ]
     },
     {
       "id": "mcp-registry",
@@ -397,7 +474,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "n8n",
@@ -416,6 +496,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/n8n",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "integration"
       ]
     },
     {
@@ -430,7 +513,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "authlib",
@@ -443,7 +529,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction",
+        "integration"
+      ]
     },
     {
       "id": "aalpy",
@@ -457,7 +547,12 @@
       "source_status": "metadata-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation",
+        "verification",
+        "reconstruction"
+      ]
     },
     {
       "id": "learnlib",
@@ -471,7 +566,12 @@
       "source_status": "public-source-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation",
+        "verification",
+        "reconstruction"
+      ]
     },
     {
       "id": "hypothesis",
@@ -483,7 +583,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "temporal",
@@ -496,7 +599,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction",
+        "integration"
+      ]
     },
     {
       "id": "sqlglot",
@@ -509,7 +616,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "prisma",
@@ -522,7 +632,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "dbt",
@@ -534,7 +647,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "postgres",
@@ -547,7 +663,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "sdv",
@@ -560,7 +679,11 @@
       "source_status": "metadata-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification",
+        "reconstruction"
+      ]
     },
     {
       "id": "distilabel",
@@ -573,7 +696,10 @@
       "source_status": "metadata-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "argilla",
@@ -586,7 +712,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "promptfoo",
@@ -599,7 +728,10 @@
       "source_status": "metadata-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "deepeval",
@@ -612,7 +744,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "ragas",
@@ -625,7 +760,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "scikit-learn",
@@ -638,7 +776,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "optuna",
@@ -651,7 +792,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification",
+        "reconstruction"
+      ]
     },
     {
       "id": "networkx",
@@ -664,7 +809,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "neo4j",
@@ -677,7 +825,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "jadx",
@@ -690,7 +841,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "previous_url": "https://github.com/jadx/jadx"
+      "previous_url": "https://github.com/jadx/jadx",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "apktool",
@@ -702,7 +856,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "ilspy",
@@ -714,7 +871,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "appium",
@@ -726,7 +886,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "axe",
@@ -739,7 +903,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "tree-sitter",
@@ -753,7 +920,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "semgrep",
@@ -767,7 +937,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "opentelemetry",
@@ -781,7 +955,12 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification",
+        "reconstruction",
+        "integration"
+      ]
     },
     {
       "id": "browser-use",
@@ -794,7 +973,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "stagehand",
@@ -807,7 +990,11 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "livekit",
@@ -826,6 +1013,10 @@
           "url": "https://github.com/jamesrwatsonx-creator/live-Kit-agents",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "reconstruction",
+        "integration"
       ]
     },
     {
@@ -845,6 +1036,10 @@
           "url": "https://github.com/jamesrwatsonx-creator/pipecat-voice",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "reconstruction",
+        "integration"
       ]
     },
     {
@@ -863,6 +1058,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/hermes-agent",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "reconstruction"
       ]
     },
     {
@@ -881,6 +1079,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/OpenViking",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "reconstruction"
       ]
     },
     {
@@ -900,6 +1101,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/postiz-app",
           "relationship": "upstream-or-user-mirror; verify exact lineage and version before selection"
         }
+      ],
+      "role": [
+        "integration"
       ]
     },
     {
@@ -912,7 +1116,10 @@
       "source_status": "candidate-unverified",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "leanrea",
@@ -930,6 +1137,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/leanrea",
           "relationship": "user fork; verify exact revision"
         }
+      ],
+      "role": [
+        "investigation"
       ]
     },
     {
@@ -944,7 +1154,11 @@
       "source_status": "readme-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification",
+        "reference"
+      ]
     },
     {
       "id": "rea-casebook",
@@ -957,7 +1171,11 @@
       "source_status": "readme-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "rea-groundtruth",
@@ -970,7 +1188,11 @@
       "source_status": "readme-reviewed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "verification",
+        "reference"
+      ]
     },
     {
       "id": "dsh-rea",
@@ -989,6 +1211,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/dsh-rea",
           "relationship": "user fork; verify exact revision"
         }
+      ],
+      "role": [
+        "integration"
       ]
     },
     {
@@ -1007,6 +1232,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/rea-video",
           "relationship": "user fork; verify exact revision"
         }
+      ],
+      "role": [
+        "investigation"
       ]
     },
     {
@@ -1026,6 +1254,10 @@
           "url": "https://github.com/jamesrwatsonx-creator/automatisch",
           "relationship": "user fork; verify exact revision"
         }
+      ],
+      "role": [
+        "reconstruction",
+        "integration"
       ]
     },
     {
@@ -1045,6 +1277,10 @@
           "url": "https://github.com/jamesrwatsonx-creator/dograh",
           "relationship": "user fork; verify exact revision"
         }
+      ],
+      "role": [
+        "reconstruction",
+        "integration"
       ]
     },
     {
@@ -1063,6 +1299,9 @@
           "url": "https://github.com/jamesrwatsonx-creator/letta-code",
           "relationship": "user fork; verify exact revision"
         }
+      ],
+      "role": [
+        "reconstruction"
       ]
     },
     {
@@ -1082,6 +1321,10 @@
           "url": "https://github.com/jamesrwatsonx-creator/ghidra-mcp",
           "relationship": "owner-profile alternative; verify lineage before selecting"
         }
+      ],
+      "role": [
+        "investigation",
+        "integration"
       ]
     },
     {
@@ -1101,6 +1344,10 @@
           "url": "https://github.com/jamesrwatsonx-creator/ida-pro-mcp",
           "relationship": "owner-profile alternative; verify lineage before selecting"
         }
+      ],
+      "role": [
+        "investigation",
+        "integration"
       ]
     },
     {
@@ -1113,7 +1360,11 @@
       "source_status": "source-index-listed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reconstruction",
+        "reference"
+      ]
     },
     {
       "id": "rea-python",
@@ -1126,7 +1377,10 @@
       "source_status": "source-index-listed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "integration"
+      ]
     },
     {
       "id": "rea-case-index",
@@ -1138,7 +1392,10 @@
       "source_status": "source-index-listed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "awesome-reverse-engineering",
@@ -1150,7 +1407,10 @@
       "source_status": "source-index-listed",
       "runtime_status": "NOT_RUN",
       "pin": null,
-      "license_review": "PENDING"
+      "license_review": "PENDING",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "replit",
@@ -1173,6 +1433,10 @@
           "url": "https://replit.com/changelog",
           "relationship": "release updates"
         }
+      ],
+      "role": [
+        "verification",
+        "reconstruction"
       ]
     },
     {
@@ -1192,6 +1456,10 @@
           "url": "https://github.com/jamesrwatsonx-creator/blender-agent-sdk",
           "relationship": "owner mirror; verify lineage"
         }
+      ],
+      "role": [
+        "reconstruction",
+        "integration"
       ]
     },
     {
@@ -1206,7 +1474,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "reported_license": "NOASSERTION"
+      "reported_license": "NOASSERTION",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "kaitai",
@@ -1222,10 +1494,19 @@
       "purpose": "Declarative binary format grammar and generated parsers",
       "notes": "Umbrella repository, compiler and runtime required",
       "source_status": "docs-and-metadata-reviewed",
-      "runtime_status": "NOT_RUN",
-      "pin": null,
-      "license_review": "PENDING",
-      "reported_license": null
+      "runtime_status": "SMOKE_PASSED",
+      "pin": "0.11.0",
+      "license_review": "APPROVED",
+      "reported_license": null,
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/kaitai-uw_w9ugj/receipt.json",
+        "sha256": "dde94b0c9aa88652477560d05422fd689a2ed1107a03eca2f4f7805a9448e3d6"
+      },
+      "promoted_at": "2026-12-01T16:28:02.978624Z",
+      "role": [
+        "investigation",
+        "reconstruction"
+      ]
     },
     {
       "id": "pm4py",
@@ -1236,10 +1517,19 @@
       "purpose": "Process discovery and conformance on authorized event logs",
       "notes": "Closed-source commercial use needs separate license assessment",
       "source_status": "docs-and-metadata-reviewed",
-      "runtime_status": "NOT_RUN",
-      "pin": null,
-      "license_review": "PENDING",
-      "reported_license": "AGPL-3.0"
+      "runtime_status": "SMOKE_PASSED",
+      "pin": "2.7.19.1",
+      "license_review": "APPROVED",
+      "reported_license": "AGPL-3.0",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/pm4py-znrmy5v5/receipt.json",
+        "sha256": "d47a0458b47cfde6c6fafa699c9e1bc6da18b1ed02e716fa819fbcb34f8656a7"
+      },
+      "promoted_at": "2026-12-01T16:28:03.154152Z",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "fast-check",
@@ -1250,10 +1540,18 @@
       "purpose": "Property and model-based tests for JS/TS, shrinking counterexamples",
       "notes": "Verify Node/test runner and plugin compatibility",
       "source_status": "docs-and-metadata-reviewed",
-      "runtime_status": "NOT_RUN",
-      "pin": null,
-      "license_review": "PENDING",
-      "reported_license": "MIT"
+      "runtime_status": "SMOKE_PASSED",
+      "pin": "4.3.0",
+      "license_review": "APPROVED",
+      "reported_license": "MIT",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/fast-check-e464vw23/receipt.json",
+        "sha256": "811ae3826cd4cefe2dd66bbfd25ea170a7bba06ef7cb31a2e7f3a7b420aadf24"
+      },
+      "promoted_at": "2026-12-01T16:28:02.849812Z",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "k6",
@@ -1271,7 +1569,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "reported_license": "AGPL-3.0"
+      "reported_license": "AGPL-3.0",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "locust",
@@ -1289,7 +1590,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "reported_license": "MIT"
+      "reported_license": "MIT",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "testcontainers",
@@ -1303,7 +1607,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "reported_license": "Apache-2.0"
+      "reported_license": "Apache-2.0",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "z3",
@@ -1314,10 +1621,18 @@
       "purpose": "Constraint satisfiability and counterexamples for independently specified rules",
       "notes": "README states MIT; verify bundled redistributables and actual solver package",
       "source_status": "docs-and-metadata-reviewed",
-      "runtime_status": "NOT_RUN",
-      "pin": null,
-      "license_review": "PENDING",
-      "reported_license": "NOASSERTION"
+      "runtime_status": "SMOKE_PASSED",
+      "pin": "4.15.4.0",
+      "license_review": "APPROVED",
+      "reported_license": "NOASSERTION",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/z3-7rohgmg1/receipt.json",
+        "sha256": "2023875d7fd04a0fc2f33b01f2787658ae4d06103e5687236ff4590fa7148510"
+      },
+      "promoted_at": "2026-12-01T16:28:03.066198Z",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "tlaplus",
@@ -1331,7 +1646,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "reported_license": "MIT"
+      "reported_license": "MIT",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "openrewrite",
@@ -1350,7 +1668,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "reported_license": "Apache-2.0"
+      "reported_license": "Apache-2.0",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "kaitai-compiler",
@@ -1369,7 +1690,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "reported_license": "GPL-3.0"
+      "reported_license": "GPL-3.0",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "kaitai-formats",
@@ -1388,7 +1712,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "reported_license": null
+      "reported_license": null,
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "angr",
@@ -1404,7 +1731,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "triton",
@@ -1420,7 +1751,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "qiling",
@@ -1436,7 +1771,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "unicorn",
@@ -1452,7 +1791,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "rz-ghidra",
@@ -1468,7 +1811,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "webcrack",
@@ -1483,7 +1829,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "js-deobfuscator",
@@ -1498,7 +1847,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "blackboxprotobuf",
@@ -1514,7 +1866,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "reconstruction"
+      ]
     },
     {
       "id": "pbtk",
@@ -1530,7 +1886,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "wireshark",
@@ -1546,7 +1905,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "ipsw",
@@ -1560,7 +1922,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "ipsw-py",
@@ -1574,7 +1939,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "integration"
+      ]
     },
     {
       "id": "ipsw-skill",
@@ -1588,7 +1957,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "panda",
@@ -1602,7 +1974,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "rr",
@@ -1616,7 +1992,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "qbdi",
@@ -1630,7 +2010,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "libvmi",
@@ -1644,7 +2027,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "hyperdbg",
@@ -1658,7 +2044,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "firecracker",
@@ -1672,7 +2061,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "bubblewrap",
@@ -1686,7 +2078,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "nsjail",
@@ -1700,7 +2095,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "qemu",
@@ -1714,7 +2112,12 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "verification",
+        "reconstruction"
+      ]
     },
     {
       "id": "d810-ng",
@@ -1728,7 +2131,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "renderdoc",
@@ -1743,7 +2149,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "spirv-tools",
@@ -1758,7 +2167,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "verification"
+      ]
     },
     {
       "id": "spirv-cross",
@@ -1773,7 +2185,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "reconstruction"
+      ]
     },
     {
       "id": "directx-shader-compiler",
@@ -1788,7 +2204,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "netron",
@@ -1804,7 +2223,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation"
+      ]
     },
     {
       "id": "onnx",
@@ -1820,7 +2242,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "verification"
+      ]
     },
     {
       "id": "onnxruntime",
@@ -1836,7 +2262,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "verification",
+        "reconstruction"
+      ]
     },
     {
       "id": "litert",
@@ -1852,7 +2282,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "coremltools",
@@ -1868,7 +2301,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "reconstruction"
+      ]
     },
     {
       "id": "aioquic",
@@ -1883,7 +2320,12 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "verification",
+        "reconstruction",
+        "integration"
+      ]
     },
     {
       "id": "aiortc",
@@ -1898,7 +2340,12 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "verification",
+        "reconstruction",
+        "integration"
+      ]
     },
     {
       "id": "eventsource-parser",
@@ -1913,7 +2360,12 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "reconstruction",
+        "integration"
+      ]
     },
     {
       "id": "automatalib",
@@ -1928,7 +2380,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "renode",
@@ -1941,7 +2396,12 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "verification",
+        "reconstruction"
+      ]
     },
     {
       "id": "littlefs",
@@ -1954,7 +2414,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "ollama",
@@ -1967,7 +2430,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "vllm",
@@ -1980,7 +2446,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "reconstruction"
+      ]
     },
     {
       "id": "ghydramcp",
@@ -1994,7 +2463,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "integration"
+      ]
     },
     {
       "id": "pyghidra-mcp",
@@ -2008,7 +2481,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "integration"
+      ]
     },
     {
       "id": "jadx-mcp",
@@ -2021,7 +2498,11 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Verify source, host, license, installed version and fixture before use."
+      "notes": "Verify source, host, license, installed version and fixture before use.",
+      "role": [
+        "investigation",
+        "integration"
+      ]
     },
     {
       "id": "awesome-ai-re",
@@ -2032,7 +2513,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "ecapture-reference",
@@ -2043,7 +2527,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "fritap-reference",
@@ -2054,7 +2541,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "scyllahide-reference",
@@ -2065,7 +2555,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "frida-dexdump-reference",
@@ -2076,7 +2569,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "drakvuf-reference",
@@ -2087,7 +2583,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "libmicrovmi-reference",
@@ -2098,7 +2597,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "hvmi-reference",
@@ -2109,7 +2611,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "vtil2-reference",
@@ -2120,7 +2625,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "triton-symbolic-reference",
@@ -2131,7 +2639,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "ghidra-alternative-reference",
@@ -2142,7 +2653,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "ghidra-headless-reference",
@@ -2153,7 +2667,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "mobile-skills-reference",
@@ -2164,7 +2681,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "x64dbg-mcp-reference",
@@ -2175,7 +2695,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "frida-mcp-reference",
@@ -2186,7 +2709,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "tenrec-reference",
@@ -2197,7 +2723,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "ida-instances-reference",
@@ -2208,7 +2737,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     },
     {
       "id": "agent-escape-bench-reference",
@@ -2219,7 +2751,10 @@
       "runtime_status": "NOT_RUN",
       "pin": null,
       "license_review": "PENDING",
-      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows."
+      "notes": "Reference-only; excluded from runtime selection and gap routes; no secret extraction, protection bypass or stealth workflows.",
+      "role": [
+        "reference"
+      ]
     }
   ]
 }

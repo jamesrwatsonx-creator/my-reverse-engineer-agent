@@ -16,7 +16,7 @@ Read docs/GAP_ENGINE.md, docs/GAP_TOOL_RECIPES.md and registry/gap_routes.json. 
 - One canonical target = one stable folder under `investigations/<slug>/`; never mix unrelated targets.
 - Update the existing folder for follow-ups; don't create a duplicate just because the session or agent changed.
 - Prioritize a high-level functional and competitive overview, then drill into demonstrable behavior and architecture.
-- Use the exact labels **OBSERVED**, **DOCUMENTED**, **INFERRED**, and **UNKNOWN** for significant claims. Add source, date, method and confidence.
+- Use the exact labels **OBSERVED**, **DOCUMENTED**, **INFERRED**, **UNKNOWN**, and **BLOCKED** for significant claims. Add source, date, method and confidence.
 - A frontend observation cannot prove which backend, model, framework, database, algorithm or prompt is used.
 - Do not invent feature behavior, architecture, API contracts, prices, screenshots or test results.
 - Compare observed capability with proposed clean-room implementation, not copied proprietary artifacts.
@@ -73,3 +73,9 @@ New knowledge challenges existing intelligence; it never automatically overwrite
 
 ## Advanced analysis gate
 Read docs/ADVANCED_ANALYSIS.md before selecting providers. Prefer current upstream native Evidence, limits, formats and reconstruction evaluators. Use limitation-specific fallback_policy in gap plans. Reference-only entries with empty kinds cannot be selected. Stop restricted lanes; use independent models and held-out validation. No auto-install or unverified host execution.
+
+## Runtime Verification Status
+
+Fast-check, Kaitai, Z3 and PM4Py have reviewed local `SMOKE_PASSED` receipts. Other providers remain `NOT_RUN`. See docs/RUNTIME_STATUS.md for exact pins and receipts.
+
+Keep `provider_execution_allowed` false in the pure planner. Use docs/ADAPTER_CONTRACT.md to run a selected adapter after explicit fixture authorization, version, freshness and license checks. Append the receipt and its digest to the canonical gap attempt. Run the gap audit at handoff. A smoke PASS covers tool invocation and preserves both gap status axes. A scoped `VERIFIED_ALTERNATIVE` needs a held-out receipt and evidence and may leave knowledge UNKNOWN. Runtime promotion records a candidate in LEARNING_DELTA and keeps the existing independent review, regression and transfer gates.

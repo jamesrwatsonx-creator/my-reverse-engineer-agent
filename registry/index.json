@@ -20,6 +20,19 @@
         "a2a",
         "business-agents"
       ]
+    },
+    {
+      "slug": "runtime-smoke",
+      "name": "Owned provider smoke fixtures",
+      "type": "synthetic-fixture",
+      "url": null,
+      "status": "ACTIVE",
+      "last_reviewed": "2026-12-01",
+      "summary": "Local provider smoke receipts and unresolved functional verification scope.",
+      "tags": [
+        "runtime",
+        "smoke-fixtures"
+      ]
     }
   ]
 }

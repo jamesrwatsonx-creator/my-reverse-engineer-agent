@@ -1,0 +1,5 @@
+case:concept:name,concept:name,time:timestamp
+case-1,Start,2026-01-01T00:00:00Z
+case-1,Finish,2026-01-01T00:00:01Z
+case-2,Start,2026-01-01T00:00:02Z
+case-2,Finish,2026-01-01T00:00:03Z

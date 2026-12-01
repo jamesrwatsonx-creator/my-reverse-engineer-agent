@@ -24,3 +24,16 @@ Mandatory all-resource refresh: follow docs/RESOURCE_FRESHNESS.md at every inves
 After reconnaissance and owner scope, follow docs/GAP_ENGINE.md and GAP_TOOL_RECIPES.md. Populate GAP_REGISTER.json with scoped obligations and explicit gap classes; run gap_engine.py plan --slug <target>, choose verified tools by evidence and gap, record attempts/fixtures/results/residuals, run audit at handoff and route reusable lessons through LEARNING_DELTA. Do not use irrelevant or unauthorized tools. No arbitrary fidelity percentage.
 
 When a provider fails, inspect typed limits and retained Evidence; classify the gap and follow fallback_policy in the gap plan. Compare verified alternatives on authorized fixtures, stop restricted lanes, and independently model observable outcomes when original internals are unavailable. Record actual selection and results in attempts, not merely a catalog reference. See ADVANCED_ANALYSIS.md.
+
+## Receipt-producing runtime
+
+1. During preflight, use the gap planner to identify candidate methods. Review freshness, version, license and the permitted fixture before choosing a provider.
+2. Run an adapter on its explicitly approved owned fixture. Keep the receipt, artifacts, and gap attempt in the canonical case. Record blocked launches and failed oracles under their true result.
+3. Review a successful receipt with `scripts/promote_tool.py --review` for scoped catalog promotion and a learning candidate. Run `scripts/orchestrate.py --slug <target>` for a rebuild kit or supply an explicit approval reference for selected smoke runs.
+4. During verification, attach evidence and a valid held-out receipt from the independent comparator before recording functional PASS. Track knowledge and residual uncertainty separately. Use the gap and learning audits before the reviewed handoff.
+
+Fast-check, Kaitai, Z3 and PM4Py have passing smoke receipts. See the [adapter contract](ADAPTER_CONTRACT.md) and [Runtime Verification Status](RUNTIME_STATUS.md).
+
+## Parallel product understanding
+
+Full REA-style observation runs without restriction. In parallel, a lightweight product-understanding pass (see PRODUCT_UNDERSTANDING.md) classifies the industry and primary user job from the target’s public presentation and observation results, then emits candidate adjacent features. This does not filter or delay the REA path. The output is written to investigations/<slug>/product_understanding.json and included in the rebuild kit when present.

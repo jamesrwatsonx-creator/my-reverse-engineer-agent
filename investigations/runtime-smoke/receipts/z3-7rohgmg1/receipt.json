@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "target_slug": "runtime-smoke",
+  "gap_id": "z3",
+  "tool_id": "z3",
+  "tool_version": "4.15.4.0",
+  "tool_commit_or_hash": "sha256:7835b3e407d65649d7b5c4f0190d336ba54f6844d0aeae3d445a98bdf3d463f3",
+  "host_fingerprint": "linux:x86_64",
+  "input_hash": "e7cee2fb5adb1f09427796e3eb1ddfdb080179a3c5b58a81420d0de47ced3150",
+  "fixture_id": "z3-v1",
+  "input_artifact_paths": [
+    "inputs/check.py",
+    "inputs/sat.smt2",
+    "inputs/unsat.smt2"
+  ],
+  "output_artifact_paths": [
+    "stdout.log",
+    "stderr.log",
+    "provider.json",
+    "result.json"
+  ],
+  "output_hashes": [
+    "269ef18d838f692ef328f244318a8ab8d87c105df6287ab8ad67ed608e4b4951",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "784a2ba38ebf5b77da3bc88bec9239903ff1bb8a973f43c713a0a861658db6a2",
+    "824daecffa72f2f3dbc2383c76f6e8ebf96f3b41da72db3c9b558472f995487c"
+  ],
+  "started_at": "2026-12-01T16:26:57.585434Z",
+  "finished_at": "2026-12-01T16:26:57.810342Z",
+  "exit_code": 0,
+  "stdout_hash": "269ef18d838f692ef328f244318a8ab8d87c105df6287ab8ad67ed608e4b4951",
+  "stderr_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "license_decision": "APPROVED",
+  "license_ref": "docs/ADAPTER_CONTRACT.md#local-smoke-license-scope",
+  "authorization_ref": "owner-request-runtime-adapters",
+  "evidence_label": "OBSERVED",
+  "residual_gap": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+  "purpose": "SMOKE",
+  "result": "PASS"
+}

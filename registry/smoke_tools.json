@@ -1,0 +1,120 @@
+{
+  "fast-check": {
+    "fixture_id": "fast-check-property-v1",
+    "fixture": "fixtures/smoke/fastcheck/example.js",
+    "inputs": [
+      "example.js"
+    ],
+    "packages": {
+      "fast-check": {
+        "version": "4.3.0",
+        "license": "MIT"
+      },
+      "pure-rand": {
+        "version": "7.0.1",
+        "license": "MIT"
+      }
+    },
+    "expected": {
+      "seed": 619,
+      "counterexample": [
+        2
+      ],
+      "goodRuns": 20
+    },
+    "license_ref": "docs/ADAPTER_CONTRACT.md#local-smoke-license-scope",
+    "version": "4.3.0",
+    "adapter": "fastcheck_adapter.py",
+    "node": true
+  },
+  "kaitai": {
+    "version": "0.11.0",
+    "adapter": "kaitai_adapter.py",
+    "node": true,
+    "fixture_id": "kaitai-v1",
+    "fixture": "fixtures/smoke/kaitai/check.js",
+    "inputs": [
+      "check.js",
+      "example.ksy",
+      "sample.bin"
+    ],
+    "packages": {
+      "kaitai-struct-compiler": {
+        "version": "0.11.0",
+        "license": "GPL-3.0-or-later"
+      },
+      "kaitai-struct": {
+        "version": "0.11.0",
+        "license": "Apache-2.0"
+      },
+      "yaml": {
+        "version": "2.8.1",
+        "license": "ISC"
+      }
+    },
+    "expected": {
+      "parser": "SmokeExample",
+      "version": 7,
+      "rejectedWrongMagic": true
+    },
+    "license_ref": "docs/ADAPTER_CONTRACT.md#local-smoke-license-scope"
+  },
+  "z3": {
+    "version": "4.15.4.0",
+    "adapter": "z3_adapter.py",
+    "node": false,
+    "fixture_id": "z3-v1",
+    "fixture": "fixtures/smoke/z3/check.py",
+    "inputs": [
+      "check.py",
+      "sat.smt2",
+      "unsat.smt2"
+    ],
+    "packages": {
+      "z3-solver": {
+        "version": "4.15.4.0",
+        "license": "MIT License"
+      }
+    },
+    "expected": {
+      "answers": [
+        "sat",
+        "unsat"
+      ]
+    },
+    "license_ref": "docs/ADAPTER_CONTRACT.md#local-smoke-license-scope"
+  },
+  "pm4py": {
+    "version": "2.7.19.1",
+    "adapter": "pm4py_adapter.py",
+    "node": false,
+    "fixture_id": "pm4py-v1",
+    "fixture": "fixtures/smoke/pm4py/check.py",
+    "inputs": [
+      "check.py",
+      "events.csv"
+    ],
+    "packages": {
+      "pm4py": {
+        "version": "2.7.19.1",
+        "license": "AGPL 3.0"
+      }
+    },
+    "expected": {
+      "edges": [
+        [
+          "Start",
+          "Finish",
+          2
+        ]
+      ],
+      "starts": {
+        "Start": 2
+      },
+      "ends": {
+        "Finish": 2
+      }
+    },
+    "license_ref": "docs/ADAPTER_CONTRACT.md#local-smoke-license-scope"
+  }
+}

@@ -532,6 +532,16 @@
       "method": "Static module inventory and ordinary debugger/replay in approved lab",
       "acceptance": "Expected events and cleanup",
       "boundary": "Authorized fixtures only; no secret extraction, access-control/DRM/anti-cheat bypass or stealth. Record unsupported coverage. Verify host, license and isolation."
+    },
+    {
+      "id": "adjacent-features",
+      "description": "Industry and user-job view that surfaces useful adjacent capabilities. Runs in parallel with REA observation; does not restrict it.",
+      "tools": [
+        "rea",
+        "playwright",
+        "mitmproxy"
+      ],
+      "advisory": true
     }
   ]
 }

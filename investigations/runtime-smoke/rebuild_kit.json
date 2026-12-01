@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "target_slug": "runtime-smoke",
+  "recovered_pieces": [],
+  "recommended_alternatives": [
+    {
+      "gap_id": "fast-check",
+      "tool_id": "fast-check",
+      "url": "https://github.com/dubzzz/fast-check",
+      "version": "4.3.0",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/fast-check-e464vw23/receipt.json",
+        "sha256": "811ae3826cd4cefe2dd66bbfd25ea170a7bba06ef7cb31a2e7f3a7b420aadf24"
+      },
+      "scope": "Candidate for independent reconstruction. Review target compatibility and license separately."
+    },
+    {
+      "gap_id": "fast-check",
+      "tool_id": "z3",
+      "url": "https://github.com/Z3Prover/z3",
+      "version": "4.15.4.0",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/z3-7rohgmg1/receipt.json",
+        "sha256": "2023875d7fd04a0fc2f33b01f2787658ae4d06103e5687236ff4590fa7148510"
+      },
+      "scope": "Candidate for independent reconstruction. Review target compatibility and license separately."
+    },
+    {
+      "gap_id": "kaitai",
+      "tool_id": "kaitai",
+      "url": "https://github.com/kaitai-io/kaitai_struct",
+      "version": "0.11.0",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/kaitai-uw_w9ugj/receipt.json",
+        "sha256": "dde94b0c9aa88652477560d05422fd689a2ed1107a03eca2f4f7805a9448e3d6"
+      },
+      "scope": "Candidate for independent reconstruction. Review target compatibility and license separately."
+    },
+    {
+      "gap_id": "z3",
+      "tool_id": "z3",
+      "url": "https://github.com/Z3Prover/z3",
+      "version": "4.15.4.0",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/z3-7rohgmg1/receipt.json",
+        "sha256": "2023875d7fd04a0fc2f33b01f2787658ae4d06103e5687236ff4590fa7148510"
+      },
+      "scope": "Candidate for independent reconstruction. Review target compatibility and license separately."
+    },
+    {
+      "gap_id": "z3",
+      "tool_id": "fast-check",
+      "url": "https://github.com/dubzzz/fast-check",
+      "version": "4.3.0",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/fast-check-e464vw23/receipt.json",
+        "sha256": "811ae3826cd4cefe2dd66bbfd25ea170a7bba06ef7cb31a2e7f3a7b420aadf24"
+      },
+      "scope": "Candidate for independent reconstruction. Review target compatibility and license separately."
+    },
+    {
+      "gap_id": "pm4py",
+      "tool_id": "pm4py",
+      "url": "https://github.com/process-intelligence-solutions/pm4py",
+      "version": "2.7.19.1",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/pm4py-znrmy5v5/receipt.json",
+        "sha256": "d47a0458b47cfde6c6fafa699c9e1bc6da18b1ed02e716fa819fbcb34f8656a7"
+      },
+      "scope": "Candidate for independent reconstruction. Review target compatibility and license separately."
+    }
+  ],
+  "wiring_notes": {
+    "openrouter": "Use an approved OpenRouter model route behind a separate adapter if inference is required. Record the model pin, data scope, budget and response receipts before use.",
+    "apis": "Implement versioned contracts against owned mocks or approved sandboxes. Retain normal and failure scenarios and held-out comparisons.",
+    "agent_skills": "Expose only the scoped adapter commands and receipt outputs. Gate execution, validate tool and fixture pins, and retain the evidence references in the case."
+  },
+  "residual_unknowns": [
+    {
+      "gap_id": "fast-check",
+      "feature_id": "owned-fixtures",
+      "obligation_id": "local-property-oracle",
+      "scope": "Repository-owned local smoke fixture only",
+      "knowledge_status": "UNKNOWN",
+      "functional_status": "NOT_RUN",
+      "disposition": "OPEN",
+      "residual": "No target equivalence tested"
+    },
+    {
+      "gap_id": "kaitai",
+      "feature_id": "owned-fixtures",
+      "obligation_id": "local-kaitai-oracle",
+      "scope": "Repository-owned local smoke fixture only",
+      "knowledge_status": "UNKNOWN",
+      "functional_status": "NOT_RUN",
+      "disposition": "OPEN",
+      "residual": "No target equivalence tested"
+    },
+    {
+      "gap_id": "z3",
+      "feature_id": "owned-fixtures",
+      "obligation_id": "local-z3-oracle",
+      "scope": "Repository-owned local smoke fixture only",
+      "knowledge_status": "UNKNOWN",
+      "functional_status": "NOT_RUN",
+      "disposition": "OPEN",
+      "residual": "No target equivalence tested"
+    },
+    {
+      "gap_id": "pm4py",
+      "feature_id": "owned-fixtures",
+      "obligation_id": "local-pm4py-oracle",
+      "scope": "Repository-owned local smoke fixture only",
+      "knowledge_status": "UNKNOWN",
+      "functional_status": "NOT_RUN",
+      "disposition": "OPEN",
+      "residual": "No target equivalence tested"
+    }
+  ],
+  "execution": [
+    {
+      "gap_id": "fast-check",
+      "route_id": "edge-cases",
+      "tool_id": "fast-check",
+      "result": "PASS",
+      "reason": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+      "receipt": {
+        "path": "investigations/runtime-smoke/receipts/fast-check-lr68srih/receipt.json",
+        "sha256": "a115cf30b87929e602b36c728689109f8ef30992690963521645cdf662185601"
+      }
+    },
+    {
+      "gap_id": "kaitai",
+      "route_id": "binary-format",
+      "tool_id": "kaitai",
+      "result": "PASS",
+      "reason": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+      "receipt": {
+        "path": "investigations/runtime-smoke/receipts/kaitai-a7560w_n/receipt.json",
+        "sha256": "3b28019bd8043606ae40222be62f7e2803d16a9d756aeca5b299a71bc25826de"
+      }
+    },
+    {
+      "gap_id": "z3",
+      "route_id": "business-logic",
+      "tool_id": "z3",
+      "result": "PASS",
+      "reason": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+      "receipt": {
+        "path": "investigations/runtime-smoke/receipts/z3-0gtcmt4q/receipt.json",
+        "sha256": "572a5a40f043995ae44ca9d30e5e7b8d275f0e2317a35e61f5f7601dcd14d69e"
+      }
+    },
+    {
+      "gap_id": "pm4py",
+      "route_id": "async-workflow",
+      "tool_id": "pm4py",
+      "result": "PASS",
+      "reason": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+      "receipt": {
+        "path": "investigations/runtime-smoke/receipts/pm4py-icz8x8w8/receipt.json",
+        "sha256": "dd99a006195e03539cda51584f7e09203d601270ac7cd4693813f444ac7a9b94"
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "path": "investigations/runtime-smoke/receipts/fast-check-lr68srih/receipt.json",
+      "sha256": "a115cf30b87929e602b36c728689109f8ef30992690963521645cdf662185601"
+    },
+    {
+      "path": "investigations/runtime-smoke/receipts/kaitai-a7560w_n/receipt.json",
+      "sha256": "3b28019bd8043606ae40222be62f7e2803d16a9d756aeca5b299a71bc25826de"
+    },
+    {
+      "path": "investigations/runtime-smoke/receipts/z3-0gtcmt4q/receipt.json",
+      "sha256": "572a5a40f043995ae44ca9d30e5e7b8d275f0e2317a35e61f5f7601dcd14d69e"
+    },
+    {
+      "path": "investigations/runtime-smoke/receipts/pm4py-icz8x8w8/receipt.json",
+      "sha256": "dd99a006195e03539cda51584f7e09203d601270ac7cd4693813f444ac7a9b94"
+    }
+  ],
+  "audit": {
+    "valid": true,
+    "errors": [],
+    "unresolved": [
+      {
+        "id": "fast-check",
+        "priority": "normal",
+        "knowledge_status": "UNKNOWN",
+        "functional_status": "NOT_RUN",
+        "disposition": "OPEN"
+      },
+      {
+        "id": "kaitai",
+        "priority": "normal",
+        "knowledge_status": "UNKNOWN",
+        "functional_status": "NOT_RUN",
+        "disposition": "OPEN"
+      },
+      {
+        "id": "z3",
+        "priority": "normal",
+        "knowledge_status": "UNKNOWN",
+        "functional_status": "NOT_RUN",
+        "disposition": "OPEN"
+      },
+      {
+        "id": "pm4py",
+        "priority": "normal",
+        "knowledge_status": "UNKNOWN",
+        "functional_status": "NOT_RUN",
+        "disposition": "OPEN"
+      }
+    ],
+    "gap_count": 4,
+    "structural_only": true,
+    "functional_equivalence_certified": false
+  }
+}

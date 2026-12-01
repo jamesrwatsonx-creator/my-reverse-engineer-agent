@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "target_slug": "runtime-smoke",
+  "gap_id": "fast-check",
+  "tool_id": "fast-check",
+  "tool_version": "4.3.0",
+  "tool_commit_or_hash": "sha256:1746fa19e4f6369101c74b0fd8ad179f5fdeb9d58b61377b95e54fe054b813fd",
+  "host_fingerprint": "linux:x86_64",
+  "input_hash": "3335790895152434c81d4dfa6f09697ad243c21f6b7874f4bd29e1289eae2d79",
+  "fixture_id": "fast-check-property-v1",
+  "input_artifact_paths": [
+    "inputs/example.js"
+  ],
+  "output_artifact_paths": [
+    "stdout.log",
+    "stderr.log",
+    "provider.json",
+    "result.json"
+  ],
+  "output_hashes": [
+    "8e225208e3f390197d978f8ed570a9bb03a242923a610e2c0a59a6834a459ad5",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ad0cfc82918f4f267037a63ad9b2c71e77b178c621c9f6b087cc0e3feb299575",
+    "87073df04fb3f074e5f170c3f38fa83f85d924a63d8c9e4af48844061d49c64a"
+  ],
+  "started_at": "2026-12-01T16:26:59.435297Z",
+  "finished_at": "2026-12-01T16:26:59.629137Z",
+  "exit_code": 0,
+  "stdout_hash": "8e225208e3f390197d978f8ed570a9bb03a242923a610e2c0a59a6834a459ad5",
+  "stderr_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "license_decision": "APPROVED",
+  "license_ref": "docs/ADAPTER_CONTRACT.md#local-smoke-license-scope",
+  "authorization_ref": "owner-request-runtime-adapters",
+  "evidence_label": "OBSERVED",
+  "residual_gap": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+  "purpose": "SMOKE",
+  "result": "PASS"
+}

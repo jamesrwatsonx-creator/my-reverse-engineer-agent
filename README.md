@@ -1,43 +1,25 @@
-# My Reverse Engineer Agent — universal investigation and reconstruction workbench
-One cumulative evidence-grounded system for applications, websites, APIs, extensions, desktop/mobile software, agents, repositories and other software. Claude Code and Codex use the same contract. REA is one provider, not the entire system.
+# My Reverse Engineer Agent
 
-## Start here
-1. [AGENTS.md](AGENTS.md) — authoritative instructions; first perform the [upstream freshness review](docs/UPSTREAM_REVIEW.md) and [Replit assessment](docs/REPLIT.md).
-2. [Workflow](docs/WORKFLOW.md), [intake](docs/INTAKE.md), [target playbooks](docs/TARGET_PLAYBOOKS.md).
-3. [Gap closure](docs/GAP_CLOSURE.md), [toolchain](docs/TOOLCHAIN.md), [searchable candidate catalog](registry/tools.json).
-4. [Fidelity and handoff](docs/FIDELITY_AND_HANDOFF.md), [cumulative learning](docs/LEARNING.md), [reference projects](docs/REFERENCE_PROJECTS.md), [status](docs/STATUS.md).
+A reverse-engineering and reconstruction workbench. Observe an application as fully as authorized, without filtering observation through product assumptions; in parallel recover what it is for, who uses it, and what else would make it more useful. REA is one provider, not the entire system. Rebuild decisions are advisory until reviewed.
 
-## ChatGPT → coding agent
-Tell ChatGPT: "Go to my reverse engineer agent repo and prepare to investigate [target]." It reads the universal contract, assesses the public target, asks only missing essentials (0–3 questions), prepares/updates the canonical investigation folder, records owner scope and generates LAUNCH.md. Open this repo in Claude Code or Codex and paste the target launch prompt. The agent executes the appropriate gated workflow. Build independently only when authorized.
+## Run the owned demo
 
-Python 3.10+ (stdlib):
-```sh
-python scripts/workbench.py prepare --slug example --name Example --target https://example.com --kind web --mode selected --goal "Reproduce selected workflow"
-python scripts/workbench.py plan --kind web
-python scripts/workbench.py preflight --kind web
-python scripts/workbench.py validate --slug example
-python -m unittest discover -s tests -v
-```
-Preparation does not access target or install/run external providers. Existing investigations remain intact. This is an execution scaffold, not a completed integrated runtime; selected providers require real host verification.
-
-## Developmental learning and production transfer
-Read [comparative evaluation](docs/COMPARATIVE_EVALUATION.md), [learning lifecycle](docs/LEARNING.md), [two-repository transfer](docs/TRANSFER_PROTOCOL.md), [ChatGPT project workflow](docs/CHATGPT_PROJECT.md). Every target retains interview, baseline context, decisions, receipts, learning deltas and handoff manifest. The shared knowledge index stores reviewed capability variants, methods, compatibility and negative results; never treats folder count as intelligence.
+From the repository root, with Python 3.10+:
 
 ```sh
-python scripts/intelligence.py search --query "webhook retry"
-python scripts/intelligence.py audit --slug example
-python scripts/intelligence.py compare --file path/to/comparison.json
-python scripts/intelligence.py review --slug example --id candidate-id --reviewer reviewer-id --decision validated --reason "Independent fixture reproduced" --receipt investigations/example/review.md
-python scripts/intelligence.py verify-package --slug example
+python scripts/demo_runtime.py
 ```
-Review is an explicit local index update, not autonomous certification. Run it only after an actual separate review; the script checks record shape, local artifact references and comparison eligibility, not truth or human identity. No global default is changed by the CLI.
 
-## Resource coverage and challenge principle
-[Resource audit](docs/RESOURCE_AUDIT.md) tracks prior-project sources, fork/upstream relationships, benchmark challengers and reference case discovery. [Tool registry](registry/tools.json) distinguishes candidates from verified runtime providers. The central learning principle is to challenge existing knowledge with new evidence, preserve conditional alternatives and change defaults only after review and regression.
+No installation or external access is required for the HTTP fallback. The command starts an ephemeral loopback service-request form, captures real GET and POST responses, runs an evidence-fed product-understanding track alongside observation, attempts Playwright, and writes a hash-linked rebuild kit. A missing browser is recorded as BLOCKED; HTTP checks may still pass. The demo exit code reflects HTTP failures or browser FAIL, not a missing optional browser.
 
-[All-resource freshness protocol](docs/RESOURCE_FRESHNESS.md) and [initial source baseline](registry/source_baseline.json): refresh entire catalog, original upstreams and useful owner repositories at each investigation, review deltas and keep installed pins separate. Use `python scripts/resource_refresh.py --output report.json` with authenticated GitHub CLI; read-only metadata/release/compare collection, not automatic installation.
+See [demo evidence](investigations/owned-form-demo/evidence/observation.json), [product understanding](investigations/owned-form-demo/product_understanding.json), [adapter receipt](investigations/owned-form-demo/receipts/playwright.json) and [rebuild kit](investigations/owned-form-demo/rebuild_kit.json).
 
-[Universal Gap Closure Engine](docs/GAP_ENGINE.md), [tool recipes](docs/GAP_TOOL_RECIPES.md), and [gap routing registry](registry/gap_routes.json) connect target observations to testable evidence and independent reconstruction. `python scripts/gap_engine.py plan --slug <target>` and `python scripts/gap_engine.py audit --slug <target>` operate on target GAP_REGISTER.json. Explicitly classify gaps before planning; no tool installs or target access by this utility.
+## Operational today versus planned
 
-## Advanced fallback architecture
-[Advanced analysis](docs/ADVANCED_ANALYSIS.md) records upstream compatibility, specialized routes and provider acceptance. Catalog 152 entries (including reference-only leads); 33 gap routes. Planner emits limitation-sensitive fallback steps; external provider execution and verification remain separate.
+- Operational: bounded owned form demo, HTML/HTTP observation, evidence-derived advisory classification and decisions, Playwright launch attempt, artifact hashes and handoff. Existing gap planner, orchestrator and separately qualified provider smoke fixtures remain available.
+- Not demonstrated: full REA execution, general target support, browser rendering when Chromium is absent, full historical/evolution research, independent functional equivalence or automated execution of the full catalog. The demo receipt is not a catalog-promotion receipt. The older general pipeline remains experimental.
+- Registry roles distinguish investigation, verification, reconstruction, integration and reference; role labels do not establish runtime readiness.
+
+## Next steps
+
+[Workflow](docs/WORKFLOW.md) and [Product understanding](docs/PRODUCT_UNDERSTANDING.md) govern this path. For general investigations see [agent instructions](AGENTS.md), [tool registry](registry/tools.json), [gap routes](registry/gap_routes.json), and [runtime status](docs/RUNTIME_STATUS.md). Existing documentation is retained. Build only after owner authorization.

@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "target_slug": "runtime-smoke",
+  "gap_id": "pm4py",
+  "tool_id": "pm4py",
+  "tool_version": "2.7.19.1",
+  "tool_commit_or_hash": "sha256:87b1f6d3d1a12702b81d40758d65b705d3bf044af6c2e1e061a73bb1584b3bd8",
+  "host_fingerprint": "linux:x86_64",
+  "input_hash": "ffd440eee4ef1f84acf7c14d54c4527a58346cfec23030c77fbf049682cfd90b",
+  "fixture_id": "pm4py-v1",
+  "input_artifact_paths": [
+    "inputs/check.py",
+    "inputs/events.csv"
+  ],
+  "output_artifact_paths": [
+    "stdout.log",
+    "stderr.log",
+    "provider.json",
+    "result.json"
+  ],
+  "output_hashes": [
+    "8afe5b39286eded3f70d79e12e3fa1a8556535f03004c1c34cbbf824a2a49efe",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "f27be9e2456d5317f70e010f5d2c87aecfb35c935d5b81dbe5548c3501fb394f",
+    "15b72e50269ed13d61ebd949162c0441258bff120a6e378f307fc2c782c29cfc"
+  ],
+  "started_at": "2026-12-01T16:29:02.016377Z",
+  "finished_at": "2026-12-01T16:29:03.428400Z",
+  "exit_code": 0,
+  "stdout_hash": "8afe5b39286eded3f70d79e12e3fa1a8556535f03004c1c34cbbf824a2a49efe",
+  "stderr_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "license_decision": "APPROVED",
+  "license_ref": "docs/ADAPTER_CONTRACT.md#local-smoke-license-scope",
+  "authorization_ref": "owner-request-runtime-adapters",
+  "evidence_label": "OBSERVED",
+  "residual_gap": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+  "purpose": "SMOKE",
+  "result": "PASS"
+}

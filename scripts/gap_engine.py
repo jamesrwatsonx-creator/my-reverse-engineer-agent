@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic local gap planner and structural handoff audit. No external tool execution."""
 import argparse, json, pathlib, re, sys
+from receipts import verify_attempt, verify_equivalence
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 KNOWLEDGE={"DOCUMENTED","OBSERVED","INFERRED","UNKNOWN","BLOCKED"}
 FUNCTION={"NOT_RUN","PASS","FAIL","BLOCKED","DEFERRED"}
@@ -41,7 +42,7 @@ def plan(register,routes,tools):
         out.append({"gap_id":x.get("id"),"feature_id":x.get("feature_id"),"obligation_id":x.get("obligation_id"),"route_id":r["id"],"priority":x.get("priority"),"limitation":x.get("limitation"),"allowed_scope":x.get("allowed_scope"),"candidate_tools":[{"id":t,"url":tools[t]["url"],"status":tools[t]["runtime_status"]} for t in r["tools"]],"required_input":r["input"],"method":r["method"],"acceptance":r["acceptance"],"boundary":r["boundary"],"fallback_policy":fallback_policy(x),"execution_note":"Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."})
     return {"target_slug":register.get("target_slug"),"assessment":register.get("assessment"),"plans":out,"target_accessed":False,"tools_executed":False}
 def nonempty(x): return isinstance(x,str) and bool(x.strip())
-def audit(register,routes,slug=None):
+def audit(register,routes,slug=None,*,root=ROOT):
     errors=[]; unresolved=[]; seen=set()
     if register.get("schema_version")!=1: errors.append("Unsupported schema")
     if slug and register.get("target_slug")!=slug: errors.append("Target slug mismatch")
@@ -68,7 +69,23 @@ def audit(register,routes,slug=None):
         e=x.get("evidence") or []; a=x.get("attempts") or []
         f=x.get("functional_status"); k=x.get("knowledge_status"); d=x.get("disposition")
         if k in {"DOCUMENTED","OBSERVED"} and not e: errors.append(prefix+"Direct knowledge requires evidence references")
-        if f=="PASS" and (not e or not any(isinstance(v,dict) and v.get("result")=="PASS" and nonempty(v.get("receipt")) for v in a)): errors.append(prefix+"Functional PASS requires evidence and pass receipt")
+        equivalence_pass = False
+        for attempt in a if isinstance(a, list) else []:
+            if not isinstance(attempt, dict) or attempt.get("result") != "PASS":
+                continue
+            try:
+                target = slug or register.get("target_slug")
+                case = case_path(root, target)
+                if case.is_symlink() or case.parent.is_symlink():
+                    raise ValueError("Unsafe investigation path")
+                receipt = verify_attempt(case, attempt, target, i)
+                if receipt["purpose"] == "HELD_OUT_EQUIVALENCE":
+                    verify_equivalence(receipt, x)
+                    equivalence_pass = True
+            except (OSError, ValueError, TypeError) as exc:
+                errors.append(prefix + "Invalid PASS receipt: " + str(exc))
+        if f == "PASS" and (not e or not equivalence_pass):
+            errors.append(prefix + "Functional PASS requires evidence and a valid held-out equivalence receipt")
         if d=="RESOLVED" and f!="PASS" and k not in {"DOCUMENTED","OBSERVED"}: errors.append(prefix+"Resolved requires scoped functional pass or direct knowledge")
         if d=="RESOLVED" and f in {"FAIL","BLOCKED","DEFERRED"}: errors.append(prefix+"Failed or blocked functionality cannot be resolved")
         if f!="PASS" or k in {"UNKNOWN","BLOCKED","INFERRED"}: unresolved.append({"id":i,"priority":x.get("priority"),"knowledge_status":k,"functional_status":f,"disposition":d})

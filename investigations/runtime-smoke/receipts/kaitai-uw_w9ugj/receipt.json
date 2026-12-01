@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "target_slug": "runtime-smoke",
+  "gap_id": "kaitai",
+  "tool_id": "kaitai",
+  "tool_version": "0.11.0",
+  "tool_commit_or_hash": "sha256:9d967f8b2b2bba3bdb2539ce107eb33c9cbd84c68a6f3c63dbf6fc508cb585c9",
+  "host_fingerprint": "linux:x86_64",
+  "input_hash": "14bc7f8aee9f17f2d3ec9e8f3a71affa69d50f726e48275bf0d551eab28a9bb1",
+  "fixture_id": "kaitai-v1",
+  "input_artifact_paths": [
+    "inputs/check.js",
+    "inputs/example.ksy",
+    "inputs/sample.bin"
+  ],
+  "output_artifact_paths": [
+    "stdout.log",
+    "stderr.log",
+    "provider.json",
+    "result.json"
+  ],
+  "output_hashes": [
+    "ef92c6b9632e5586537cb0ddd9e0fe36ce4be9af3884ed70ac628d2531859b0a",
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "e06c9a5d6942e9ffbb1f8c0e2907b30fadd4506cf6daa20af9ac843b42934b97",
+    "ead7b979d46abd972eb5b8d08b1fcec2d4b7968afbbfb99c64d08ee255ee9958"
+  ],
+  "started_at": "2026-12-01T16:26:56.881884Z",
+  "finished_at": "2026-12-01T16:26:57.474041Z",
+  "exit_code": 0,
+  "stdout_hash": "ef92c6b9632e5586537cb0ddd9e0fe36ce4be9af3884ed70ac628d2531859b0a",
+  "stderr_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "license_decision": "APPROVED",
+  "license_ref": "docs/ADAPTER_CONTRACT.md#local-smoke-license-scope",
+  "authorization_ref": "owner-request-runtime-adapters",
+  "evidence_label": "OBSERVED",
+  "residual_gap": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+  "purpose": "SMOKE",
+  "result": "PASS"
+}

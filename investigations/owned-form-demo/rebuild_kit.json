@@ -1,0 +1,30 @@
+{
+  "target_slug": "owned-form-demo",
+  "observation": {
+    "path": "investigations/owned-form-demo/evidence/observation.json",
+    "sha256": "0ba65ef4289180041547955943cf3643976e1758739a8e6593e5206eeb7c9932"
+  },
+  "product_understanding": {
+    "path": "investigations/owned-form-demo/product_understanding.json",
+    "sha256": "733a11541ddc636a67f0e27301b9998b8b4267ed556f3acc5e6375398ec5520d"
+  },
+  "receipts": [
+    {
+      "path": "investigations/owned-form-demo/receipts/playwright.json",
+      "sha256": "d18cb290e8114135cc8dc8820912d4f295b5b1326142b823c4fce6bad4c6bec3"
+    }
+  ],
+  "http_checks": {
+    "initial_form": true,
+    "accepted": true,
+    "rejected": true
+  },
+  "browser_result": "BLOCKED",
+  "residual_unknowns": [
+    "Browser rendering not verified",
+    "Persistence and delivery not observed",
+    "No upstream REA execution or independent reconstruction"
+  ],
+  "functional_equivalence_certified": false,
+  "review_gate": "human_required_before_build_phase"
+}
