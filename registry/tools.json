@@ -1222,10 +1222,15 @@
       "purpose": "Declarative binary format grammar and generated parsers",
       "notes": "Umbrella repository, compiler and runtime required",
       "source_status": "docs-and-metadata-reviewed",
-      "runtime_status": "NOT_RUN",
-      "pin": null,
-      "license_review": "PENDING",
-      "reported_license": null
+      "runtime_status": "SMOKE_PASSED",
+      "pin": "0.11.0",
+      "license_review": "APPROVED",
+      "reported_license": null,
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/kaitai-uw_w9ugj/receipt.json",
+        "sha256": "dde94b0c9aa88652477560d05422fd689a2ed1107a03eca2f4f7805a9448e3d6"
+      },
+      "promoted_at": "2026-12-01T16:28:02.978624Z"
     },
     {
       "id": "pm4py",
@@ -1236,10 +1241,15 @@
       "purpose": "Process discovery and conformance on authorized event logs",
       "notes": "Closed-source commercial use needs separate license assessment",
       "source_status": "docs-and-metadata-reviewed",
-      "runtime_status": "NOT_RUN",
-      "pin": null,
-      "license_review": "PENDING",
-      "reported_license": "AGPL-3.0"
+      "runtime_status": "SMOKE_PASSED",
+      "pin": "2.7.19.1",
+      "license_review": "APPROVED",
+      "reported_license": "AGPL-3.0",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/pm4py-znrmy5v5/receipt.json",
+        "sha256": "d47a0458b47cfde6c6fafa699c9e1bc6da18b1ed02e716fa819fbcb34f8656a7"
+      },
+      "promoted_at": "2026-12-01T16:28:03.154152Z"
     },
     {
       "id": "fast-check",
@@ -1250,10 +1260,15 @@
       "purpose": "Property and model-based tests for JS/TS, shrinking counterexamples",
       "notes": "Verify Node/test runner and plugin compatibility",
       "source_status": "docs-and-metadata-reviewed",
-      "runtime_status": "NOT_RUN",
-      "pin": null,
-      "license_review": "PENDING",
-      "reported_license": "MIT"
+      "runtime_status": "SMOKE_PASSED",
+      "pin": "4.3.0",
+      "license_review": "APPROVED",
+      "reported_license": "MIT",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/fast-check-e464vw23/receipt.json",
+        "sha256": "811ae3826cd4cefe2dd66bbfd25ea170a7bba06ef7cb31a2e7f3a7b420aadf24"
+      },
+      "promoted_at": "2026-12-01T16:28:02.849812Z"
     },
     {
       "id": "k6",
@@ -1314,10 +1329,15 @@
       "purpose": "Constraint satisfiability and counterexamples for independently specified rules",
       "notes": "README states MIT; verify bundled redistributables and actual solver package",
       "source_status": "docs-and-metadata-reviewed",
-      "runtime_status": "NOT_RUN",
-      "pin": null,
-      "license_review": "PENDING",
-      "reported_license": "NOASSERTION"
+      "runtime_status": "SMOKE_PASSED",
+      "pin": "4.15.4.0",
+      "license_review": "APPROVED",
+      "reported_license": "NOASSERTION",
+      "smoke_receipt": {
+        "path": "investigations/runtime-smoke/receipts/z3-7rohgmg1/receipt.json",
+        "sha256": "2023875d7fd04a0fc2f33b01f2787658ae4d06103e5687236ff4590fa7148510"
+      },
+      "promoted_at": "2026-12-01T16:28:03.066198Z"
     },
     {
       "id": "tlaplus",

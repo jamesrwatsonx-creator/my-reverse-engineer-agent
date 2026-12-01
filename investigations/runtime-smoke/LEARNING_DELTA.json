@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "target_slug": "runtime-smoke",
+  "assessment": "ASSESSED",
+  "no_change_reason": null,
+  "items": [
+    {
+      "id": "smoke-811ae3826cd4cefe2dd6",
+      "capability_id": "fast-check-smoke",
+      "kind": "METHOD",
+      "proposer": "runtime-promote-tool",
+      "status": "CANDIDATE",
+      "summary": "fast-check 4.3.0 returned PASS on the owned smoke fixture.",
+      "context": "fast-check-property-v1 on linux:x86_64",
+      "limitations": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+      "evidence": [
+        {
+          "path": "investigations/runtime-smoke/receipts/fast-check-e464vw23/receipt.json",
+          "sha256": "811ae3826cd4cefe2dd66bbfd25ea170a7bba06ef7cb31a2e7f3a7b420aadf24"
+        }
+      ],
+      "fixture_receipt": {
+        "path": "investigations/runtime-smoke/receipts/fast-check-e464vw23/receipt.json",
+        "sha256": "811ae3826cd4cefe2dd66bbfd25ea170a7bba06ef7cb31a2e7f3a7b420aadf24"
+      },
+      "fixture_result": "PASS",
+      "license_review": "PASS",
+      "privacy_review": "PASS"
+    },
+    {
+      "id": "smoke-dde94b0c9aa886524775",
+      "capability_id": "kaitai-smoke",
+      "kind": "METHOD",
+      "proposer": "runtime-promote-tool",
+      "status": "CANDIDATE",
+      "summary": "kaitai 0.11.0 returned PASS on the owned smoke fixture.",
+      "context": "kaitai-v1 on linux:x86_64",
+      "limitations": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+      "evidence": [
+        {
+          "path": "investigations/runtime-smoke/receipts/kaitai-uw_w9ugj/receipt.json",
+          "sha256": "dde94b0c9aa88652477560d05422fd689a2ed1107a03eca2f4f7805a9448e3d6"
+        }
+      ],
+      "fixture_receipt": {
+        "path": "investigations/runtime-smoke/receipts/kaitai-uw_w9ugj/receipt.json",
+        "sha256": "dde94b0c9aa88652477560d05422fd689a2ed1107a03eca2f4f7805a9448e3d6"
+      },
+      "fixture_result": "PASS",
+      "license_review": "PASS",
+      "privacy_review": "PASS"
+    },
+    {
+      "id": "smoke-2023875d7fd04a0fc2f3",
+      "capability_id": "z3-smoke",
+      "kind": "METHOD",
+      "proposer": "runtime-promote-tool",
+      "status": "CANDIDATE",
+      "summary": "z3 4.15.4.0 returned PASS on the owned smoke fixture.",
+      "context": "z3-v1 on linux:x86_64",
+      "limitations": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+      "evidence": [
+        {
+          "path": "investigations/runtime-smoke/receipts/z3-7rohgmg1/receipt.json",
+          "sha256": "2023875d7fd04a0fc2f33b01f2787658ae4d06103e5687236ff4590fa7148510"
+        }
+      ],
+      "fixture_receipt": {
+        "path": "investigations/runtime-smoke/receipts/z3-7rohgmg1/receipt.json",
+        "sha256": "2023875d7fd04a0fc2f33b01f2787658ae4d06103e5687236ff4590fa7148510"
+      },
+      "fixture_result": "PASS",
+      "license_review": "PASS",
+      "privacy_review": "PASS"
+    },
+    {
+      "id": "smoke-d47a0458b47cfde6c6fa",
+      "capability_id": "pm4py-smoke",
+      "kind": "METHOD",
+      "proposer": "runtime-promote-tool",
+      "status": "CANDIDATE",
+      "summary": "pm4py 2.7.19.1 returned PASS on the owned smoke fixture.",
+      "context": "pm4py-v1 on linux:x86_64",
+      "limitations": "Tool smoke only. Target behavior and independent functional equivalence remain untested.",
+      "evidence": [
+        {
+          "path": "investigations/runtime-smoke/receipts/pm4py-znrmy5v5/receipt.json",
+          "sha256": "d47a0458b47cfde6c6fafa699c9e1bc6da18b1ed02e716fa819fbcb34f8656a7"
+        }
+      ],
+      "fixture_receipt": {
+        "path": "investigations/runtime-smoke/receipts/pm4py-znrmy5v5/receipt.json",
+        "sha256": "d47a0458b47cfde6c6fafa699c9e1bc6da18b1ed02e716fa819fbcb34f8656a7"
+      },
+      "fixture_result": "PASS",
+      "license_review": "PASS",
+      "privacy_review": "PASS"
+    }
+  ]
+}
