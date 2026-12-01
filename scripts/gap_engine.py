@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic local gap planner and structural handoff audit. No external tool execution."""
 import argparse, json, pathlib, re, sys
-from receipts import verify_attempt
+from receipts import verify_attempt, verify_equivalence
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 KNOWLEDGE={"DOCUMENTED","OBSERVED","INFERRED","UNKNOWN","BLOCKED"}
 FUNCTION={"NOT_RUN","PASS","FAIL","BLOCKED","DEFERRED"}
@@ -79,7 +79,9 @@ def audit(register,routes,slug=None,*,root=ROOT):
                 if case.is_symlink() or case.parent.is_symlink():
                     raise ValueError("Unsafe investigation path")
                 receipt = verify_attempt(case, attempt, target, i)
-                equivalence_pass |= receipt["purpose"] == "HELD_OUT_EQUIVALENCE"
+                if receipt["purpose"] == "HELD_OUT_EQUIVALENCE":
+                    verify_equivalence(receipt, x)
+                    equivalence_pass = True
             except (OSError, ValueError, TypeError) as exc:
                 errors.append(prefix + "Invalid PASS receipt: " + str(exc))
         if f == "PASS" and (not e or not equivalence_pass):

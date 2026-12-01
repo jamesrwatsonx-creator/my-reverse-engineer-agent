@@ -108,7 +108,8 @@ def promote(receipt_path, *, reviewed, root=ROOT):
             if row["runtime_status"] == "NOT_RUN":
                 row["runtime_status"] = "SMOKE_PASSED"
             if row.get("smoke_receipt") != reference:
-                row.update(smoke_receipt=reference, promoted_at=utc_now(), pin=spec["version"], license_review="APPROVED")
+                row.update(smoke_receipt=reference, promoted_at=utc_now())
+            row.update(pin=spec["version"], license_review="APPROVED")
             row.pop("runtime_blocker", None)
         else:
             row["runtime_blocker"] = {"reason": receipt["residual_gap"], "receipt": reference}

@@ -42,6 +42,10 @@ class GapEngineTests(unittest.TestCase):
             "license_decision": "APPROVED", "license_ref": "fixture-license", "authorization_ref": "fixture-only",
             "evidence_label": "OBSERVED", "residual_gap": "Original remains unknown", "purpose": purpose, "result": "PASS",
         }
+        if purpose == "HELD_OUT_EQUIVALENCE":
+            gap = self.sample()["items"][0]
+            rec.update(obligation_id=gap["obligation_id"], acceptance_sha256=r.digest(gap["acceptance"].encode()),
+                       comparison_artifact_path="result.json")
         path = case / "receipt.json"
         r.write_json(path, rec)
         return {"result": "PASS", "receipt": "receipt.json", "receipt_sha256": r.file_hash(path)}
@@ -53,6 +57,13 @@ class GapEngineTests(unittest.TestCase):
             a = g.audit(x, self.routes, "demo", root=root)
         self.assertTrue(a["valid"]);self.assertFalse(a["functional_equivalence_certified"])
         self.assertEqual(a["unresolved"][0]["knowledge_status"],"UNKNOWN")
+    def test_changed_acceptance_invalidates_held_out_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = pathlib.Path(temp)
+            x = self.sample()
+            x["items"][0]["attempts"] = [self.valid_attempt(root / "investigations/demo")]
+            x["items"][0]["acceptance"] = "Different acceptance criteria"
+            self.assertFalse(g.audit(x, self.routes, "demo", root=root)["valid"])
     def test_missing_receipt(self):
         x = self.sample()
         x["items"][0]["functional_status"] = "NOT_RUN"

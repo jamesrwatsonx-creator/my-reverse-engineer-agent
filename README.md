@@ -10,7 +10,7 @@ One cumulative evidence-grounded system for applications, websites, APIs, extens
 ## ChatGPT → coding agent
 Tell ChatGPT: "Go to my reverse engineer agent repo and prepare to investigate [target]." It reads the universal contract, assesses the public target, asks only missing essentials (0–3 questions), prepares/updates the canonical investigation folder, records owner scope and generates LAUNCH.md. Open this repo in Claude Code or Codex and paste the target launch prompt. The agent executes the appropriate gated workflow. Build independently only when authorized.
 
-Python 3.10+ (stdlib):
+Python 3.10+ (planning uses the standard library):
 ```sh
 python scripts/workbench.py prepare --slug example --name Example --target https://example.com --kind web --mode selected --goal "Reproduce selected workflow"
 python scripts/workbench.py plan --kind web
@@ -18,7 +18,7 @@ python scripts/workbench.py preflight --kind web
 python scripts/workbench.py validate --slug example
 python -m unittest discover -s tests -v
 ```
-Preparation does not access target or install/run external providers. Existing investigations remain intact. This is an execution scaffold, not a completed integrated runtime; selected providers require real host verification.
+Preparation does not access target or install/run external providers. Existing investigations remain intact. Selected providers have a gated local smoke runtime. Install receipt validation dependencies with `python -m pip install -r requirements-runtime.txt` before running the tests or validating receipts. See [runtime verification status](docs/RUNTIME_STATUS.md).
 
 ## Developmental learning and production transfer
 Read [comparative evaluation](docs/COMPARATIVE_EVALUATION.md), [learning lifecycle](docs/LEARNING.md), [two-repository transfer](docs/TRANSFER_PROTOCOL.md), [ChatGPT project workflow](docs/CHATGPT_PROJECT.md). Every target retains interview, baseline context, decisions, receipts, learning deltas and handoff manifest. The shared knowledge index stores reviewed capability variants, methods, compatibility and negative results; never treats folder count as intelligence.

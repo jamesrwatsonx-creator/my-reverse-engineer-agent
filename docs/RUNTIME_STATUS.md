@@ -1,21 +1,23 @@
 # Runtime Verification Status
 
-As of the introduction of the adapter scaffolding on branch `runtime-adapters`:
+The 2026-12-01 Linux smoke runs exercised these four catalog providers. The catalog references the reviewed receipts used for promotion. The rebuild kit records a separate four-provider orchestration run with a passing audit.
 
-| Tool | runtime_status | Notes |
-|------|----------------|-------|
-| kaitai | NOT_RUN | Adapter + smoke fixture added; requires kaitai-struct-compiler |
-| fast-check | NOT_RUN | Adapter + smoke fixture added; requires Node.js + fast-check |
-| z3 | NOT_RUN | Adapter stub; requires Z3 Python bindings or binary |
-| pm4py | NOT_RUN | Adapter stub; requires Python package |
-| daikon | NOT_RUN | Requires Java + instrumentation; fixture deferred |
-| k6 / locust | NOT_RUN | Local-only fixtures; never hit external targets |
-| All others | NOT_RUN | Planning-only until adapter + receipt exist |
+| Catalog tool | Status | Observed fixture result and receipt |
+|---|---|---|
+| fast-check 4.3.0 | `SMOKE_PASSED` | Shrunk the broken property to input 2 and passed 20 runs of the corrected property. [Receipt](../investigations/runtime-smoke/receipts/fast-check-e464vw23/receipt.json) |
+| Kaitai 0.11.0 | `SMOKE_PASSED` | Compiled and invoked a parser, decoded version 7, and rejected wrong magic. [Receipt](../investigations/runtime-smoke/receipts/kaitai-uw_w9ugj/receipt.json) |
+| Z3 4.15.4.0 | `SMOKE_PASSED` | Returned `sat` and `unsat` for two known constraints. [Receipt](../investigations/runtime-smoke/receipts/z3-7rohgmg1/receipt.json) |
+| PM4Py 2.7.19.1 | `SMOKE_PASSED` | Discovered the two expected Start-to-Finish transitions. [Receipt](../investigations/runtime-smoke/receipts/pm4py-znrmy5v5/receipt.json) |
 
-The local gap engine remains a planner. Real execution and receipts come only from the adapters in `adapters/`.
+Daikon, k6, Locust, OpenRewrite, and TLA+ have owned fixtures and remain `NOT_RUN` in the catalog along with every other entry, including REA. The separately cataloged `kaitai-compiler` remains `NOT_RUN`. The Kaitai receipt covers the integrated compiler and JavaScript runtime under `kaitai`. [Fixture setup](../fixtures/smoke/README.md) · [Rebuild kit](../investigations/runtime-smoke/rebuild_kit.json)
 
-Next operator command after installing a tool:
-```bash
-python adapters/kaitai_adapter.py --fixture fixtures/smoke/kaitai/example.ksy --gap-id smoke-1 --output-dir /tmp/receipts
-python scripts/promote_tool.py --receipt /tmp/receipts/receipt.json --review
+From the repository root, verify fast-check after reviewing the fixture and authorizing a local run.
+
+```sh
+python -m pip install -r requirements-runtime.txt
+npm install --prefix /tmp/rea-fast-check --ignore-scripts fast-check@4.3.0 pure-rand@7.0.1
+python adapters/fastcheck_adapter.py --slug runtime-smoke --gap-id fast-check --fixture fixtures/smoke/fastcheck/example.js --node-modules /tmp/rea-fast-check/node_modules --approval-ref local-owned-smoke
+python scripts/gap_engine.py audit --slug runtime-smoke
 ```
+
+Use the emitted receipt path for a new promotion review. See the adapter contract for the other pins and the orchestrator command. [Adapter contract](ADAPTER_CONTRACT.md)

@@ -12,7 +12,7 @@ import tempfile
 from importlib.metadata import PackageNotFoundError, distribution
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
-from gap_engine import case_path
+from gap_engine import case_path, load_routes
 from receipts import (
     ROOT, artifact_manifest, file_hash, manifest_hash, read_json, receipt_validator, utc_now,
     verify_receipt, write_json, write_lock,
@@ -118,6 +118,9 @@ def run(tool_id, command, args, *, root=ROOT):
             raise Blocked("An explicit approval reference for the owned fixture is required")
         if gap.get("limitation") == "restricted":
             raise Blocked("Restricted gap requires a separately scoped independent fixture lane")
+        routes, _ = load_routes(root)
+        if tool_id not in routes.get(gap.get("route_id"), {}).get("tools", []):
+            raise Blocked("Provider is outside the registered gap route")
         argv, dependencies = command(spec, args, run_dir)
         version = spec["version"]
         tool_hash = "sha256:" + manifest_hash(dependencies)

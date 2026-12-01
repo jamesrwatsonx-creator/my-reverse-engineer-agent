@@ -39,8 +39,8 @@
       "type": "array", "minItems": 2,
       "items": {"$ref": "#/$defs/sha256"}
     },
-    "started_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
-    "finished_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "started_at": {"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$"},
+    "finished_at": {"type": "string", "format": "date-time", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}([.][0-9]+)?Z$"},
     "exit_code": {"type": ["integer", "null"]},
     "stdout_hash": {"$ref": "#/$defs/sha256"},
     "stderr_hash": {"$ref": "#/$defs/sha256"},
@@ -50,6 +50,9 @@
     "evidence_label": {"enum": ["OBSERVED", "DOCUMENTED", "INFERRED", "UNKNOWN", "BLOCKED"]},
     "residual_gap": {"$ref": "#/$defs/text"},
     "purpose": {"enum": ["SMOKE", "HELD_OUT_EQUIVALENCE"]},
+    "obligation_id": {"$ref": "#/$defs/text"},
+    "acceptance_sha256": {"$ref": "#/$defs/sha256"},
+    "comparison_artifact_path": {"$ref": "#/$defs/text"},
     "result": {"enum": ["PASS", "FAIL", "BLOCKED"]}
   },
   "allOf": [
@@ -67,6 +70,10 @@
           "tool_commit_or_hash": {"type": "string"}
         }
       }
+    },
+    {
+      "if": {"properties": {"purpose": {"const": "HELD_OUT_EQUIVALENCE"}}},
+      "then": {"required": ["obligation_id", "acceptance_sha256", "comparison_artifact_path"]}
     },
     {
       "if": {"properties": {"result": {"const": "PASS"}}},

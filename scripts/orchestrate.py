@@ -8,7 +8,7 @@ import sys
 
 from gap_engine import audit, case_path, load_routes, nonempty
 from promote_tool import check_smoke
-from receipts import ROOT, confined_file, file_hash, read_json, verify_attempt, verify_receipt, write_json, write_lock
+from receipts import ROOT, confined_file, file_hash, read_json, verify_attempt, verify_equivalence, verify_receipt, write_json, write_lock
 
 WIRING_NOTES = {
     "openrouter": "Use an approved OpenRouter model route behind a separate adapter if inference is required. Record the model pin, data scope, budget and response receipts before use.",
@@ -93,10 +93,11 @@ def evidence_summary(case, register):
                     continue
                 try:
                     receipt = verify_attempt(case, attempt, slug, gap_id)
+                    if receipt["purpose"] == "HELD_OUT_EQUIVALENCE":
+                        verify_equivalence(receipt, gap)
+                        held_out.append({"path": attempt["receipt"], "sha256": attempt["receipt_sha256"]})
                 except (OSError, ValueError, TypeError):
                     continue
-                if receipt["purpose"] == "HELD_OUT_EQUIVALENCE":
-                    held_out.append({"path": attempt["receipt"], "sha256": attempt["receipt_sha256"]})
             if held_out:
                 recovered.append({**common, "classification": "VERIFIED_ALTERNATIVE",
                                   "acceptance": gap["acceptance"], "evidence": gap["evidence"], "receipts": held_out})

@@ -12,9 +12,37 @@ Supply a real approval reference for each run. The CLI exits with 0 for a passin
 
 ## Receipt and audit
 
-[receipt_schema.json](../registry/receipt_schema.json) defines format 2. Each run gets a unique directory under `investigations/<slug>/receipts/`. It contains the staged inputs, stdout and stderr, result artifact on success, and receipt. SHA-256 digests refer to retained bytes. The aggregate input digest hashes a compact, key-sorted JSON object mapping paths to file digests. Output hashes match the corresponding paths by position. The package digest identifies the installed provider files. The host fingerprint contains only OS and architecture. Store no tokens, personal data, or private target artifacts.
+[receipt_schema.json](../registry/receipt_schema.json) defines format 2. Each run gets a unique directory under `investigations/<slug>/receipts/`. It contains the staged inputs, stdout and stderr, result artifact on success, and receipt. SHA-256 digests refer to retained bytes. The aggregate input digest hashes a compact, key-sorted JSON object mapping paths to file digests. Output hashes match the corresponding paths by position. The package digest identifies the reviewed installed distributions through the per-package SHA-256 digests in `provider.json`. Interpreter and transitive environment details are scoped to the recorded host and setup. The host fingerprint contains only OS and architecture. Store no tokens, personal data, or private target artifacts.
 
-The gap attempt points to the receipt using a case-relative `receipt` path and `receipt_sha256`. Audit checks the schema, target, gap, result, artifact paths and hashes for every PASS attempt. Functional PASS also requires evidence and a valid `HELD_OUT_EQUIVALENCE` receipt from an explicitly approved independent test adapter with recorded acceptance conditions. The shipped adapters only produce `SMOKE` receipts. Fixture results leave gap knowledge, functional status and disposition intact. Audit verifies the integrity of retained records. Review scope, held-out test design, provenance and evidence separately.
+The gap attempt points to the receipt using a case-relative `receipt` path and `receipt_sha256`. Audit checks the schema, target, gap, result, artifact paths and hashes for every PASS attempt. Functional PASS also requires evidence and a valid `HELD_OUT_EQUIVALENCE` receipt from an explicitly approved independent test adapter with the current `obligation_id`, the SHA-256 of the exact UTF-8 acceptance text, and a retained comparison artifact at `comparison_artifact_path`. The shipped adapters only produce `SMOKE` receipts. Fixture results leave gap knowledge, functional status and disposition intact. Audit verifies the integrity of retained records. Review scope, held-out test design, provenance and evidence separately.
+
+## Run other providers
+
+Run on POSIX with Python 3.10 or later. Use a dedicated Python environment for each selected install if required.
+
+```sh
+npm install --prefix /tmp/rea-kaitai --ignore-scripts kaitai-struct-compiler@0.11.0 kaitai-struct@0.11.0 yaml@2.8.1
+python adapters/kaitai_adapter.py --slug runtime-smoke --gap-id kaitai --fixture fixtures/smoke/kaitai/check.js --node-modules /tmp/rea-kaitai/node_modules --approval-ref local-owned-smoke
+
+python -m pip install z3-solver==4.15.4.0
+python adapters/z3_adapter.py --slug runtime-smoke --gap-id z3 --fixture fixtures/smoke/z3/check.py --approval-ref local-owned-smoke
+
+python -m pip install pm4py==2.7.19.1
+python adapters/pm4py_adapter.py --slug runtime-smoke --gap-id pm4py --fixture fixtures/smoke/pm4py/check.py --approval-ref local-owned-smoke
+```
+
+To run the four reviewed tools together, install the Node packages into one local prefix and use the Python environment that contains both solver and process-mining packages.
+
+```sh
+npm install --prefix /tmp/rea-runtime --ignore-scripts fast-check@4.3.0 pure-rand@7.0.1 kaitai-struct-compiler@0.11.0 kaitai-struct@0.11.0 yaml@2.8.1
+python scripts/orchestrate.py --slug runtime-smoke --node-modules /tmp/rea-runtime/node_modules --approval-ref local-owned-smoke
+```
+
+A run with no approval reference produces a kit with deferred selections. The approval reference acknowledges the bounded synthetic smoke scope. Keep per-target authorization, upstream freshness, budget, and license reviews in the original investigation files.
+
+## Promote a smoke result
+
+Run `python scripts/promote_tool.py --receipt <emitted-path> --review` after reviewing the retained receipt, fixture, and license. It checks the registered attempt, retained inputs and output hashes, reviewed pin, package fingerprint, and oracle. A valid failed or blocked receipt records the blocker with its reason. A successful review records `SMOKE_PASSED` and appends an unreviewed learning candidate. Route and policy changes still follow the independent review and regression process. [Learning](LEARNING.md)
 
 ## Local smoke license scope
 

@@ -43,7 +43,7 @@ def prepare(a,root=ROOT):
     "STATUS.md":"# Status\nPLANNED; no tools or target tests run. Confirm scope and preflight.",
     "GAP_MATRIX.md":"# Gap matrix\nHuman-readable summary of GAP_REGISTER.json; run gap_engine.py plan/audit. Record feature ID, obligation, evidence, test, residual unknown, result and disposition.",
     "SCENARIOS.md":"# Scenarios\nSeed normal/failure/roles/held-out cases after reconnaissance.",
-    "TOOL_PLAN.md":"# Candidate tool plan\n"+"\n".join("- "+x["id"]+": "+x["purpose"]+" — NOT_RUN" for x in selected),
+    "TOOL_PLAN.md":"# Candidate tool plan\n"+"\n".join("- "+x["id"]+": "+x["purpose"]+" — "+x["runtime_status"] for x in selected),
     "HANDOFF.md":"# Handoff\nPending contracts, evidence, coverage, decision and plan.",
     "LAUNCH.md":(root/"templates/LAUNCH.md").read_text(encoding="utf-8")+"\nSelected folder: investigations/"+s+"/. BRIEF.json contains exact owner goal."}
     for n,c in content.items(): (folder/n).write_text(c+"\n",encoding="utf-8")
