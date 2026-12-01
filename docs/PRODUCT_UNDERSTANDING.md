@@ -1,8 +1,8 @@
 # Product Understanding and Adjacent Features
 
-Full REA-style observation runs unrestricted. In parallel, a gauntlet-style pass treats the application as if someone who works on it and troubleshoots it is communicating back: recovering purpose, main users, and how existing capabilities could be done more effectively. Related apps and jobs are derived after both passes have produced findings, not before.
+Full REA-style observation runs unrestricted. In parallel, a gauntlet-style pass treats the application as if someone who works on it and troubleshoots it is communicating back: recovering purpose, main users, and how existing capabilities could be done more effectively. A third track reconstructs the application's evolution — the decision history behind why features exist in their current form. Related apps and jobs are derived after all three passes have produced findings, not before.
 
-## Dual track
+## Three tracks
 
 1. **REA track**  
    Runs exactly as official REA does. No filter. Produces evidence, capabilities, and residual gaps.
@@ -10,31 +10,37 @@ Full REA-style observation runs unrestricted. In parallel, a gauntlet-style pass
 2. **Gauntlet track**  
    Runs at the same time. Looks at the product category, the public presentation, and the emerging observation results. Asks what the app is for, who uses it, and what surrounding jobs exist. Surfaces places where an existing capability could be more efficient or where an adjacent capability is missing.
 
-The two tracks accumulate information. Where REA is silent or incomplete, the gauntlet track supplies the industry and user-job context that fills the approximation. Related apps and jobs are recorded only after both tracks have run, so the grouping is based on what the app actually revealed rather than on an early guess.
+3. **Evolution track**  
+   Reconstructs the decision history from public changelogs, release notes, help-center archives, and web archives. Distinguishes features that were deliberate architecture from features bolted on because a competitor shipped something or a user segment demanded it. The bolted-on features are the redesign candidates — the parts that can be done better without inheriting the original debt.
+
+The three tracks accumulate information. Where REA is silent or incomplete, the gauntlet track supplies industry and user-job context. The evolution track supplies the *why* behind each capability, which feeds both the feature options and the efficiency improvements. Related apps and jobs are recorded only after all three tracks have run.
 
 ## Purpose
 
 - Recover what the application presents itself as and what industry or workflow it sits in.
-- Identify main user types from the target’s presentation and from the kinds of repositories and components that appear.
-- After REA and the gauntlet pass, list the other applications or manual steps that commonly sit next to this one.
+- Identify main user types from the target's presentation and from the kinds of repositories and components that appear.
+- Reconstruct why each major feature exists in this form — intentional design vs historical accident.
+- After all tracks have findings, list the other applications or manual steps that commonly sit next to this one.
 - Emit two kinds of suggestions:
   - New features that fit the observed product and its grouping.
-  - More effective ways to do something the app already does.
+  - More effective ways to do something the app already does, prioritizing the bolted-on parts.
 
 ## Inputs (lightweight)
 
 - Target name, public URL, or short description.
 - Public docs, marketing, or help links collected during recon.
+- Changelogs, release notes, version histories, archived pages.
 - Capabilities and residuals from the REA pass (when available).
 
 ## Process
 
 1. Start REA observation with no restrictions.
-2. In parallel, classify category, primary job, and likely user types from the target’s public face and any early observation.
-3. After both tracks have findings, record related apps and jobs.
-4. Emit candidate additions and efficiency improvements, each with a one-line rationale and suggested components.
+2. In parallel, classify category, primary job, and likely user types from the target's public face and any early observation.
+3. In parallel, sequence the public change history into a decision timeline: what shipped when, what prompted it, what it replaced.
+4. After all tracks have findings, record related apps and jobs.
+5. Emit candidate additions and efficiency improvements, each with a one-line rationale and suggested components. Efficiency improvements prioritize the bolted-on features identified in step 3.
 
-No multi-turn owner interview. Classification and suggestions come from the target’s presentation plus the observation results.
+No multi-turn owner interview. Classification and suggestions come from the target's presentation plus the observation and evolution results.
 
 ## Output
 
@@ -62,6 +68,13 @@ Write `investigations/<slug>/product_understanding.json`:
       "suggested_components": ["..."]
     }
   ],
+  "evolution": {
+    "decision_history": ["sequenced public changes with what prompted each"],
+    "bolted_on_features": ["features added for competitive or segment pressure, not clean design"],
+    "intentional_architecture": ["features that reflect deliberate product decisions"],
+    "redesign_candidates": ["bolted-on features that could be rebuilt cleaner"],
+    "sources_consulted": ["changelog-url-or-archive-reference"]
+  },
   "sources": ["public-url-or-observation-id"]
 }
 ```
@@ -76,5 +89,5 @@ This file is advisory. It does not block or alter the REA path and does not chan
 
 ## Examples
 
-- CRM / funnel builder → after observation, related apps include website builders, email, calendars, forms. Feature options: website from business name, branding kit, personal agent, easy import. Efficiency: simpler database import for an existing contacts capability.
-- Voice / transcription tool → related: notes, task lists, content drafts. Feature options: daily workflow reconstruction, suggested newsletter drafts. Efficiency: faster local model update from the day’s transcripts.
+- CRM / funnel builder → evolution shows contact import was bolted on late to match a competitor; redesign candidate is a first-class import pipeline. Related apps after observation: website builders, email, calendars, forms. Feature options: website from business name, branding kit, personal agent, easy import.
+- Voice / transcription tool → evolution shows daily summaries were added as a marketing checkbox; redesign candidate is a workflow model built from the transcript stream itself. Related: notes, task lists, content drafts. Feature options: daily workflow reconstruction, suggested newsletter drafts.

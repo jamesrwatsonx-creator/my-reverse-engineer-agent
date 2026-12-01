@@ -4,6 +4,12 @@
 Runs in parallel with REA observation. Does not restrict or delay it.
 Token-light: no multi-turn questioning. Classifies from the description and any
 already-collected public sources or observation summaries.
+
+Three tracks:
+1. REA track — unrestricted observation (external).
+2. Gauntlet track — purpose, users, efficiency, adjacent features.
+3. Evolution track — reconstruct the decision history: why features exist in
+   this form, what was bolted on vs designed, what can be redesigned.
 """
 import argparse
 import json
@@ -30,8 +36,16 @@ def build_understanding(description: str, sources: list[str] | None = None) -> d
         "related_apps_and_jobs": [],
         "feature_options": [],
         "efficiency_improvements": [],
+        "evolution": {
+            "decision_history": [],
+            "bolted_on_features": [],
+            "intentional_architecture": [],
+            "redesign_candidates": [],
+            "sources_consulted": [],
+            "note": "Placeholder. Fill after REA and gauntlet tracks: sequence public changelogs, release notes, and archives into why each feature exists in this form.",
+        },
         "sources": sources or [],
-        "note": "Placeholder. Enrich after REA and gauntlet tracks: related apps, feature options, and efficiency improvements.",
+        "note": "Placeholder. Enrich after REA and gauntlet tracks: related apps, feature options, efficiency improvements, and evolution.",
     }
 
 
