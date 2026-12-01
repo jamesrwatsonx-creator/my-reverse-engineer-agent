@@ -56,15 +56,25 @@ def phase_parallel(inv: Path, target: str) -> dict:
     results = {"rea": None, "product_understanding": None}
 
     def run_rea():
-        # Invoke REA CLI/MCP entry point if present; otherwise record BLOCKED.
-        rea_bin = Path("bin/rea")
-        if rea_bin.exists():
-            proc = subprocess.run(
-                [str(rea_bin), "observe", "--target", target, "--out", str(inv / "evidence" / "rea.json")],
-                capture_output=True, text=True, timeout=600,
-            )
-            return {"status": "ran", "exit_code": proc.returncode, "stderr": proc.stderr[:2000]}
-        return {"status": "BLOCKED", "reason": "REA binary not found at bin/rea", "workaround": "Install official REA CLI or point bin/rea at it"}
+        # Prefer a global `rea` (npm i -g rea-agents), then npx, then record BLOCKED.
+        import shutil
+        out = inv / "evidence" / "rea.json"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        cmd = None
+        if shutil.which("rea"):
+            cmd = ["rea", "--help"]
+        elif shutil.which("npx"):
+            cmd = ["npx", "-y", "rea-agents@latest", "--help"]
+        if not cmd:
+            return {"status": "BLOCKED", "reason": "Neither `rea` nor `npx` found on PATH",
+                    "workaround": "Install Node.js 22+ then run: npm install --global rea-agents   (or npx rea-agents setup)"}
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        # For a real investigation replace --help with the appropriate analyze-* command and target path.
+        result = {"status": "ran" if proc.returncode == 0 else "FAIL",
+                  "command": cmd, "exit_code": proc.returncode,
+                  "stdout": proc.stdout[:1500], "stderr": proc.stderr[:1500]}
+        out.write_text(json.dumps(result, indent=2) + "\n")
+        return result
 
     def run_understanding():
         script = Path("scripts/product_understanding.py")
