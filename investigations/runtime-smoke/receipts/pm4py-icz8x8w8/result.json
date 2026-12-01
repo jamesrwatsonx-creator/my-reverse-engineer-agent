@@ -1,0 +1,15 @@
+{
+  "edges": [
+    [
+      "Start",
+      "Finish",
+      2
+    ]
+  ],
+  "starts": {
+    "Start": 2
+  },
+  "ends": {
+    "Finish": 2
+  }
+}

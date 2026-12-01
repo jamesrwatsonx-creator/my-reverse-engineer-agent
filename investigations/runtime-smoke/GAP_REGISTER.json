@@ -37,6 +37,16 @@
           "receipt_sha256": "811ae3826cd4cefe2dd66bbfd25ea170a7bba06ef7cb31a2e7f3a7b420aadf24",
           "finished_at": "2026-12-01T16:26:59.629137Z",
           "residual": "Tool smoke only. Target behavior and independent functional equivalence remain untested."
+        },
+        {
+          "result": "PASS",
+          "purpose": "SMOKE",
+          "tool_id": "fast-check",
+          "tool_version": "4.3.0",
+          "receipt": "receipts/fast-check-lr68srih/receipt.json",
+          "receipt_sha256": "a115cf30b87929e602b36c728689109f8ef30992690963521645cdf662185601",
+          "finished_at": "2026-12-01T16:29:01.067694Z",
+          "residual": "Tool smoke only. Target behavior and independent functional equivalence remain untested."
         }
       ],
       "acceptance": "Known broken property shrinks and corrected property passes",
@@ -65,6 +75,16 @@
           "receipt": "receipts/kaitai-uw_w9ugj/receipt.json",
           "receipt_sha256": "dde94b0c9aa88652477560d05422fd689a2ed1107a03eca2f4f7805a9448e3d6",
           "finished_at": "2026-12-01T16:26:57.474041Z",
+          "residual": "Tool smoke only. Target behavior and independent functional equivalence remain untested."
+        },
+        {
+          "result": "PASS",
+          "purpose": "SMOKE",
+          "tool_id": "kaitai",
+          "tool_version": "0.11.0",
+          "receipt": "receipts/kaitai-a7560w_n/receipt.json",
+          "receipt_sha256": "3b28019bd8043606ae40222be62f7e2803d16a9d756aeca5b299a71bc25826de",
+          "finished_at": "2026-12-01T16:29:01.669024Z",
           "residual": "Tool smoke only. Target behavior and independent functional equivalence remain untested."
         }
       ],
@@ -95,6 +115,16 @@
           "receipt_sha256": "2023875d7fd04a0fc2f33b01f2787658ae4d06103e5687236ff4590fa7148510",
           "finished_at": "2026-12-01T16:26:57.810342Z",
           "residual": "Tool smoke only. Target behavior and independent functional equivalence remain untested."
+        },
+        {
+          "result": "PASS",
+          "purpose": "SMOKE",
+          "tool_id": "z3",
+          "tool_version": "4.15.4.0",
+          "receipt": "receipts/z3-0gtcmt4q/receipt.json",
+          "receipt_sha256": "572a5a40f043995ae44ca9d30e5e7b8d275f0e2317a35e61f5f7601dcd14d69e",
+          "finished_at": "2026-12-01T16:29:01.908247Z",
+          "residual": "Tool smoke only. Target behavior and independent functional equivalence remain untested."
         }
       ],
       "acceptance": "Check one satisfiable and one contradictory constraint",
@@ -123,6 +153,16 @@
           "receipt": "receipts/pm4py-znrmy5v5/receipt.json",
           "receipt_sha256": "d47a0458b47cfde6c6fafa699c9e1bc6da18b1ed02e716fa819fbcb34f8656a7",
           "finished_at": "2026-12-01T16:26:59.335053Z",
+          "residual": "Tool smoke only. Target behavior and independent functional equivalence remain untested."
+        },
+        {
+          "result": "PASS",
+          "purpose": "SMOKE",
+          "tool_id": "pm4py",
+          "tool_version": "2.7.19.1",
+          "receipt": "receipts/pm4py-icz8x8w8/receipt.json",
+          "receipt_sha256": "dd99a006195e03539cda51584f7e09203d601270ac7cd4693813f444ac7a9b94",
+          "finished_at": "2026-12-01T16:29:03.428400Z",
           "residual": "Tool smoke only. Target behavior and independent functional equivalence remain untested."
         }
       ],
