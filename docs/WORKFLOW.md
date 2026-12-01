@@ -33,3 +33,7 @@ When a provider fails, inspect typed limits and retained Evidence; classify the 
 4. During verification, attach evidence and a valid held-out receipt from the independent comparator before recording functional PASS. Track knowledge and residual uncertainty separately. Use the gap and learning audits before the reviewed handoff.
 
 Fast-check, Kaitai, Z3 and PM4Py have passing smoke receipts. See the [adapter contract](ADAPTER_CONTRACT.md) and [Runtime Verification Status](RUNTIME_STATUS.md).
+
+## Parallel product understanding
+
+Full REA-style observation runs without restriction. In parallel, a lightweight product-understanding pass (see PRODUCT_UNDERSTANDING.md) classifies the industry and primary user job from the target’s public presentation and observation results, then emits candidate adjacent features. This does not filter or delay the REA path. The output is written to investigations/<slug>/product_understanding.json and included in the rebuild kit when present.

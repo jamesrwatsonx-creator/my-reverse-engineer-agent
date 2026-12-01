@@ -149,11 +149,14 @@ def orchestrate(slug, approval_ref=None, node_modules=None, *, root=ROOT):
     with write_lock(case):
         register = read_json(register_path)
         recovered, residual = evidence_summary(case, register)
+        understanding_path = case / "product_understanding.json"
+        understanding = read_json(understanding_path) if understanding_path.exists() else None
         kit = {
             "schema_version": 1, "target_slug": slug, "recovered_pieces": recovered,
             "recommended_alternatives": alternatives, "wiring_notes": WIRING_NOTES, "residual_unknowns": residual,
             "execution": execution,
             "receipts": [entry["receipt"] for entry in execution if "receipt" in entry],
+            "product_understanding": understanding,
             "audit": audit(register, routes, slug, root=root),
         }
         write_json(case / "rebuild_kit.json", kit)
