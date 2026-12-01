@@ -9,11 +9,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from importlib.metadata import PackageNotFoundError, distribution
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 from gap_engine import case_path
 from receipts import (
-    ROOT, artifact_manifest, file_hash, manifest_hash, read_json, utc_now,
+    ROOT, artifact_manifest, file_hash, manifest_hash, read_json, receipt_validator, utc_now,
     verify_receipt, write_json, write_lock,
 )
 
@@ -28,7 +29,7 @@ class Blocked(Exception):
         self.license_decision = license_decision
 
 
-def node_command(spec, node_modules, package, run_dir):
+def node_command(spec, node_modules, run_dir, *packages):
     node = shutil.which("node")
     if not node:
         raise Blocked("Node.js is missing")
@@ -42,14 +43,35 @@ def node_command(spec, node_modules, package, run_dir):
         metadata = read_json(path / "package.json")
         if metadata.get("version") != pin["version"] or metadata.get("license") != pin["license"]:
             raise Blocked(f"Version or license differs from reviewed pin for {name}")
-        for file in sorted(path.rglob("*")):
-            if file.is_file():
-                dependencies[f"{name}/{file.relative_to(path).as_posix()}"] = file_hash(file)
-    return (
-        [node, str(run_dir / "inputs" / pathlib.Path(spec["fixture"]).name), str(node_modules.resolve() / package)],
-        spec["packages"][package]["version"],
-        "sha256:" + manifest_hash(dependencies),
-    )
+        files = {
+            file.relative_to(path).as_posix(): file_hash(file)
+            for file in path.rglob("*") if file.is_file()
+        }
+        dependencies[name] = manifest_hash(files)
+    fixture = run_dir / "inputs" / pathlib.Path(spec["fixture"]).name
+    argv = [node, str(fixture), *(str(node_modules.resolve() / name) for name in packages)]
+    return argv, dependencies
+
+
+def python_command(spec, run_dir):
+    dependencies = {}
+    for name, pin in spec["packages"].items():
+        try:
+            installed = distribution(name)
+        except PackageNotFoundError as exc:
+            raise Blocked(f"Python package {name} is missing from the adapter interpreter") from exc
+        license_id = installed.metadata.get("License-Expression") or installed.metadata.get("License")
+        if installed.version != pin["version"] or license_id != pin["license"]:
+            raise Blocked(f"Version or license differs from reviewed pin for {name}")
+        if not installed.files:
+            raise Blocked(f"Installed files cannot be identified for {name}")
+        files = {
+            relative.as_posix(): file_hash(installed.locate_file(relative))
+            for relative in installed.files if ".." not in relative.parts and relative.suffix != ".pyc"
+        }
+        dependencies[name] = manifest_hash(files)
+    fixture = run_dir / "inputs" / pathlib.Path(spec["fixture"]).name
+    return [sys.executable, "-I", "-B", str(fixture)], dependencies
 
 
 def get_gap(case, slug, gap_id):
@@ -63,6 +85,7 @@ def get_gap(case, slug, gap_id):
 
 
 def run(tool_id, command, args, *, root=ROOT):
+    receipt_validator()  # Fail before launch if receipts cannot be validated.
     spec = read_json(root / "registry/smoke_tools.json")[tool_id]
     primary = root / spec["fixture"]
     if args.fixture.resolve() != primary.resolve():
@@ -95,12 +118,16 @@ def run(tool_id, command, args, *, root=ROOT):
             raise Blocked("An explicit approval reference for the owned fixture is required")
         if gap.get("limitation") == "restricted":
             raise Blocked("Restricted gap requires a separately scoped independent fixture lane")
-        argv, version, tool_hash = command(spec, args, run_dir)
+        argv, dependencies = command(spec, args, run_dir)
+        version = spec["version"]
+        tool_hash = "sha256:" + manifest_hash(dependencies)
+        write_json(run_dir / "provider.json", dependencies)
+        output_paths.append("provider.json")
         license_decision = "APPROVED"
         proc = subprocess.run(
             argv, cwd=run_dir, env={"PATH": os.defpath, "HOME": str(run_dir), "LC_ALL": "C.UTF-8",
                                    "PYTHONIOENCODING": "utf-8", "PYTHONDONTWRITEBYTECODE": "1",
-                                   "OPENBLAS_NUM_THREADS": "1"},
+                                   "OPENBLAS_NUM_THREADS": "1", "MPLCONFIGDIR": str(run_dir / ".matplotlib")},
             stdin=subprocess.DEVNULL, capture_output=True, timeout=60,
         )
         exit_code, stdout, stderr = proc.returncode, proc.stdout, proc.stderr
@@ -128,6 +155,7 @@ def run(tool_id, command, args, *, root=ROOT):
         if exit_code is not None:
             raise
 
+    shutil.rmtree(run_dir / ".matplotlib", ignore_errors=True)
     for name, data in (("stdout", stdout), ("stderr", stderr)):
         (run_dir / f"{name}.log").write_bytes(data)
     hashes = artifact_manifest(run_dir, output_paths)

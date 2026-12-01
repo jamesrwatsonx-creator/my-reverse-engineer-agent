@@ -4,7 +4,7 @@ from adapter_runtime import main, node_command
 
 
 def command(spec, args, run_dir):
-    return node_command(spec, args.node_modules, "fast-check", run_dir)
+    return node_command(spec, args.node_modules, run_dir, "fast-check")
 
 
 if __name__ == "__main__":

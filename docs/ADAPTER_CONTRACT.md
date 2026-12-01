@@ -19,3 +19,7 @@ The gap attempt points to the receipt using a case-relative `receipt` path and `
 ## Local smoke license scope
 
 fast-check 4.3.0 and pure-rand 7.0.1 are MIT-licensed. Approval covers local execution of the pinned packages on this repository's synthetic fixture. Review terms and deployment conditions separately before distribution or reuse in an independent build. [fast-check package](https://registry.npmjs.org/fast-check/4.3.0) · [pure-rand package](https://registry.npmjs.org/pure-rand/7.0.1)
+
+Kaitai Struct compiler 0.11.0 is GPL-3.0-or-later, its JavaScript runtime 0.11.0 is Apache-2.0, and YAML 2.8.1 is ISC. The generated parser runs in memory on an original grammar and sample. [Compiler](https://registry.npmjs.org/kaitai-struct-compiler/0.11.0) · [JavaScript runtime](https://registry.npmjs.org/kaitai-struct/0.11.0) · [YAML](https://registry.npmjs.org/yaml/2.8.1)
+
+Z3 Solver 4.15.4.0 records MIT in its Python distribution metadata. PM4Py 2.7.19.1 ships AGPL-3.0 terms. PM4Py approval is limited to local unmodified use against synthetic data. Review obligations independently before distributing a component, offering network access, or including it in a proprietary build. [Z3 distribution](https://pypi.org/project/z3-solver/4.15.4.0/) · [PM4Py distribution](https://pypi.org/project/pm4py/2.7.19.1/)

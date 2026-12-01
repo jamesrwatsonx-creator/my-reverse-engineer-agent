@@ -6,6 +6,7 @@ import pathlib
 import tempfile
 from contextlib import contextmanager
 from datetime import datetime, timezone
+from functools import cache
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -61,14 +62,18 @@ def manifest_hash(manifest):
     return digest(json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode())
 
 
-def validate_schema(receipt):
+@cache
+def receipt_validator():
     try:
         from jsonschema import Draft202012Validator, FormatChecker
     except ImportError as exc:
         raise ValueError("Receipt validation requires python -m pip install -r requirements-runtime.txt") from exc
     schema = read_json(ROOT / "registry/receipt_schema.json")
-    validator = Draft202012Validator(schema, format_checker=FormatChecker())
-    error = next(validator.iter_errors(receipt), None)
+    return Draft202012Validator(schema, format_checker=FormatChecker())
+
+
+def validate_schema(receipt):
+    error = next(receipt_validator().iter_errors(receipt), None)
     if error:
         field = ".".join(str(part) for part in error.absolute_path) or "receipt"
         raise ValueError(f"Invalid receipt {field}: {error.message}")

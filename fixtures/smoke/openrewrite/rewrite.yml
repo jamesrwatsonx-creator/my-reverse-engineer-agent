@@ -1,0 +1,6 @@
+type: specs.openrewrite.org/v1beta/recipe
+name: smoke.FormatJava
+displayName: Format the owned Java sample
+description: Apply the standard Java formatter.
+recipeList:
+  - org.openrewrite.java.format.AutoFormat
