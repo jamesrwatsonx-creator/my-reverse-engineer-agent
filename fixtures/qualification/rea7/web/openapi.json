@@ -1,0 +1,1 @@
+{"openapi":"3.1.0","info":{"title":"qual","version":"1"},"paths":{"/api/items/{id}":{"get":{"responses":{"200":{"description":"ok"}}}},"/api/items":{"post":{"responses":{"201":{"description":"created"}}}}}}

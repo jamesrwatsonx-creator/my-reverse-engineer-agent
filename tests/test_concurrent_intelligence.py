@@ -3,10 +3,11 @@ from pathlib import Path
 import sys
 import tempfile
 import threading
+import time
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from concurrent_intelligence import run, local_worker, validate_response, partition_findings
+from concurrent_intelligence import EvidenceFeed, run, local_worker, validate_response, partition_findings
 
 def finding(claim, decision):
     return {"claim": claim, "classification": "HYPOTHESIS", "sources": [],
@@ -63,6 +64,50 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
             validate_response({"findings":[{**f,"classification":"OBSERVED","sources":["fixture"]}],"followups":[]})
         with self.assertRaises(ValueError):
             validate_response({"findings":[{**f,"data_flow":{}}],"followups":[]})
+
+    def test_live_evidence_reaches_running_tracks(self):
+        feed = EvidenceFeed()
+        release = threading.Event()
+        seen = {}
+        lock = threading.Lock()
+        def worker(command, payload, timeout):
+            with lock:
+                seen.setdefault(payload["track"], []).append([e["evidence_id"] for e in payload["shared_evidence"]])
+            if payload["track"] == "product" and payload["decision"] == "Independent reconstruction approach":
+                release.wait(5)  # an early track is still running when REA evidence arrives
+            return {"findings": [], "followups": []}
+        def produce():
+            time.sleep(0.3)
+            feed.publish({"evidence_id": "ev_" + "a" * 64, "path": "evidence/rea.json", "delivery": "COMPLETE"})
+            feed.close()
+            release.set()
+        threading.Thread(target=produce).start()
+        with tempfile.TemporaryDirectory() as d:
+            result = run(Path(d), "fixture", {"workers": 2, "max_tasks": 30}, worker=worker, evidence_feed=feed)
+            state = json.loads(Path(result["path"]).read_text())
+        evidence_task = next(t for t in state["tasks"] if t["decision"].startswith("Engineering evidence review"))
+        self.assertEqual(evidence_task["input_evidence_ids"], ["ev_" + "a" * 64])
+        # Every non-engineering track that ran before arrival is asked to reconsider, once, with the evidence.
+        early = {t["track"] for t in state["tasks"] if not t["input_evidence_ids"]} - {"engineering"}
+        reconsidered = [t for t in state["tasks"] if t["decision"].startswith("Evidence reconsideration")]
+        self.assertEqual({t["track"] for t in reconsidered}, early)
+        self.assertEqual(len(reconsidered), len(early))
+        self.assertTrue(all(t["input_evidence_ids"] for t in reconsidered))
+        self.assertEqual(state["evidence_feed"], "closed")
+        self.assertEqual(state["shared_evidence"][0]["path"], "evidence/rea.json")
+        later = [ids for track in seen.values() for ids in track if ids]
+        self.assertTrue(later)  # at least the engineering review and later dispatches carried the evidence
+        self.assertEqual(result["status"], "REVIEW_REQUIRED")
+
+    def test_closed_feed_without_evidence_does_not_hang(self):
+        feed = EvidenceFeed()
+        feed.close()
+        with tempfile.TemporaryDirectory() as d:
+            result = run(Path(d), "fixture", {"max_tasks": 2}, worker=lambda *a: {"findings": [], "followups": []},
+                         evidence_feed=feed)
+            state = json.loads(Path(result["path"]).read_text())
+        self.assertEqual(state["shared_evidence"], [])
+        self.assertEqual(result["tasks"], 2)
 
     def test_real_subprocess_json_contract(self):
         result=local_worker([sys.executable,"-c","import json,sys; p=json.load(sys.stdin); print(json.dumps({'findings': [], 'followups': [], 'echo': p['target']}))"],{"target":"fixture"},5)

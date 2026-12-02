@@ -18,7 +18,6 @@ import argparse
 import json
 import hashlib
 import re
-import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -59,11 +58,12 @@ def phase_scaffold(slug: str, target: str) -> Path:
 
 
 def phase_parallel(inv: Path, target: str, artifact: Path | None = None,
-                   observation: Path | None = None) -> dict:
+                   observation: Path | None = None, feed=None, rea_exe: str | None = None) -> dict:
     """Run a reviewed local REA input and consume a supplied authorized observation.
 
     URL acquisition remains an agent responsibility. No automatic installation,
     network probing, or assumption that an arbitrary URL is a CLI artifact.
+    Verified complete REA evidence is published to feed as soon as it exists.
     """
     def write_receipt(name, result):
         path = inv / "receipts" / (name + ".json")
@@ -71,37 +71,28 @@ def phase_parallel(inv: Path, target: str, artifact: Path | None = None,
         return result
 
     def run_rea():
-        result = {"status": "BLOCKED", "functional_equivalence_verified": False}
-        if artifact is None:
-            result["reason"] = "Supply a reviewed, authorized local JavaScript application artifact via --rea-artifact; URL observation requires the agent's authorized browser workflow."
-            return write_receipt("rea", result)
-        exe = shutil.which("rea")
-        if not exe:
-            result["reason"] = "Installed REA executable unavailable; no automatic installation."
-            return write_receipt("rea", result)
-        if not artifact.exists():
-            result["reason"] = "Local artifact does not exist."
-            return write_receipt("rea", result)
-        cmd = [exe, "analyze-javascript-application", str(artifact.resolve()), "--json"]
-        result["command"] = cmd
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-            result["exit_code"] = proc.returncode
-            if proc.returncode != 0:
-                result.update(status="FAIL", reason="REA returned a nonzero exit code")
-            else:
-                data = json.loads(proc.stdout)
-                if not isinstance(data, dict) or not data:
-                    raise ValueError("Expected nonempty JSON object")
-                # JSON is a candidate evidence artifact, not a verified finding.
-                path = inv / "evidence" / "rea.json"
-                path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-                result.update(status="REVIEW_REQUIRED", evidence=str(path.relative_to(inv)),
-                              sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                              reason="Provider output requires evidence-contract and scope review")
-        except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
-            result.update(status="FAIL", reason=type(exc).__name__)
-        return write_receipt("rea", result)
+            result = {"status": "BLOCKED", "functional_equivalence_verified": False, "evidence_delivery": "NONE"}
+            if artifact is None:
+                result["reason"] = "Supply a reviewed, authorized local JavaScript application artifact via --rea-artifact; URL observation requires the agent's authorized browser workflow."
+                return write_receipt("rea", result)
+            if not artifact.exists():
+                result["reason"] = "Local artifact does not exist."
+                return write_receipt("rea", result)
+            from agent_worker import executable
+            from rea_evidence import acquire
+            try:
+                exe = rea_exe or executable("rea")
+            except RuntimeError:
+                result["reason"] = "Installed REA executable unavailable; no automatic installation."
+                return write_receipt("rea", result)
+            result = acquire(artifact, inv / "evidence", exe=exe)
+            if result["evidence_delivery"] == "COMPLETE" and feed is not None:
+                feed.publish(result["digest"])
+            return write_receipt("rea", result)
+        finally:
+            if feed is not None:
+                feed.close()
 
     def run_understanding():
         result = {"status": "BLOCKED"}
@@ -272,14 +263,19 @@ def main():
         except (ImportError,ValueError,OSError,RuntimeError,AttributeError) as exc:
             native = {"status":"BLOCKED","reason":type(exc).__name__}
     if args.intelligence_config:
-        from concurrent_intelligence import run as run_intelligence
+        from concurrent_intelligence import EvidenceFeed, run as run_intelligence
         config = json.loads(args.intelligence_config.read_text(encoding="utf-8"))
         initial_observation = json.loads(args.observation.read_text(encoding="utf-8")) if args.observation else None
         if native is not None:
             initial_observation = {"observation":initial_observation,"native":native}
+        feed = EvidenceFeed()
         with ThreadPoolExecutor(max_workers=2) as pool:
-            intelligence = pool.submit(run_intelligence, inv, args.target, config, observation=initial_observation)
-            parallel = phase_parallel(inv, args.target, args.rea_artifact, args.observation)
+            intelligence = pool.submit(run_intelligence, inv, args.target, config,
+                                       observation=initial_observation, evidence_feed=feed)
+            try:
+                parallel = phase_parallel(inv, args.target, args.rea_artifact, args.observation, feed=feed)
+            finally:
+                feed.close()  # never leave the coordinator waiting on evidence that cannot arrive
             parallel["concurrent_intelligence"] = intelligence.result()
     else:
         parallel = phase_parallel(inv, args.target, args.rea_artifact, args.observation)

@@ -11,8 +11,9 @@
       "purpose": "Passive browser/JS/native analysis and evidence",
       "source_status": "metadata-reviewed",
       "runtime_status": "NOT_RUN",
-      "pin": null,
+      "pin": "7.0.0",
       "license_review": "PENDING",
+      "notes": "npm rea-agents 7.0.0 (Node ^22.23.4 || ^24.22.1 || >=26.12.1). scripts/rea_evidence.py refuses any other installed version. Host qualification on owned fixtures: docs/qualification/rea-7.0.0.json; catalog promotion still requires independent receipt review.",
       "related_sources": [
         {
           "url": "https://github.com/jamesrwatsonx-creator/rea",
@@ -35,8 +36,9 @@
       "purpose": "Conditional native analysis",
       "source_status": "metadata-reviewed",
       "runtime_status": "NOT_RUN",
-      "pin": null,
+      "pin": "12.2",
       "license_review": "PENDING",
+      "notes": "Ghidra 12.2 PUBLIC requires a full JDK 25+ (application.java.min=25; qualified with OpenJDK 25.0.5) via GHIDRA_INSTALL_DIR, used as the REA provider; check with rea doctor --provider ghidra --json. Host qualification: docs/qualification/rea-7.0.0.json; promotion requires independent review.",
       "related_sources": [
         {
           "url": "https://github.com/jamesrwatsonx-creator/ghidra-reverse-engineering",
