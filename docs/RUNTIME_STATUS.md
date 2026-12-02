@@ -37,6 +37,6 @@ Fixture-scoped and pending independent review. Catalog `runtime_status` stays `N
 | Native function matching | PARTIAL | 293 symbol pairs; unnamed functions need byte or analyze_function observations |
 | Jev, Codex/Claude workers | NOT_QUALIFIED_LIVE | Mocked tests only; no live receipt |
 
-Windows-unavailable REA lanes (process capture, GDB/Rizin, packet, signal, firmware extraction, Wakaru, pwntools) and the workbench gap-engine and receipt tests (pre-existing Windows failures: an open-file rename and POSIX `fcntl`) are qualified on Linux only.
+Windows-unavailable REA lanes (process capture, GDB/Rizin, packet, signal, firmware extraction, Wakaru, pwntools) remain Linux-only. The workbench gap engine, receipts, promotion and fast-check smoke now pass on Windows and run in the windows-provider CI job (root causes and fixes in [capability-discovery.json](qualification/capability-discovery.json)).
 
 Use the emitted receipt path for a new promotion review. See the adapter contract for the other pins and the orchestrator command. [Adapter contract](ADAPTER_CONTRACT.md)

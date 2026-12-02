@@ -1,0 +1,77 @@
+{
+  "receipt_kind": "host-qualification",
+  "note": "Sanitized fixture-scoped results for scripts/capabilities.py and its coordinator integration. Not catalog promotion; independent review is required. Live provider results are real network responses on 2026-12-02 and will change over time.",
+  "date_utc": "2026-12-02",
+  "session": "Claude Code 2.1.334 (claude-opus-5-5), Windows 11, Python 3.11.9, Node v24.22.1",
+  "windows_foundation": {
+    "status": "VERIFIED",
+    "observed": "68 tests pass on Windows (1 opt-in live test skipped in the suite and run separately); gap_engine audit --slug runtime-smoke valid; fast-check smoke PASS through the orchestrator.",
+    "root_causes": [
+      "core.autocrlf rewrote hash-bound evidence to CRLF on checkout; all 9 recorded receipt hashes matched the LF git blob and none matched the working copy. Fixed with .gitattributes (investigations/** and fixtures/** -text).",
+      "receipts.write_json renamed its temp file while still open (WinError 32). Fixed: close, then replace; LF written explicitly.",
+      "receipts.write_lock imported POSIX fcntl. Fixed: msvcrt byte lock on an untracked temp file keyed by the directory on Windows; POSIX unchanged.",
+      "adapter_runtime passed an environment without SYSTEMROOT, so Node aborted in CSPRNG initialization (exit 134). Fixed: pass SYSTEMROOT on Windows only.",
+      "Stored relative references used OS separators; pipeline receipts and the intelligence test now use POSIX paths.",
+      "promote_tool compared a resolved root (long name) with an unresolved receipt path; GitHub's Windows runner temp is an 8.3 short path (RUNNER~1). Reproduced locally with an 8.3 TEMP (1 failure, 1 error, identical to CI) and fixed by resolving both."
+    ]
+  },
+  "contract": {
+    "functions": 24,
+    "groups": 6,
+    "implemented": ["discover_capabilities", "discover_local_capabilities", "inspect_capability", "discover_alternatives", "evaluate_candidates", "rank_candidates", "compose_capabilities", "detect_capability_gaps", "verify_cost", "verify_compatibility", "audit_capability", "plan_acquisition", "normalize_evidence", "record_execution_receipt", "publish_findings", "route_followup_tasks", "benchmark_capabilities", "remember_capability_outcomes", "revalidate_capabilities", "retire_or_replace_capability"],
+    "delegated_to_existing_runtime": ["verify_functional_suitability", "qualify_capability", "execute_authorized_tool"],
+    "interface_refuses_by_policy": ["acquire_capability"],
+    "limits": "verify_compatibility checks host runtimes only; composition uses lexical facet coverage unless Jev answers; performance is not measured."
+  },
+  "sources": [
+    {"source": "treg", "contract": "GET https://treg.to/catalog/search?q= (documented open catalog route, anonymous); inspect GET /catalog/endpoints/{id}", "status": "LIVE_VERIFIED", "execution": "Not performed. Calls need a treg account token or wallet payment and are billed unless a verified free public route applies; the gate labels every treg lead REQUIRES_ACCOUNT_AND_BILLING and never composes it by default.", "content_warning": "treg's llms.txt addresses agents with install and sign-in instructions; treated as data and not followed."},
+    {"source": "skills_sh", "contract": "GET https://skills.sh/api/search?q= (used by the official skills CLI, vercel-labs/skills src/sources/search.ts); every term must match", "status": "LIVE_VERIFIED", "execution": "No install; skill text is untrusted until reviewed."},
+    {"source": "mcp_registry", "contract": "GET /v0.1/servers?search=&limit=&version=latest (official OpenAPI docs/reference/api/openapi.yaml); inspect /v0.1/servers/{name}/versions/latest", "status": "LIVE_VERIFIED", "execution": "No server configured or started."},
+    {"source": "github", "contract": "gh search repos --json fullName,description,url,stargazersCount,updatedAt,isArchived; inspect gh api repos/{owner}/{repo}", "status": "LIVE_VERIFIED", "requires": "authenticated gh CLI (existing host login)"},
+    {"source": "npm", "contract": "GET https://registry.npmjs.org/-/v1/search?text=&size=; inspect /{name}/latest", "status": "LIVE_VERIFIED"},
+    {"source": "huggingface", "contract": "GET https://huggingface.co/api/models?search=&limit=&sort=downloads&direction=-1; inspect /api/models/{id}", "status": "LIVE_VERIFIED"},
+    {"source": "local", "contract": "registry/tools.json, installed Python distributions, ~/.claude skills and plugin skills, configured MCP server names, global npm packages; names only, no paths", "status": "VERIFIED"},
+    {"source": "pypi", "status": "NOT_IMPLEMENTED", "reason": "No search API (the search page is HTML only)."},
+    {"source": "smithery", "status": "NOT_IMPLEMENTED", "reason": "Anonymous registry request returned HTTP 500 on 2026-12-02; no verified free contract."}
+  ],
+  "live_adapter_test": {"command": "REA_LIVE_DISCOVERY=1 python -m unittest tests.test_capabilities.LiveTests", "result": "PASS: all 6 external sources returned real candidates for 'pdf' and inspect_capability succeeded on the first result", "duration_ms": 4901},
+  "acceptance_reverse_engineering": {
+    "status": "VERIFIED_WITH_FIXTURE_WORKER",
+    "command": "python scripts/pipeline_runner.py --slug <temp> --target 'owned REA 7 qualification fixture' --rea-artifact fixtures/qualification/rea7/jsapp --intelligence-config <config: fixtures/qualification/discovery/fixture_worker.py, sources local,github,skills_sh,mcp_registry,treg,npm, jev_mode advisory, max_depth 1>",
+    "worker": "fixtures/qualification/discovery/fixture_worker.py: deterministic, converts received evidence into a capability requirement; not a reasoning model",
+    "observed": {
+      "rea": "COMPLETE, evidence ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a, re-admitted by REA",
+      "requirement": "engineering evidence review (3 unresolved endpoints) -> discovery 'javascript endpoint extraction' with facets javascript static analysis, http traffic capture, javascript constant folding",
+      "discovery_run_1": {"selected": ["github", "mcp_registry", "npm", "skills_sh"], "attempts": "local OK; github OK x2; npm OK x2; skills_sh OK x2; mcp_registry EMPTY x2", "candidates": 38, "qualified_leads": 16, "rejected": 22, "reject_reasons": ["low-relevance", "status:archived"], "decision": "compose: jshint + radarnex/httpcatch; build javascript constant folding", "total_ms": 2735},
+      "gap_followup": {"task": "depth-1 discovery 'javascript constant folding' (bounded, max_depth 1)", "candidates": 10, "qualified_leads": 1, "rejected": 9, "decision": "build (no qualified zero-cost resource covers the facet)", "total_ms": 860, "cache": "repeat queries served from the run's discovery cache"},
+      "delivery": "construction task received 5 qualified leads and 1 construction plan with the REA evidence ID in its snapshot",
+      "recommendation_references": "discovery receipt, candidate URLs and evidence:ev_0fc29e6f0ee6...",
+      "coordinator": "20 tasks, 0 unstarted, status REVIEW_REQUIRED; pipeline wall time 8950 ms",
+      "jev": "advisory mode attempted 1 request, failed with RuntimeError (TYPESAFE_API_KEY absent), then deterministic fallback for all 9 decisions without retrying"
+    }
+  },
+  "acceptance_outcome_first": {
+    "status": "VERIFIED_WITH_FIXTURE_WORKER",
+    "request": "mode new_outcome, target 'outcome: offline-capable personal notes app', no artifact, no REA",
+    "observed": {
+      "run_1": "need 'local first markdown notes' (facets markdown editor, local first sync, full text search): 26 qualified, 11 rejected; decision compose @uiw/react-md-editor + @ultimat3/realtime; build full text search",
+      "followup": "depth-1 discovery 'full text search': 14 qualified, 8 rejected; decision reuse lunr",
+      "coordinator": "14 tasks, status REVIEW_REQUIRED, first decision label 'Outcome construction approach'"
+    }
+  },
+  "benchmarks": {
+    "per_source_ms": {"local_inventory_first_scan": 1422, "github": "1094-1313", "skills_sh": "578-1172", "mcp_registry": "313-360", "treg": "344-360", "npm": "203-453"},
+    "discovery_run_total_ms": "406 (cached) to 3110",
+    "jev": "not measured: no live Jev answer was possible without TYPESAFE_API_KEY. Usefulness metrics (agreement with fallback, changed selections, mean latency) are recorded per run once the key is present."
+  },
+  "regression_tests": "tests/test_capabilities.py: cost gate and zero-cost composition, untrusted instruction text, malformed/timeout/unavailable providers, duplicate discovery cache and candidate merging, authorization refusals, private-content query rejection, Jev advisory/shadow/low-confidence/invalid/missing-key/budget fallbacks, coordinator delivery, gap follow-ups, disabled discovery, outcome-first mode",
+  "blockers": [
+    "Jev live qualification requires TYPESAFE_API_KEY in the process environment (not present on this host).",
+    "No reasoning-model worker (Claude or Codex) was used to formulate requirements in these runs; the fixture worker stands in. A live worker run consumes usage and was not performed.",
+    "Ranking quality without Jev is lexical: several qualified leads are weak (for example style configs matching 'javascript static analysis')."
+  ],
+  "learning_candidates": [
+    "Score relevance per facet, not against the union of all facets, or multi-facet requirements reject everything.",
+    "Repository-based de-duplication must not merge distinct skills or models that share one repository."
+  ]
+}
