@@ -17,7 +17,7 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
         barrier = threading.Barrier(2)
         def worker(command, payload, timeout):
             track = payload["track"]
-            if track in ("product", "experience"):
+            if track in ("product", "experience") and payload["decision"] == "Independent reconstruction approach":
                 barrier.wait(5)
             if track == "gauntlet":
                 return {"findings":[finding("Output-first approach", payload["decision"])],
