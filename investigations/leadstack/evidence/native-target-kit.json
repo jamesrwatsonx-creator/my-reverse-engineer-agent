@@ -1,0 +1,40 @@
+{
+  "slug": "leadstack",
+  "target": "https://www.leadstack.dev/",
+  "generated_at": "2026-12-02T05:07:46.481790+00:00",
+  "phase_results": {
+    "parallel": {
+      "rea": {
+        "status": "BLOCKED",
+        "functional_equivalence_verified": false,
+        "reason": "Supply a reviewed, authorized local JavaScript application artifact via --rea-artifact; URL observation requires the agent's authorized browser workflow."
+      },
+      "product_understanding": {
+        "status": "REVIEW_REQUIRED",
+        "evidence": "evidence\\observation.json",
+        "sha256": "7d552d220548eb12eeeda81529f9a8a6e291222b060b85d5894afcf4daca8bc7",
+        "output": "product_understanding.json",
+        "reason": "Existing form-oriented classifier is advisory; broader product analysis remains agent work."
+      },
+      "product_evolution": {
+        "status": "BLOCKED",
+        "reason": "Historical source investigation is not implemented in this runner."
+      }
+    },
+    "research": [],
+    "post_research": {
+      "discarded_signals": [],
+      "simultaneous_steps": [],
+      "outside_workflows": []
+    }
+  },
+  "gaps": [],
+  "collisions": [],
+  "feature_options": [],
+  "efficiency_improvements": [],
+  "ux_consolidation_options": [],
+  "status": "PARTIAL",
+  "functional_equivalence_verified": false,
+  "pre_mortem_required": true,
+  "review_gate": "human_required_before_build_phase"
+}

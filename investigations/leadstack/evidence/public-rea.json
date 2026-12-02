@@ -1,0 +1,881 @@
+{
+  "ok": true,
+  "data": {
+    "evidence_id": "ev_b7775292f578aaa4c5fa429d324a4f4959b2f5beed0f9adbdbf0852148674ccb",
+    "subject": {
+      "name": "public-documents.har",
+      "digest": {
+        "sha256": "57ad0a9a731918e8bb9b1af89b247ab2f9e1513f314931cc87a1d35ddeae5921"
+      },
+      "format": "file",
+      "architecture": null,
+      "local_path": "$INVESTIGATION_WORKSPACE/public-documents.har"
+    },
+    "provider": {
+      "id": "har-schema/lossless-json",
+      "name": "REA HAR capture adapter",
+      "version": "har-schema@2.0.0;jsonc-parser@3.3.1;lossless-json@4.3.1"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.analysis",
+    "operation": "inspect_web_network_capture",
+    "parameters": {
+      "capture_path": "$INVESTIGATION_WORKSPACE/public-documents.har",
+      "format": "har",
+      "record_ordinals": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sensitive_value_count": 0
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "artifact": {
+        "path": "$INVESTIGATION_WORKSPACE/public-documents.har",
+        "sha256": "57ad0a9a731918e8bb9b1af89b247ab2f9e1513f314931cc87a1d35ddeae5921",
+        "bytes": 6851
+      },
+      "format": "har",
+      "decoder": {
+        "id": "har-schema/lossless-json",
+        "name": "REA HAR capture adapter",
+        "version": "har-schema@2.0.0;jsonc-parser@3.3.1;lossless-json@4.3.1"
+      },
+      "container": {
+        "reported": {
+          "log": {
+            "version": "1.2",
+            "creator": {
+              "name": "Codex sanitized Playwright document observation",
+              "version": "1"
+            },
+            "entries": null
+          }
+        },
+        "numeric_literals": [],
+        "redactions": [],
+        "records_pointer": "/log/entries"
+      },
+      "total_records": 8,
+      "records": [
+        {
+          "ordinal": 0,
+          "location": {
+            "kind": "json-pointer",
+            "pointer": "/log/entries/0"
+          },
+          "reported": {
+            "startedDateTime": "2026-12-02T05:07:30.474Z",
+            "time": 1121,
+            "request": {
+              "method": "GET",
+              "url": "https://www.leadstack.dev/",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "queryString": [],
+              "headersSize": -1,
+              "bodySize": 0
+            },
+            "response": {
+              "status": 200,
+              "statusText": "",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "content": {
+                "size": 0,
+                "mimeType": "text/html"
+              },
+              "redirectURL": "",
+              "headersSize": -1,
+              "bodySize": -1
+            },
+            "cache": {},
+            "timings": {
+              "send": -1,
+              "wait": 1121,
+              "receive": -1
+            }
+          },
+          "binary_fields": [],
+          "numeric_literals": [
+            {
+              "pointer": "/time",
+              "producer_type": "json-number",
+              "literal": "1121"
+            },
+            {
+              "pointer": "/request/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/request/bodySize",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/status",
+              "producer_type": "json-number",
+              "literal": "200"
+            },
+            {
+              "pointer": "/response/content/size",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/response/bodySize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/send",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/wait",
+              "producer_type": "json-number",
+              "literal": "1121"
+            },
+            {
+              "pointer": "/timings/receive",
+              "producer_type": "json-number",
+              "literal": "-1"
+            }
+          ],
+          "redactions": [],
+          "limitations": [
+            "HAR text is producer-decoded Unicode. Original body bytes remain unknown unless content explicitly uses valid base64; declared sizes are preserved independently of retained bytes. mitmproxy 12.2.3 SaveHar may report null optional postData.text; that null is retained and omitted only from the upstream validation copy."
+          ]
+        },
+        {
+          "ordinal": 1,
+          "location": {
+            "kind": "json-pointer",
+            "pointer": "/log/entries/1"
+          },
+          "reported": {
+            "startedDateTime": "2026-12-02T05:07:32.877Z",
+            "time": 236,
+            "request": {
+              "method": "GET",
+              "url": "https://www.leadstack.dev/flatpack",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "queryString": [],
+              "headersSize": -1,
+              "bodySize": 0
+            },
+            "response": {
+              "status": 200,
+              "statusText": "",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "content": {
+                "size": 0,
+                "mimeType": "text/html"
+              },
+              "redirectURL": "",
+              "headersSize": -1,
+              "bodySize": -1
+            },
+            "cache": {},
+            "timings": {
+              "send": -1,
+              "wait": 236,
+              "receive": -1
+            }
+          },
+          "binary_fields": [],
+          "numeric_literals": [
+            {
+              "pointer": "/time",
+              "producer_type": "json-number",
+              "literal": "236"
+            },
+            {
+              "pointer": "/request/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/request/bodySize",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/status",
+              "producer_type": "json-number",
+              "literal": "200"
+            },
+            {
+              "pointer": "/response/content/size",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/response/bodySize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/send",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/wait",
+              "producer_type": "json-number",
+              "literal": "236"
+            },
+            {
+              "pointer": "/timings/receive",
+              "producer_type": "json-number",
+              "literal": "-1"
+            }
+          ],
+          "redactions": [],
+          "limitations": [
+            "HAR text is producer-decoded Unicode. Original body bytes remain unknown unless content explicitly uses valid base64; declared sizes are preserved independently of retained bytes. mitmproxy 12.2.3 SaveHar may report null optional postData.text; that null is retained and omitted only from the upstream validation copy."
+          ]
+        },
+        {
+          "ordinal": 2,
+          "location": {
+            "kind": "json-pointer",
+            "pointer": "/log/entries/2"
+          },
+          "reported": {
+            "startedDateTime": "2026-12-02T05:07:34.332Z",
+            "time": 369,
+            "request": {
+              "method": "GET",
+              "url": "https://www.leadstack.dev/docs/api",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "queryString": [],
+              "headersSize": -1,
+              "bodySize": 0
+            },
+            "response": {
+              "status": 200,
+              "statusText": "",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "content": {
+                "size": 0,
+                "mimeType": "text/html"
+              },
+              "redirectURL": "",
+              "headersSize": -1,
+              "bodySize": -1
+            },
+            "cache": {},
+            "timings": {
+              "send": -1,
+              "wait": 369,
+              "receive": -1
+            }
+          },
+          "binary_fields": [],
+          "numeric_literals": [
+            {
+              "pointer": "/time",
+              "producer_type": "json-number",
+              "literal": "369"
+            },
+            {
+              "pointer": "/request/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/request/bodySize",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/status",
+              "producer_type": "json-number",
+              "literal": "200"
+            },
+            {
+              "pointer": "/response/content/size",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/response/bodySize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/send",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/wait",
+              "producer_type": "json-number",
+              "literal": "369"
+            },
+            {
+              "pointer": "/timings/receive",
+              "producer_type": "json-number",
+              "literal": "-1"
+            }
+          ],
+          "redactions": [],
+          "limitations": [
+            "HAR text is producer-decoded Unicode. Original body bytes remain unknown unless content explicitly uses valid base64; declared sizes are preserved independently of retained bytes. mitmproxy 12.2.3 SaveHar may report null optional postData.text; that null is retained and omitted only from the upstream validation copy."
+          ]
+        },
+        {
+          "ordinal": 3,
+          "location": {
+            "kind": "json-pointer",
+            "pointer": "/log/entries/3"
+          },
+          "reported": {
+            "startedDateTime": "2026-12-02T05:07:34.730Z",
+            "time": 227,
+            "request": {
+              "method": "GET",
+              "url": "https://www.leadstack.dev/docs/architecture",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "queryString": [],
+              "headersSize": -1,
+              "bodySize": 0
+            },
+            "response": {
+              "status": 200,
+              "statusText": "",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "content": {
+                "size": 0,
+                "mimeType": "text/html"
+              },
+              "redirectURL": "",
+              "headersSize": -1,
+              "bodySize": -1
+            },
+            "cache": {},
+            "timings": {
+              "send": -1,
+              "wait": 227,
+              "receive": -1
+            }
+          },
+          "binary_fields": [],
+          "numeric_literals": [
+            {
+              "pointer": "/time",
+              "producer_type": "json-number",
+              "literal": "227"
+            },
+            {
+              "pointer": "/request/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/request/bodySize",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/status",
+              "producer_type": "json-number",
+              "literal": "200"
+            },
+            {
+              "pointer": "/response/content/size",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/response/bodySize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/send",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/wait",
+              "producer_type": "json-number",
+              "literal": "227"
+            },
+            {
+              "pointer": "/timings/receive",
+              "producer_type": "json-number",
+              "literal": "-1"
+            }
+          ],
+          "redactions": [],
+          "limitations": [
+            "HAR text is producer-decoded Unicode. Original body bytes remain unknown unless content explicitly uses valid base64; declared sizes are preserved independently of retained bytes. mitmproxy 12.2.3 SaveHar may report null optional postData.text; that null is retained and omitted only from the upstream validation copy."
+          ]
+        },
+        {
+          "ordinal": 4,
+          "location": {
+            "kind": "json-pointer",
+            "pointer": "/log/entries/4"
+          },
+          "reported": {
+            "startedDateTime": "2026-12-02T05:07:34.981Z",
+            "time": 142,
+            "request": {
+              "method": "GET",
+              "url": "https://www.leadstack.dev/docs/updating",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "queryString": [],
+              "headersSize": -1,
+              "bodySize": 0
+            },
+            "response": {
+              "status": 200,
+              "statusText": "",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "content": {
+                "size": 0,
+                "mimeType": "text/html"
+              },
+              "redirectURL": "",
+              "headersSize": -1,
+              "bodySize": -1
+            },
+            "cache": {},
+            "timings": {
+              "send": -1,
+              "wait": 142,
+              "receive": -1
+            }
+          },
+          "binary_fields": [],
+          "numeric_literals": [
+            {
+              "pointer": "/time",
+              "producer_type": "json-number",
+              "literal": "142"
+            },
+            {
+              "pointer": "/request/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/request/bodySize",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/status",
+              "producer_type": "json-number",
+              "literal": "200"
+            },
+            {
+              "pointer": "/response/content/size",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/response/bodySize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/send",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/wait",
+              "producer_type": "json-number",
+              "literal": "142"
+            },
+            {
+              "pointer": "/timings/receive",
+              "producer_type": "json-number",
+              "literal": "-1"
+            }
+          ],
+          "redactions": [],
+          "limitations": [
+            "HAR text is producer-decoded Unicode. Original body bytes remain unknown unless content explicitly uses valid base64; declared sizes are preserved independently of retained bytes. mitmproxy 12.2.3 SaveHar may report null optional postData.text; that null is retained and omitted only from the upstream validation copy."
+          ]
+        },
+        {
+          "ordinal": 5,
+          "location": {
+            "kind": "json-pointer",
+            "pointer": "/log/entries/5"
+          },
+          "reported": {
+            "startedDateTime": "2026-12-02T05:07:35.252Z",
+            "time": 362,
+            "request": {
+              "method": "GET",
+              "url": "https://www.leadstack.dev/security",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "queryString": [],
+              "headersSize": -1,
+              "bodySize": 0
+            },
+            "response": {
+              "status": 200,
+              "statusText": "",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "content": {
+                "size": 0,
+                "mimeType": "text/html"
+              },
+              "redirectURL": "",
+              "headersSize": -1,
+              "bodySize": -1
+            },
+            "cache": {},
+            "timings": {
+              "send": -1,
+              "wait": 362,
+              "receive": -1
+            }
+          },
+          "binary_fields": [],
+          "numeric_literals": [
+            {
+              "pointer": "/time",
+              "producer_type": "json-number",
+              "literal": "362"
+            },
+            {
+              "pointer": "/request/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/request/bodySize",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/status",
+              "producer_type": "json-number",
+              "literal": "200"
+            },
+            {
+              "pointer": "/response/content/size",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/response/bodySize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/send",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/wait",
+              "producer_type": "json-number",
+              "literal": "362"
+            },
+            {
+              "pointer": "/timings/receive",
+              "producer_type": "json-number",
+              "literal": "-1"
+            }
+          ],
+          "redactions": [],
+          "limitations": [
+            "HAR text is producer-decoded Unicode. Original body bytes remain unknown unless content explicitly uses valid base64; declared sizes are preserved independently of retained bytes. mitmproxy 12.2.3 SaveHar may report null optional postData.text; that null is retained and omitted only from the upstream validation copy."
+          ]
+        },
+        {
+          "ordinal": 6,
+          "location": {
+            "kind": "json-pointer",
+            "pointer": "/log/entries/6"
+          },
+          "reported": {
+            "startedDateTime": "2026-12-02T05:07:35.678Z",
+            "time": 365,
+            "request": {
+              "method": "GET",
+              "url": "https://www.leadstack.dev/webinar",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "queryString": [],
+              "headersSize": -1,
+              "bodySize": 0
+            },
+            "response": {
+              "status": 200,
+              "statusText": "",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "content": {
+                "size": 0,
+                "mimeType": "text/html"
+              },
+              "redirectURL": "",
+              "headersSize": -1,
+              "bodySize": -1
+            },
+            "cache": {},
+            "timings": {
+              "send": -1,
+              "wait": 365,
+              "receive": -1
+            }
+          },
+          "binary_fields": [],
+          "numeric_literals": [
+            {
+              "pointer": "/time",
+              "producer_type": "json-number",
+              "literal": "365"
+            },
+            {
+              "pointer": "/request/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/request/bodySize",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/status",
+              "producer_type": "json-number",
+              "literal": "200"
+            },
+            {
+              "pointer": "/response/content/size",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/response/bodySize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/send",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/wait",
+              "producer_type": "json-number",
+              "literal": "365"
+            },
+            {
+              "pointer": "/timings/receive",
+              "producer_type": "json-number",
+              "literal": "-1"
+            }
+          ],
+          "redactions": [],
+          "limitations": [
+            "HAR text is producer-decoded Unicode. Original body bytes remain unknown unless content explicitly uses valid base64; declared sizes are preserved independently of retained bytes. mitmproxy 12.2.3 SaveHar may report null optional postData.text; that null is retained and omitted only from the upstream validation copy."
+          ]
+        },
+        {
+          "ordinal": 7,
+          "location": {
+            "kind": "json-pointer",
+            "pointer": "/log/entries/7"
+          },
+          "reported": {
+            "startedDateTime": "2026-12-02T05:07:36.075Z",
+            "time": 427,
+            "request": {
+              "method": "GET",
+              "url": "https://www.leadstack.dev/leadstack-vs-gohighlevel",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "queryString": [],
+              "headersSize": -1,
+              "bodySize": 0
+            },
+            "response": {
+              "status": 200,
+              "statusText": "",
+              "httpVersion": "",
+              "cookies": [],
+              "headers": [],
+              "content": {
+                "size": 0,
+                "mimeType": "text/html"
+              },
+              "redirectURL": "",
+              "headersSize": -1,
+              "bodySize": -1
+            },
+            "cache": {},
+            "timings": {
+              "send": -1,
+              "wait": 427,
+              "receive": -1
+            }
+          },
+          "binary_fields": [],
+          "numeric_literals": [
+            {
+              "pointer": "/time",
+              "producer_type": "json-number",
+              "literal": "427"
+            },
+            {
+              "pointer": "/request/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/request/bodySize",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/status",
+              "producer_type": "json-number",
+              "literal": "200"
+            },
+            {
+              "pointer": "/response/content/size",
+              "producer_type": "json-number",
+              "literal": "0"
+            },
+            {
+              "pointer": "/response/headersSize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/response/bodySize",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/send",
+              "producer_type": "json-number",
+              "literal": "-1"
+            },
+            {
+              "pointer": "/timings/wait",
+              "producer_type": "json-number",
+              "literal": "427"
+            },
+            {
+              "pointer": "/timings/receive",
+              "producer_type": "json-number",
+              "literal": "-1"
+            }
+          ],
+          "redactions": [],
+          "limitations": [
+            "HAR text is producer-decoded Unicode. Original body bytes remain unknown unless content explicitly uses valid base64; declared sizes are preserved independently of retained bytes. mitmproxy 12.2.3 SaveHar may report null optional postData.text; that null is retained and omitted only from the upstream validation copy."
+          ]
+        }
+      ],
+      "runtime_attribution": "unknown",
+      "limitations": [
+        "This is retained producer evidence, without live browser transaction IDs, scenario provenance, execution attribution or deployment authenticity. Recorded URLs are never fetched.",
+        "Every record is decoded before selection; no partial success is returned on malformed input or a resource limit.",
+        "Known authentication headers/cookies and explicitly marked literal values are excluded. Unknown extension names do not establish sensitivity.",
+        "A 32 MiB input, 96 MiB reply and 64-level nesting budget bound complete evidence. HAR uses a 192 MiB Node old-generation heap; native decoding uses a 768 MiB Linux address-space limit. Each owned command has a 30-second deadline with independent cleanup."
+      ]
+    },
+    "confidence": "observed",
+    "authority": "historical-reference",
+    "environment": null,
+    "limitations": [
+      "This is retained producer evidence, without live browser transaction IDs, scenario provenance, execution attribution or deployment authenticity. Recorded URLs are never fetched.",
+      "Every record is decoded before selection; no partial success is returned on malformed input or a resource limit.",
+      "Known authentication headers/cookies and explicitly marked literal values are excluded. Unknown extension names do not establish sensitivity.",
+      "A 32 MiB input, 96 MiB reply and 64-level nesting budget bound complete evidence. HAR uses a 192 MiB Node old-generation heap; native decoding uses a 768 MiB Linux address-space limit. Each owned command has a 30-second deadline with independent cleanup."
+    ],
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "$INVESTIGATION_WORKSPACE/public-documents.har"
+      }
+    ],
+    "evidence_links": []
+  },
+  "meta": {
+    "command": "inspect-web-network-capture",
+    "duration": "1997ms"
+  }
+}

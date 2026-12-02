@@ -1,0 +1,119 @@
+[
+  {
+    "gap_id": "f06",
+    "capability": "add_job repo:graphile/worker",
+    "candidates": [
+      {
+        "path": "website/docs/schema.md",
+        "repository": {
+          "id": "MDEwOlJlcG9zaXRvcnkxNzMzMzI0ODM=",
+          "isFork": false,
+          "isPrivate": false,
+          "nameWithOwner": "graphile/worker",
+          "url": "https://github.com/graphile/worker"
+        }
+      },
+      {
+        "path": "website/docs/job-key.md",
+        "repository": {
+          "id": "MDEwOlJlcG9zaXRvcnkxNzMzMzI0ODM=",
+          "isFork": false,
+          "isPrivate": false,
+          "nameWithOwner": "graphile/worker",
+          "url": "https://github.com/graphile/worker"
+        }
+      },
+      {
+        "path": "sql/000012.sql",
+        "repository": {
+          "id": "MDEwOlJlcG9zaXRvcnkxNzMzMzI0ODM=",
+          "isFork": false,
+          "isPrivate": false,
+          "nameWithOwner": "graphile/worker",
+          "url": "https://github.com/graphile/worker"
+        }
+      },
+      {
+        "path": "sql/000007.sql",
+        "repository": {
+          "id": "MDEwOlJlcG9zaXRvcnkxNzMzMzI0ODM=",
+          "isFork": false,
+          "isPrivate": false,
+          "nameWithOwner": "graphile/worker",
+          "url": "https://github.com/graphile/worker"
+        }
+      },
+      {
+        "path": "sql/000016.sql",
+        "repository": {
+          "id": "MDEwOlJlcG9zaXRvcnkxNzMzMzI0ODM=",
+          "isFork": false,
+          "isPrivate": false,
+          "nameWithOwner": "graphile/worker",
+          "url": "https://github.com/graphile/worker"
+        }
+      }
+    ],
+    "collision": {
+      "repo": "graphile/worker",
+      "action": "merge_review_required"
+    }
+  },
+  {
+    "gap_id": "f03",
+    "capability": "CREATE POLICY repo:postgres/postgres",
+    "candidates": [
+      {
+        "path": "doc/src/sgml/ref/create_policy.sgml",
+        "repository": {
+          "id": "MDEwOlJlcG9zaXRvcnk5Mjc0NDI=",
+          "isFork": false,
+          "isPrivate": false,
+          "nameWithOwner": "postgres/postgres",
+          "url": "https://github.com/postgres/postgres"
+        }
+      },
+      {
+        "path": "src/backend/commands/policy.c",
+        "repository": {
+          "id": "MDEwOlJlcG9zaXRvcnk5Mjc0NDI=",
+          "isFork": false,
+          "isPrivate": false,
+          "nameWithOwner": "postgres/postgres",
+          "url": "https://github.com/postgres/postgres"
+        }
+      },
+      {
+        "path": "src/include/commands/policy.h",
+        "repository": {
+          "id": "MDEwOlJlcG9zaXRvcnk5Mjc0NDI=",
+          "isFork": false,
+          "isPrivate": false,
+          "nameWithOwner": "postgres/postgres",
+          "url": "https://github.com/postgres/postgres"
+        }
+      },
+      {
+        "path": "doc/src/sgml/ref/drop_policy.sgml",
+        "repository": {
+          "id": "MDEwOlJlcG9zaXRvcnk5Mjc0NDI=",
+          "isFork": false,
+          "isPrivate": false,
+          "nameWithOwner": "postgres/postgres",
+          "url": "https://github.com/postgres/postgres"
+        }
+      },
+      {
+        "path": "doc/src/sgml/ref/alter_policy.sgml",
+        "repository": {
+          "id": "MDEwOlJlcG9zaXRvcnk5Mjc0NDI=",
+          "isFork": false,
+          "isPrivate": false,
+          "nameWithOwner": "postgres/postgres",
+          "url": "https://github.com/postgres/postgres"
+        }
+      }
+    ],
+    "collision": null
+  }
+]

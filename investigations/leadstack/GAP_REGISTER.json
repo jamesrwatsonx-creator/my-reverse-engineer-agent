@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "target_slug": "leadstack",
+  "assessment": "ASSESSED",
+  "no_gaps_reason": null,
+  "items": [
+    {
+      "id": "f02",
+      "feature_id": "F02",
+      "obligation_id": "F02-runtime",
+      "route_id": "frontend-motion",
+      "priority": "normal",
+      "limitation": "missing-evidence",
+      "knowledge_status": "OBSERVED",
+      "functional_status": "NOT_RUN",
+      "disposition": "DEFERRED",
+      "evidence": [
+        "E02"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "Public evidence does not resolve this obligation",
+      "residual": "Video playback, pricing click and broader responsive coverage",
+      "acceptance": "Test playback in a declared browser matrix and verify pricing landing.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E02"
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "feature_id": "F03",
+      "obligation_id": "F03-runtime",
+      "route_id": "auth-permissions",
+      "priority": "critical",
+      "limitation": "restricted",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED",
+      "evidence": [
+        "E03"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "No authorized original workspace or representative artifact supplied",
+      "residual": "Roles, real target tenancy and invitations",
+      "acceptance": "Compare agency admin and two client roles in an authorized sandbox.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E03"
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "feature_id": "F04",
+      "obligation_id": "F04-runtime",
+      "route_id": "business-logic",
+      "priority": "critical",
+      "limitation": "restricted",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED",
+      "evidence": [
+        "E04"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "No authorized original workspace or representative artifact supplied",
+      "residual": "Pipeline transitions and lost-reason behavior",
+      "acceptance": "Exercise valid move, stale update, lost reason and audit.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E04"
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "feature_id": "F05",
+      "obligation_id": "F05-runtime",
+      "route_id": "api-contract",
+      "priority": "critical",
+      "limitation": "restricted",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED",
+      "evidence": [
+        "E04"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "No authorized original workspace or representative artifact supplied",
+      "residual": "Lead matching, validation and duplicate handling",
+      "acceptance": "Test form publication, repeat, conflict, attribution and resulting contact.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E04"
+        }
+      ]
+    },
+    {
+      "id": "f06",
+      "feature_id": "F06",
+      "obligation_id": "F06-runtime",
+      "route_id": "async-workflow",
+      "priority": "critical",
+      "limitation": "restricted",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED",
+      "evidence": [
+        "E03"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "No authorized original workspace or representative artifact supplied",
+      "residual": "Pause, retries and consent semantics",
+      "acceptance": "Schedule actions and compare pause and retry at step boundaries.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E03"
+        }
+      ]
+    },
+    {
+      "id": "f07",
+      "feature_id": "F07",
+      "obligation_id": "F07-runtime",
+      "route_id": "agent-behavior",
+      "priority": "high",
+      "limitation": "restricted",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED",
+      "evidence": [
+        "E03"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "No authorized original workspace or representative artifact supplied",
+      "residual": "Channel routing and AI handover",
+      "acceptance": "Exercise one test thread and owned providers before expanding.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E03"
+        }
+      ]
+    },
+    {
+      "id": "f08",
+      "feature_id": "F08",
+      "obligation_id": "F08-runtime",
+      "route_id": "integrations",
+      "priority": "high",
+      "limitation": "restricted",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED",
+      "evidence": [
+        "E04"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "No authorized original workspace or representative artifact supplied",
+      "residual": "Calendar, payment, quotes and invoice state",
+      "acceptance": "Run conflict, cancel, refund and duplicated receipt checks.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E04"
+        }
+      ]
+    },
+    {
+      "id": "f09",
+      "feature_id": "F09",
+      "obligation_id": "F09-runtime",
+      "route_id": "deployment",
+      "priority": "normal",
+      "limitation": "restricted",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED",
+      "evidence": [
+        "E03"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "No authorized original workspace or representative artifact supplied",
+      "residual": "Provider publishing and rollback",
+      "acceptance": "Publish versioned fixture with an embedded form and verify rollback.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E03"
+        }
+      ]
+    },
+    {
+      "id": "f10",
+      "feature_id": "F10",
+      "obligation_id": "F10-runtime",
+      "route_id": "integrations",
+      "priority": "normal",
+      "limitation": "restricted",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED",
+      "evidence": [
+        "E03"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "No authorized original workspace or representative artifact supplied",
+      "residual": "Meta beta and scheduling semantics",
+      "acceptance": "Use owned Meta sandbox and check a scheduled post outcome.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E03"
+        }
+      ]
+    },
+    {
+      "id": "f11",
+      "feature_id": "F11",
+      "obligation_id": "F11-runtime",
+      "route_id": "migration",
+      "priority": "high",
+      "limitation": "unavailable-data",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "NOT_RUN",
+      "disposition": "DEFERRED",
+      "evidence": [
+        "E02"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "Public evidence does not resolve this obligation",
+      "residual": "Importer mappings and re-run behavior",
+      "acceptance": "Compare row totals and reconciliation on a synthetic export.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E02"
+        }
+      ]
+    },
+    {
+      "id": "f12",
+      "feature_id": "F12",
+      "obligation_id": "F12-runtime",
+      "route_id": "api-contract",
+      "priority": "critical",
+      "limitation": "restricted",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED",
+      "evidence": [
+        "E04"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "No authorized original workspace or representative artifact supplied",
+      "residual": "Runtime API and webhook behavior",
+      "acceptance": "Compare owned test-key requests with the versioned contract.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E04"
+        }
+      ]
+    },
+    {
+      "id": "f13",
+      "feature_id": "F13",
+      "obligation_id": "F13-runtime",
+      "route_id": "feature-discovery",
+      "priority": "normal",
+      "limitation": "missing-evidence",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "NOT_RUN",
+      "disposition": "DEFERRED",
+      "evidence": [
+        "E07"
+      ],
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "reason": "Public evidence does not resolve this obligation",
+      "residual": "Actual feature rollout and secondary journeys",
+      "acceptance": "Record authorized workspace feature flags and representative journeys.",
+      "hypotheses": [],
+      "attempts": [
+        {
+          "result": "OBSERVED",
+          "receipt": "E07"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "target_slug": "leadstack",
+  "assessment": "ASSESSED",
+  "items": [
+    {
+      "id": "public-document-har-fallback",
+      "capability_id": "public-document-evidence",
+      "kind": "METHOD",
+      "proposer": "Codex",
+      "summary": "A minimal synthetic HAR derivative can preserve labeled public navigation evidence and feed REA without retaining headers or bodies.",
+      "context": "Anonymous marketing routes where repo runner accepts a local JS artifact but cannot acquire URLs",
+      "limitations": "Browser metadata captures response reachability; offline parser neither enriches backend evidence nor proves behavior. Review before promotion.",
+      "evidence": [
+        {
+          "path": "investigations/leadstack/evidence/public-rea.json",
+          "sha256": "c623d163f8e5cef023145c8583fa3b516e3f8cedf61ac861039b11ae6dd3f5ef"
+        }
+      ]
+    }
+  ]
+}

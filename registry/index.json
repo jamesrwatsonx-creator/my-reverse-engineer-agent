@@ -20,6 +20,19 @@
         "a2a",
         "business-agents"
       ]
+    },
+    {
+      "slug": "leadstack",
+      "name": "LeadStack",
+      "type": "web",
+      "url": "https://www.leadstack.dev/",
+      "status": "PARTIAL",
+      "last_reviewed": "2026-12-02",
+      "summary": "Public home and Flatpack interactions verified. Documented CRM obligations and owned feasibility checks support a partial clean reconstruction package.",
+      "tags": [
+        "web",
+        "research"
+      ]
     }
   ]
 }

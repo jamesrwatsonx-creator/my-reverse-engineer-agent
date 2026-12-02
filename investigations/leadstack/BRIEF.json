@@ -1,0 +1,23 @@
+{
+  "slug": "leadstack",
+  "name": "LeadStack",
+  "target": "https://www.leadstack.dev/",
+  "kind": "web",
+  "mode": "research",
+  "goal": "Public behavior and independent reconstruction specification",
+  "created_at": "2026-12-02T05:06:05.286174+00:00",
+  "authorization": "Public research and local owned fixtures per directive",
+  "build_authorized": false,
+  "destination": null,
+  "acceptance": [
+    "Evidence-backed specifications and per-feature disposition",
+    "Bounded feasibility and integrity receipts"
+  ],
+  "constraints": [
+    "Public homepage and Flatpack and linked supporting materials",
+    "No live writes or private target surfaces",
+    "No comparator findings read",
+    "No numeric comparator budget supplied"
+  ],
+  "owner_questions": []
+}

@@ -1,0 +1,18 @@
+{
+  "context_id": "leadstack-public",
+  "fixture_id": "public-navigation",
+  "baseline": {
+    "context_id": "leadstack-public",
+    "fixture_id": "public-navigation",
+    "gates": {
+      "functional": "BLOCKED"
+    }
+  },
+  "challenger": {
+    "context_id": "leadstack-public",
+    "fixture_id": "public-navigation",
+    "gates": {
+      "functional": "PASS"
+    }
+  }
+}

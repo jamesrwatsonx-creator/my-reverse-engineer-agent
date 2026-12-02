@@ -1,0 +1,24 @@
+{
+  "governing_revision": "5d7119db5ea16d4466a9d80f13e6b274c6dfc6f7",
+  "original_local_research_commit": "8f029ca7f2397fb5f7077ab06c69da56a47d16da",
+  "original_local_handoff_commit": "6c76c1e11f1624a04546b072406d8978fb11391a",
+  "original_zip_sha256": "762c838820342f556f964e4e12982f01ac8744b870db105634a51b36e5a632fa",
+  "redactions": [
+    {
+      "file": "evidence/native-owned-rea.json",
+      "original_sha256": "f8ce244309126c2aecc52c86d0bda4c45b7c5f838a04821d64bdf3f2c9fbf904",
+      "published_sha256": "e98da7a07116dbf839b93d405888d9b8a6bf42323cc74ad9f07561d99f455983"
+    },
+    {
+      "file": "evidence/native-owned-rea-evidence.json",
+      "original_sha256": "7658e8cbda086d78fa0aa15e95746dfa6f37aec26ecdf3284255d550aaae31cd",
+      "published_sha256": "f19ea6bc89ab941db6ffc8245a13a0bdee78bdeeb58355844d1616657ab14936"
+    },
+    {
+      "file": "evidence/public-rea.json",
+      "original_sha256": "b42bc1c047c44325ea8e497d6b7ebcfd3eca76f3d41b7f6d6386f670f7af3a51",
+      "published_sha256": "c623d163f8e5cef023145c8583fa3b516e3f8cedf61ac861039b11ae6dd3f5ef"
+    }
+  ],
+  "scope": "Publication only. Existing evidence, findings, capability dispositions and tests preserved. Three provider JSON files use a workspace placeholder. The receipt and learning reference use hashes of the published copies. Provider evidence IDs and internal digests refer to the original tool outputs."
+}

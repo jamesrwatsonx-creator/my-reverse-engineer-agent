@@ -1,0 +1,21 @@
+{
+  "category": "unclassified",
+  "primary_job": "unknown",
+  "main_user_types": [],
+  "observed_capabilities": [],
+  "related_apps_and_jobs": [],
+  "feature_options": [],
+  "efficiency_improvements": [],
+  "evolution": {
+    "decision_history": [],
+    "bolted_on_features": [],
+    "intentional_architecture": [],
+    "redesign_candidates": [],
+    "sources_consulted": [],
+    "note": "No historical evidence available for this new fixture."
+  },
+  "sources": [
+    "evidence/observation.json"
+  ],
+  "suggestions_are_advisory": true
+}

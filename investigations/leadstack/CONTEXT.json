@@ -1,0 +1,15 @@
+{
+  "instruction_revision": "5db53aa5def10ae36de693ed702757392a0e4717",
+  "tool_registry_revision": "5db53aa5def10ae36de693ed702757392a0e4717",
+  "knowledge_revision": "1a0d584d5fee2edd7194aa17e749a4ec9ffeb907",
+  "retrieved_ids": [],
+  "planned_tools": [
+    "rea",
+    "playwright",
+    "github",
+    "postgres"
+  ],
+  "upstream_review": "UPSTREAM_REVIEW.md",
+  "gap_register": "GAP_REGISTER.json",
+  "note": "No reviewed knowledge cards. Main governs; corrected runner and local owned fixtures supply scoped receipts."
+}

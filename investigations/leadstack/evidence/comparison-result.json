@@ -1,0 +1,6 @@
+{
+  "result": "INCOMPARABLE",
+  "reason": "Hard gates not all passed",
+  "metrics": {},
+  "structural_comparison_only": true
+}

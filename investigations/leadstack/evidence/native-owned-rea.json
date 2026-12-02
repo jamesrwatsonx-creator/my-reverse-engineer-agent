@@ -1,0 +1,14 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "functional_equivalence_verified": false,
+  "command": [
+    "$INVESTIGATION_WORKSPACE/provider/node_modules/.bin\\rea.CMD",
+    "analyze-javascript-application",
+    "$INVESTIGATION_WORKSPACE\\owned-js",
+    "--json"
+  ],
+  "exit_code": 0,
+  "evidence": "evidence\\rea.json",
+  "sha256": "f19ea6bc89ab941db6ffc8245a13a0bdee78bdeeb58355844d1616657ab14936",
+  "reason": "Provider output requires evidence-contract and scope review"
+}

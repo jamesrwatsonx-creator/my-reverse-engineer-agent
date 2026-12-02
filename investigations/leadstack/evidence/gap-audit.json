@@ -1,0 +1,93 @@
+{
+  "valid": true,
+  "errors": [],
+  "unresolved": [
+    {
+      "id": "f02",
+      "priority": "normal",
+      "knowledge_status": "OBSERVED",
+      "functional_status": "NOT_RUN",
+      "disposition": "DEFERRED"
+    },
+    {
+      "id": "f03",
+      "priority": "critical",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED"
+    },
+    {
+      "id": "f04",
+      "priority": "critical",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED"
+    },
+    {
+      "id": "f05",
+      "priority": "critical",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED"
+    },
+    {
+      "id": "f06",
+      "priority": "critical",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED"
+    },
+    {
+      "id": "f07",
+      "priority": "high",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED"
+    },
+    {
+      "id": "f08",
+      "priority": "high",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED"
+    },
+    {
+      "id": "f09",
+      "priority": "normal",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED"
+    },
+    {
+      "id": "f10",
+      "priority": "normal",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED"
+    },
+    {
+      "id": "f11",
+      "priority": "high",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "NOT_RUN",
+      "disposition": "DEFERRED"
+    },
+    {
+      "id": "f12",
+      "priority": "critical",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "BLOCKED",
+      "disposition": "BLOCKED"
+    },
+    {
+      "id": "f13",
+      "priority": "normal",
+      "knowledge_status": "DOCUMENTED",
+      "functional_status": "NOT_RUN",
+      "disposition": "DEFERRED"
+    }
+  ],
+  "gap_count": 12,
+  "structural_only": true,
+  "functional_equivalence_certified": false
+}

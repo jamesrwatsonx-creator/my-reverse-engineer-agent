@@ -1,0 +1,286 @@
+{
+  "scope": "Public GETs and local presentation controls",
+  "browser": "158.0.8127.89",
+  "initial": {
+    "forms": [],
+    "fields": [],
+    "text": []
+  },
+  "surfaces": [
+    {
+      "title": "LeadStack — Own Your CRM, Never Rent It Again",
+      "headings": [
+        "Own the CRM.",
+        "Your sub-accounts",
+        "What is LeadStack?",
+        "From sign-up to a live client workspace, in one hour.",
+        "You're up and running",
+        "Create your first client sub-account",
+        "Build a form, attach an automation",
+        "Switch on the WhatsApp AI agent",
+        "Generate the client's marketing site",
+        "Schedule social posts to Facebook & Instagram*",
+        "Hand the keys over",
+        "Every client gets the whole stack.",
+        "Pipeline / Kanban",
+        "Form builder + embed",
+        "Workflows · Speed-to-Lead",
+        "Website builder",
+        "Everything an agency needs. Nothing it doesn't.",
+        "Multi-tenant by default",
+        "Sites + VSL funnels, included",
+        "Pipelines that stay in sync",
+        "Speed-to-Lead — with the receipts",
+        "Compliance baked in",
+        "An AI agent that answers — and acts — 24/7",
+        "$0 per client. Forever.",
+        "An assistant that does the work",
+        "Yours, not rented",
+        "Calendar + tasks",
+        "Lock in BFCM 50% Off Deal pricing. Forever.",
+        "No snapshot tax. No SaaS landlord.",
+        "What you actually replace",
+        "See how LeadStack stacks up.",
+        "It's a business in a repo.",
+        "Your logo",
+        "Your name",
+        "Your domain",
+        "Your colors",
+        "Your pricing",
+        "Your sender",
+        "Real agencies replacing GHL with LEADSTACK",
+        "One payment. No subscription",
+        "Members already shipping",
+        "Plug into your favorite tools.",
+        "Frequently asked",
+        "Set up your first client workspace fast.",
+        "Product",
+        "Compare",
+        "Community",
+        "Legal"
+      ],
+      "forms": 0,
+      "faq": 0,
+      "viewport": [
+        1366,
+        900
+      ],
+      "font": "\"Times New Roman\"",
+      "path": "/",
+      "url": "https://www.leadstack.dev/",
+      "status": 200,
+      "utc": "2026-12-02T05:07:30.474Z",
+      "featuresAnchor": 1,
+      "themeButtons": 1
+    },
+    {
+      "title": "IKEA For Your Agency — a letter from Ben",
+      "headings": [
+        "IKEA FOR\nYOUR AGENCY*",
+        "YOU KNOW IKEA.",
+        "IKEA FOR YOUR AGENCY.",
+        "GREAT PRODUCT.",
+        "GREAT PRICE.",
+        "THE CATCH?",
+        "HERE'S WHAT EVERYONE GETS WRONG ABOUT THE CATCH.",
+        "HOW DID WE END UP RENTING EVERYTHING ANYWAY?",
+        "MARKETERS LIE. FIVE-STAR REVIEWS FROM PEOPLE WHO BUILT IT DON'T.",
+        "THIS ISN'T FOR EVERYONE.",
+        "THE WEBINAR",
+        "QUESTIONS PEOPLE ASK"
+      ],
+      "forms": 0,
+      "faq": 5,
+      "viewport": [
+        1366,
+        900
+      ],
+      "font": "Anton, \"Anton Fallback\", Impact, \"Arial Narrow\", sans-serif",
+      "path": "/flatpack",
+      "url": "https://www.leadstack.dev/flatpack",
+      "status": 200,
+      "utc": "2026-12-02T05:07:32.877Z",
+      "disclosureClickAndKeyboard": true,
+      "webinarCTA": "/webinar?from=flatpack",
+      "pricingCTA": "/?from=flatpack#pricing",
+      "videoControl": 1,
+      "mobile": {
+        "viewport": 390,
+        "document": 390
+      }
+    },
+    {
+      "title": "API reference",
+      "headings": [
+        "LeadStack public API",
+        "Quickstart",
+        "Authentication",
+        "Key format",
+        "Scopes",
+        "Live vs test mode",
+        "Versioning",
+        "Errors",
+        "Rate limits",
+        "Idempotency",
+        "Contacts",
+        "Object",
+        "List",
+        "Deals",
+        "Tasks",
+        "Field Services",
+        "Events",
+        "Forms ingest",
+        "Webhooks",
+        "Envelope",
+        "Signature",
+        "Retries + circuit breaker",
+        "Event types"
+      ],
+      "forms": 0,
+      "faq": 0,
+      "viewport": [
+        1366,
+        900
+      ],
+      "font": "\"Times New Roman\"",
+      "path": "/docs/api",
+      "url": "https://www.leadstack.dev/docs/api",
+      "status": 200,
+      "utc": "2026-12-02T05:07:34.332Z"
+    },
+    {
+      "title": "Architecture",
+      "headings": [
+        "LeadStack — what's in the box"
+      ],
+      "forms": 0,
+      "faq": 0,
+      "viewport": [
+        1366,
+        900
+      ],
+      "font": "\"Times New Roman\"",
+      "path": "/docs/architecture",
+      "url": "https://www.leadstack.dev/docs/architecture",
+      "status": 200,
+      "utc": "2026-12-02T05:07:34.730Z"
+    },
+    {
+      "title": "Keeping your app up to date — LeadStack",
+      "headings": [
+        "Keeping your app up to date with the org build",
+        "The easy way: ask Claude Code",
+        "The mental model",
+        "One-time setup (do this once per machine)",
+        "Each time you want the latest org build",
+        "If you see merge conflicts",
+        "After updating — don't forget",
+        "Quick reference",
+        "Common questions"
+      ],
+      "forms": 0,
+      "faq": 0,
+      "viewport": [
+        1366,
+        900
+      ],
+      "font": "\"Times New Roman\"",
+      "path": "/docs/updating",
+      "url": "https://www.leadstack.dev/docs/updating",
+      "status": 200,
+      "utc": "2026-12-02T05:07:34.981Z"
+    },
+    {
+      "title": "LeadStack — Own Your CRM, Never Rent It Again",
+      "headings": [
+        "Security",
+        "How YourCRM works — context first",
+        "1. Built on best-in-class managed services",
+        "2. Fail-closed by default",
+        "3. Workspace isolation, enforced three times",
+        "4. Roles and access control",
+        "5. Secrets and credentials",
+        "6. Public links that can't be forged",
+        "7. Verified integrations",
+        "8. AI, with a human in the loop",
+        "9. One deployment, one owner — a smaller blast radius",
+        "10. No black box",
+        "11. What's on you (honesty matters)",
+        "12. Reporting a security concern"
+      ],
+      "forms": 0,
+      "faq": 0,
+      "viewport": [
+        1366,
+        900
+      ],
+      "font": "\"Times New Roman\"",
+      "path": "/security",
+      "url": "https://www.leadstack.dev/security",
+      "status": 200,
+      "utc": "2026-12-02T05:07:35.252Z"
+    },
+    {
+      "title": "Own the CRM. Fire the Landlord — Free Webinar",
+      "headings": [
+        "OWN THE CRM.\nFIRE THE LANDLORD.",
+        "WHAT YOU'LL SEE",
+        "QUICK QUESTIONS"
+      ],
+      "forms": 1,
+      "faq": 4,
+      "viewport": [
+        1366,
+        900
+      ],
+      "font": "Anton, \"Anton Fallback\", Impact, \"Arial Narrow\", sans-serif",
+      "path": "/webinar?from=flatpack",
+      "url": "https://www.leadstack.dev/webinar",
+      "status": 200,
+      "utc": "2026-12-02T05:07:35.678Z"
+    },
+    {
+      "title": "GoHighLevel vs LeadStack | All-in-One CRM Compared (2026)",
+      "headings": [
+        "GoHighLevel vs LeadStack",
+        "Where GoHighLevel falls short",
+        "$297 every month — for as long as you operate",
+        "White-label is paint, not foundation",
+        "Their database holds your clients hostage",
+        "How LeadStack is different",
+        "You own the code, not a seat",
+        "Pricing is a line on a vendor invoice, not a subscription",
+        "AI built on an open gateway — pick any model",
+        "AI that notices, not just answers",
+        "White-label all the way down to the database",
+        "How LeadStack's base license compares to GoHighLevel's base plan",
+        "Road Map",
+        "Field Services",
+        "Pricing compared honestly",
+        "One-time license + your real vendor costs",
+        "$297/month — and the add-ons stack fast",
+        "What 10 clients cost over 36 months",
+        "Build your scenario — what does your agency actually need?",
+        "Where GoHighLevel genuinely wins",
+        "Frequently asked questions",
+        "Compare LeadStack to other tools",
+        "Own your CRM. Stop renting it.",
+        "Product",
+        "Compare",
+        "Community",
+        "Legal"
+      ],
+      "forms": 0,
+      "faq": 9,
+      "viewport": [
+        1366,
+        900
+      ],
+      "font": "\"Times New Roman\"",
+      "path": "/leadstack-vs-gohighlevel",
+      "url": "https://www.leadstack.dev/leadstack-vs-gohighlevel",
+      "status": 200,
+      "utc": "2026-12-02T05:07:36.075Z"
+    }
+  ]
+}

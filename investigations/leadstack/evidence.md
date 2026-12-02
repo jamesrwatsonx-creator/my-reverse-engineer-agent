@@ -1,0 +1,16 @@
+# Evidence ledger · 2026-12-02 UTC
+
+| ID | Source and method | Finding and boundary |
+|---|---|---|
+| E01 | [Home](https://www.leadstack.dev/) · Chrome DevTools isolated context and Playwright GET / then click Features | OBSERVED. Public presentation and feature navigation. Headline differed across observations, origin of variant unknown. |
+| E02 | [Flatpack](https://www.leadstack.dev/flatpack) · curl GET, Chrome snapshot and Playwright mouse/keyboard disclosure plus 390 px viewport. GET [webinar](https://www.leadstack.dev/webinar?from=flatpack) | OBSERVED. 200 responses, webinar and pricing destinations, native FAQ, video control presence. Migration, deployment time and refund language are DOCUMENTED publisher claims. |
+| E03 | [Home](https://www.leadstack.dev/) · public sections and FAQ | DOCUMENTED. Workspace roles, feature scope, onboarding, provider setup, automation and embedded capture are vendor descriptions. Illustrations represent possible screens. |
+| E04 | [API reference](https://www.leadstack.dev/docs/api) · public GET, read sections | DOCUMENTED. Contracts, scoping, lifecycle events, form submission, retries and optional Field Services. No credentialed calls. |
+| E05 | [Architecture](https://www.leadstack.dev/docs/architecture), [maintenance](https://www.leadstack.dev/docs/updating), [security](https://www.leadstack.dev/security) | DOCUMENTED. Contact and sub-account anchors, vendor snapshot merges, Firestore references and stated isolation controls. Backend behavior remains UNKNOWN. |
+| E06 | [Uneed](https://www.uneed.best/tool/leadstack-dev) | DOCUMENTED. Platform launch date and public buyer accounts. Self-selected feedback and maker's descriptions. |
+| E07 | [Vendor comparison](https://www.leadstack.dev/leadstack-vs-gohighlevel) | DOCUMENTED. Field Services projected window. API publication and comparison page make different rollout claims. |
+| E08 | [Public observation](evidence/public-observation.json), [document capture](evidence/public-documents.har), [REA evidence](evidence/public-rea.json) | OBSERVED. Eight sanitized navigation responses. REA ID ev_b7775292f578aaa4c5fa429d324a4f4959b2f5beed0f9adbdbf0852148674ccb. This is a curated HAR derivative stripped of response bodies, cookies, headers and query values. Timings are navigation wall time for capture context only. |
+| E09 | [Owned feasibility fixture](feasibility.cjs), [receipt](evidence/feasibility.json) | OBSERVED. Embedded database assertions and HMAC body dependence. Single process, sequential requests, synthetic data. |
+| E10 | [Native runner outputs](evidence/native-target-kit.json) and [owned REA receipt](evidence/native-owned-rea.json) | OBSERVED. Corrected runner consumes an observation and generates an explicitly partial kit. Owned JS path yields real provider evidence. |
+
+Authorization was public reading and reversible presentation interactions. The browser ran unauthenticated in isolated contexts with no target submissions, checkout, messaging or data writes. Chrome version, viewport and UTC are recorded in E08. To reproduce, use [probe.cjs](probe.cjs), Playwright 1.61.1, system Chrome and Node 24. Configure the dependency as used by the script. Public text extracts were limited to headings and brief labels. No public testimonials or media assets are needed for reconstruction.

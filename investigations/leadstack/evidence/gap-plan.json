@@ -1,0 +1,757 @@
+{
+  "target_slug": "leadstack",
+  "assessment": "ASSESSED",
+  "plans": [
+    {
+      "gap_id": "f02",
+      "feature_id": "F02",
+      "obligation_id": "F02-runtime",
+      "route_id": "frontend-motion",
+      "priority": "normal",
+      "limitation": "missing-evidence",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "playwright",
+          "url": "https://github.com/microsoft/playwright",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "rea",
+          "url": "https://github.com/morluto/rea",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "obscura",
+          "url": "https://github.com/jamesrwatsonx-creator/obscura",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "axe",
+          "url": "https://github.com/dequelabs/axe-core",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "craft",
+          "url": "https://github.com/jamesrwatsonx-creator/craft-anything",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "rea-video",
+          "url": "https://github.com/JuneYaooo/rea-video",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Authorized screenshots, DOM snapshots, interaction traces and licensed assets",
+      "method": "Capture viewport/state matrix, measure design and motion, reproduce independently and compare",
+      "acceptance": "Visual, a11y and behavior checks across viewports",
+      "boundary": "No exact proprietary asset transfer",
+      "fallback_policy": {
+        "steps": [
+          "verify-scope-and-fixture",
+          "reuse-supported-rea-or-primary-method",
+          "compare-alternate-provider",
+          "independent-model",
+          "held-out-validation",
+          "record-residual"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f03",
+      "feature_id": "F03",
+      "obligation_id": "F03-runtime",
+      "route_id": "auth-permissions",
+      "priority": "critical",
+      "limitation": "restricted",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "nango",
+          "url": "https://github.com/NangoHQ/nango",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "keycloak",
+          "url": "https://github.com/keycloak/keycloak",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "authlib",
+          "url": "https://github.com/lepture/authlib",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "playwright",
+          "url": "https://github.com/microsoft/playwright",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "z3",
+          "url": "https://github.com/Z3Prover/z3",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "testcontainers",
+          "url": "https://github.com/testcontainers/testcontainers-python",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Published scopes and authorized role fixtures",
+      "method": "Model access matrix, verify deny-by-default, revocation and tenant isolation in own implementation",
+      "acceptance": "Every critical role/action tested, no unauthorized disclosure",
+      "boundary": "No credential extraction or bypass",
+      "fallback_policy": {
+        "steps": [
+          "stop-restricted-lane",
+          "permitted-evidence-only",
+          "independent-reconstruction"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f04",
+      "feature_id": "F04",
+      "obligation_id": "F04-runtime",
+      "route_id": "business-logic",
+      "priority": "critical",
+      "limitation": "restricted",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "aalpy",
+          "url": "https://github.com/DES-Lab/AALpy",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "learnlib",
+          "url": "https://github.com/LearnLib/learnlib",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "daikon",
+          "url": "https://github.com/codespecs/daikon",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "z3",
+          "url": "https://github.com/Z3Prover/z3",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "hypothesis",
+          "url": "https://github.com/HypothesisWorks/hypothesis",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "fast-check",
+          "url": "https://github.com/dubzzz/fast-check",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "tlaplus",
+          "url": "https://github.com/tlaplus/tlaplus",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "automatalib",
+          "url": "https://github.com/LearnLib/automatalib",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Permitted input/output observations; own instrumentable program for Daikon",
+      "method": "Compare state/decision hypotheses; trace likely invariants; solve constraints; test held-out normal and edge cases",
+      "acceptance": "Counterexamples and measured rule coverage",
+      "boundary": "Likely invariants are not proven source logic",
+      "fallback_policy": {
+        "steps": [
+          "stop-restricted-lane",
+          "permitted-evidence-only",
+          "independent-reconstruction"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f05",
+      "feature_id": "F05",
+      "obligation_id": "F05-runtime",
+      "route_id": "api-contract",
+      "priority": "critical",
+      "limitation": "restricted",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "rea",
+          "url": "https://github.com/morluto/rea",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "mitmproxy",
+          "url": "https://github.com/mitmproxy/mitmproxy",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "quicktype",
+          "url": "https://github.com/quicktype/quicktype",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "openapi-generator",
+          "url": "https://github.com/OpenAPITools/openapi-generator",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "schemathesis",
+          "url": "https://github.com/schemathesis/schemathesis",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "wiremock",
+          "url": "https://github.com/wiremock/wiremock",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "pact",
+          "url": "https://github.com/pact-foundation/pact-js",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "fast-check",
+          "url": "https://github.com/dubzzz/fast-check",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "testcontainers",
+          "url": "https://github.com/testcontainers/testcontainers-python",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "wireshark",
+          "url": "https://github.com/wireshark/wireshark",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "blackboxprotobuf",
+          "url": "https://github.com/nccgroup/blackboxprotobuf",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "eventsource-parser",
+          "url": "https://github.com/rexxars/eventsource-parser",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Published specs, sanitized permitted samples and owned mock/sandbox",
+      "method": "Infer types, version schema, mock and test independent implementation including errors",
+      "acceptance": "Held-out contract compatibility",
+      "boundary": "No undocumented private endpoint probing",
+      "fallback_policy": {
+        "steps": [
+          "stop-restricted-lane",
+          "permitted-evidence-only",
+          "independent-reconstruction"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f06",
+      "feature_id": "F06",
+      "obligation_id": "F06-runtime",
+      "route_id": "async-workflow",
+      "priority": "critical",
+      "limitation": "restricted",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "pm4py",
+          "url": "https://github.com/process-intelligence-solutions/pm4py",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "temporal",
+          "url": "https://github.com/temporalio/temporal",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "tlaplus",
+          "url": "https://github.com/tlaplus/tlaplus",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "opentelemetry",
+          "url": "https://github.com/open-telemetry/opentelemetry-collector",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "aalpy",
+          "url": "https://github.com/DES-Lab/AALpy",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "testcontainers",
+          "url": "https://github.com/testcontainers/testcontainers-python",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "automatalib",
+          "url": "https://github.com/LearnLib/automatalib",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Authorized ordered event logs or owned traces",
+      "method": "Normalize events; discover process model; validate conformance and model bounded retries/concurrency",
+      "acceptance": "Replay and invariant/liveness checks with explicit model bounds",
+      "boundary": "Unobserved background tasks remain unknown",
+      "fallback_policy": {
+        "steps": [
+          "stop-restricted-lane",
+          "permitted-evidence-only",
+          "independent-reconstruction"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f07",
+      "feature_id": "F07",
+      "obligation_id": "F07-runtime",
+      "route_id": "agent-behavior",
+      "priority": "high",
+      "limitation": "restricted",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "promptfoo",
+          "url": "https://github.com/promptfoo/promptfoo",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "deepeval",
+          "url": "https://github.com/confident-ai/deepeval",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "ragas",
+          "url": "https://github.com/explodinggradients/ragas",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "hermes",
+          "url": "https://github.com/NousResearch/hermes-agent",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "openviking",
+          "url": "https://github.com/volcengine/OpenViking",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "fast-check",
+          "url": "https://github.com/dubzzz/fast-check",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Documented tools, authorized transcripts or synthetic scenarios",
+      "method": "Define tasks, assess repeated success/latency/cost, permissions, recovery and state persistence",
+      "acceptance": "Held-out distributions and safety gates",
+      "boundary": "No hidden prompt or model extraction",
+      "fallback_policy": {
+        "steps": [
+          "stop-restricted-lane",
+          "permitted-evidence-only",
+          "independent-reconstruction"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f08",
+      "feature_id": "F08",
+      "obligation_id": "F08-runtime",
+      "route_id": "integrations",
+      "priority": "high",
+      "limitation": "restricted",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "composio",
+          "url": "https://github.com/ComposioHQ/composio",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "nango",
+          "url": "https://github.com/NangoHQ/nango",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "activepieces",
+          "url": "https://github.com/activepieces/activepieces",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "airbyte",
+          "url": "https://github.com/airbytehq/airbyte",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "mcp-registry",
+          "url": "https://github.com/modelcontextprotocol/registry",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "n8n",
+          "url": "https://github.com/n8n-io/n8n",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "treg",
+          "url": "https://github.com/jamesrwatsonx-creator/treg-openrouter-for-tools",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "wiremock",
+          "url": "https://github.com/wiremock/wiremock",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "testcontainers",
+          "url": "https://github.com/testcontainers/testcontainers-python",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Official action/trigger/scope docs and approved provider sandbox",
+      "method": "Map each integration contract, test connection, actions, webhooks, retries and disconnect",
+      "acceptance": "Per-action and trigger receipts",
+      "boundary": "Provider secrets and private agreements unavailable",
+      "fallback_policy": {
+        "steps": [
+          "stop-restricted-lane",
+          "permitted-evidence-only",
+          "independent-reconstruction"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f09",
+      "feature_id": "F09",
+      "obligation_id": "F09-runtime",
+      "route_id": "deployment",
+      "priority": "normal",
+      "limitation": "restricted",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "testcontainers",
+          "url": "https://github.com/testcontainers/testcontainers-python",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "postgres",
+          "url": "https://github.com/postgres/postgres",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "temporal",
+          "url": "https://github.com/temporalio/temporal",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "replit",
+          "url": "https://replit.com/",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "opentelemetry",
+          "url": "https://github.com/open-telemetry/opentelemetry-collector",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Approved environment, infrastructure requirements and pinned service images",
+      "method": "Reproduce dependencies in disposable fixtures, test migrations, restore and rollback; evaluate hosting",
+      "acceptance": "Reproducible integration/deploy receipt",
+      "boundary": "No inference of original hosting internals",
+      "fallback_policy": {
+        "steps": [
+          "stop-restricted-lane",
+          "permitted-evidence-only",
+          "independent-reconstruction"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f10",
+      "feature_id": "F10",
+      "obligation_id": "F10-runtime",
+      "route_id": "integrations",
+      "priority": "normal",
+      "limitation": "restricted",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "composio",
+          "url": "https://github.com/ComposioHQ/composio",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "nango",
+          "url": "https://github.com/NangoHQ/nango",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "activepieces",
+          "url": "https://github.com/activepieces/activepieces",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "airbyte",
+          "url": "https://github.com/airbytehq/airbyte",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "mcp-registry",
+          "url": "https://github.com/modelcontextprotocol/registry",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "n8n",
+          "url": "https://github.com/n8n-io/n8n",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "treg",
+          "url": "https://github.com/jamesrwatsonx-creator/treg-openrouter-for-tools",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "wiremock",
+          "url": "https://github.com/wiremock/wiremock",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "testcontainers",
+          "url": "https://github.com/testcontainers/testcontainers-python",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Official action/trigger/scope docs and approved provider sandbox",
+      "method": "Map each integration contract, test connection, actions, webhooks, retries and disconnect",
+      "acceptance": "Per-action and trigger receipts",
+      "boundary": "Provider secrets and private agreements unavailable",
+      "fallback_policy": {
+        "steps": [
+          "stop-restricted-lane",
+          "permitted-evidence-only",
+          "independent-reconstruction"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f11",
+      "feature_id": "F11",
+      "obligation_id": "F11-runtime",
+      "route_id": "migration",
+      "priority": "high",
+      "limitation": "unavailable-data",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "openrewrite",
+          "url": "https://github.com/openrewrite/rewrite",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "tree-sitter",
+          "url": "https://github.com/tree-sitter/tree-sitter",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "fast-check",
+          "url": "https://github.com/dubzzz/fast-check",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "hypothesis",
+          "url": "https://github.com/HypothesisWorks/hypothesis",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "testcontainers",
+          "url": "https://github.com/testcontainers/testcontainers-python",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Own or licensed code, compatible recipe and baseline tests",
+      "method": "Dry-run recipe, review diff, execute only approved change, regression and rollback",
+      "acceptance": "Equivalent accepted behavior and improved measured property",
+      "boundary": "No copying proprietary source; recipe/license constraints",
+      "fallback_policy": {
+        "steps": [
+          "record-unknown",
+          "independent-model",
+          "held-out-validation"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f12",
+      "feature_id": "F12",
+      "obligation_id": "F12-runtime",
+      "route_id": "api-contract",
+      "priority": "critical",
+      "limitation": "restricted",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "rea",
+          "url": "https://github.com/morluto/rea",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "mitmproxy",
+          "url": "https://github.com/mitmproxy/mitmproxy",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "quicktype",
+          "url": "https://github.com/quicktype/quicktype",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "openapi-generator",
+          "url": "https://github.com/OpenAPITools/openapi-generator",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "schemathesis",
+          "url": "https://github.com/schemathesis/schemathesis",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "wiremock",
+          "url": "https://github.com/wiremock/wiremock",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "pact",
+          "url": "https://github.com/pact-foundation/pact-js",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "fast-check",
+          "url": "https://github.com/dubzzz/fast-check",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "testcontainers",
+          "url": "https://github.com/testcontainers/testcontainers-python",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "wireshark",
+          "url": "https://github.com/wireshark/wireshark",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "blackboxprotobuf",
+          "url": "https://github.com/nccgroup/blackboxprotobuf",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "eventsource-parser",
+          "url": "https://github.com/rexxars/eventsource-parser",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Published specs, sanitized permitted samples and owned mock/sandbox",
+      "method": "Infer types, version schema, mock and test independent implementation including errors",
+      "acceptance": "Held-out contract compatibility",
+      "boundary": "No undocumented private endpoint probing",
+      "fallback_policy": {
+        "steps": [
+          "stop-restricted-lane",
+          "permitted-evidence-only",
+          "independent-reconstruction"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    },
+    {
+      "gap_id": "f13",
+      "feature_id": "F13",
+      "obligation_id": "F13-runtime",
+      "route_id": "feature-discovery",
+      "priority": "normal",
+      "limitation": "missing-evidence",
+      "allowed_scope": "Public observations and local owned design fixtures",
+      "candidate_tools": [
+        {
+          "id": "rea",
+          "url": "https://github.com/morluto/rea",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "playwright",
+          "url": "https://github.com/microsoft/playwright",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "obscura",
+          "url": "https://github.com/jamesrwatsonx-creator/obscura",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "omniget",
+          "url": "https://github.com/jamesrwatsonx-creator/omniget",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "last30days",
+          "url": "https://github.com/jamesrwatsonx-creator/last30days-skill",
+          "status": "NOT_RUN"
+        },
+        {
+          "id": "github",
+          "url": "https://github.com/cli/cli",
+          "status": "NOT_RUN"
+        }
+      ],
+      "required_input": "Permitted docs, demos, feature evidence and prior cases",
+      "method": "Map actors and journeys, triangulate independent sources, mark inaccessible surfaces",
+      "acceptance": "Feature obligations with evidence and blocked inventory",
+      "boundary": "Do not infer absence from a missing observation",
+      "fallback_policy": {
+        "steps": [
+          "verify-scope-and-fixture",
+          "reuse-supported-rea-or-primary-method",
+          "compare-alternate-provider",
+          "independent-model",
+          "held-out-validation",
+          "record-residual"
+        ],
+        "provider_execution_allowed": false
+      },
+      "execution_note": "Candidate plan only. Verify scope, version, license, fixture and target compatibility before use. If restricted, no probing; use permitted evidence or independent alternatives."
+    }
+  ],
+  "target_accessed": false,
+  "tools_executed": false
+}

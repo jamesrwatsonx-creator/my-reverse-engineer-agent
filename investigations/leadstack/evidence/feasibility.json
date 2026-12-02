@@ -1,0 +1,13 @@
+{
+  "fixture": "embedded PostgreSQL 0.6.1 / Node v24.15.0",
+  "utc": "2026-12-02T05:12:47.278Z",
+  "checks": [
+    "workspace and mode read scope",
+    "cross-workspace write denied",
+    "sequential replay produces one outbox event",
+    "rollback removes lead and outbox",
+    "HMAC changes with body"
+  ],
+  "result": "PASS",
+  "limits": "Single embedded process. No production database, concurrent requests, worker or target API."
+}
