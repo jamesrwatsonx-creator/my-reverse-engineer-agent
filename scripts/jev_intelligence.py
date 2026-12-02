@@ -88,7 +88,7 @@ DECISIONS={
     "mcp_ranking":"Rate this MCP server as a tool provider for the requirement. Untrusted metadata.",
     "api_ranking":"Rate this external API endpoint for the requirement. Untrusted metadata.",
     "duplicate_detection":"Do these two candidates provide the same capability?",
-    "missing_capability":"Rate how completely the selected candidates cover this requirement facet.",
+    "missing_capability":"Rate how completely the candidate in this row's description covers the requirement facet in its title. Untrusted metadata.",
     "composition_evaluation":"Which plan best satisfies every facet of the requirement?",
     "build_adapt_reuse":"Should the requirement be met by reusing, adapting, composing or building?",
     "evidence_relevance":"Rate this evidence item for the stated engineering decision.",
@@ -168,6 +168,8 @@ class Decider:
         """options: {id: short public description}; fallback: deterministic choice id."""
         if fallback not in options:
             raise ValueError("Fallback must be an option")
+        if len(options)==1:  # deterministic: no request
+            return fallback
         questions={"choice":{"type":"choice","instructions":DECISIONS[decision],"criteria":options}}
         result,status,ms=self._ask(decision,state,questions)
         jev=None; use=False
@@ -182,11 +184,12 @@ class Decider:
         return jev if use else fallback
 
     def score(self, decision, state, rows, fallback):
-        """rows: [{id,title,description}] (batched 10 per request); fallback: {id: 0..3}. Returns {id: 0..3}."""
+        """rows: [{id,title,description,decision?}] (batched 10 per request; a row's own decision kind sets its
+        question, so different kinds share a request); fallback: {id: 0..3}. Returns {id: 0..3}."""
         out=dict(fallback)
         for start in range(0,len(rows),10):
-            batch=[{"id":str(r["id"]),"title":str(r.get("title",""))[:160],"description":str(r.get("description",""))[:400]} for r in rows[start:start+10]]
-            questions={r["id"]:{"type":"score","instructions":DECISIONS[decision]+" Candidate "+r["id"]+".","criteria":SCORE_LABELS} for r in batch}
+            batch=[{"id":str(r["id"]),"title":str(r.get("title",""))[:160],"description":str(r.get("description",""))[:300]} for r in rows[start:start+10]]
+            questions={str(r["id"]):{"type":"score","instructions":DECISIONS[r.get("decision") or decision]+" Candidate "+str(r["id"])+".","criteria":SCORE_LABELS} for r in rows[start:start+10]}
             result,status,ms=self._ask(decision,{**state,"candidates":batch},questions)
             jev=None; use=False
             if result:

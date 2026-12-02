@@ -3,7 +3,7 @@
   "note": "Live Jev decision interface and live Claude CLI worker qualification on owned or public inputs. Not catalog promotion; independent review (Codex assignment: CODEX_ASSIGNMENT.md) is required. Network, model and catalog responses change over time.",
   "date_utc": "2026-12-02",
   "session": "Claude Code 2.1.334 (claude-opus-5-5), Windows 11, Python 3.11.9 (.runtime-venv), Node v24.22.1, rea-agents 7.0.0",
-  "base_commit": "a28e7c9d307358a3bd615ec3ad6e0b22e1989a21",
+  "base_commit": "a28e7c9d307358a3bd615ec3ad6e0b22e1989a21", "completion_base_commit": "fd5b96e17de999fe9577d3f9e33ed85d9c97d0d0",
   "credential": "TYPESAFE_API_KEY present in the process environment (length checked only; never printed, logged or committed). Not set at user or machine scope.",
   "jev_interface": {
     "status": "VERIFIED",
@@ -42,11 +42,16 @@
       {"run": 3, "state_sha256": "9561e2b5d2b7dad510f9145dd5ffa0ddfb4c99c74815207461d50a4c8233d173", "wall_s": 23, "claude_usd": 0.32,
        "result": "Structured output: 4 of 4 initial Claude tasks valid. Two later calls exited 1 in about 3 s at the account usage limit (not reproduced in run 4). Discovery-first scheduling starved the engineering evidence review; one Claude requirement rejected only for a comma."},
       {"run": 4, "state_sha256": "a05376c13128a0b0fc171408b4d8b6578bc25563998302838786704d517d37ff", "wall_s": 98, "claude_usd_valid_tasks": 0.39,
-       "result": "Alternating dispatch: 9 model and 5 discovery tasks; every Claude response that reached the coordinator validated (5 tasks, 19 findings, 10 findings across the run cite the REA evidence). 4 tasks failed on Windows stdout encoding (cp1252 vs UTF-8), fixed afterwards and reproduced by a subprocess test; no live re-run after that fix. Discovery Jev: 12 requests, 13057 input / 1636 output tokens, mean 194 ms, budget reached after 12 of 31 decisions."}
+       "result": "Alternating dispatch: 9 model and 5 discovery tasks; every Claude response that reached the coordinator validated (5 tasks, 19 findings, 10 findings across the run cite the REA evidence). 4 tasks failed on Windows stdout encoding (cp1252 vs UTF-8), fixed afterwards and reproduced by a subprocess test; no live re-run after that fix. Discovery Jev: 12 requests, 13057 input / 1636 output tokens, mean 194 ms, budget reached after 12 of 31 decisions."},
+      {"run": 5, "state_sha256": "c4c8d16b87ea80583ad18421da0467e6ae67e8de166cd0a83a22c3cd317ebc68", "wall_s": 87, "claude_usd": 1.03, "code": "after the UTF-8 fix and the discovery, composition and scheduling changes below; before the schema conditionals and Jev request caps",
+       "result": "14 tasks: 9 Claude, 5 discovery. No encoding failure. 8 of 9 Claude results validated (structured output); 1 rejected by validate_response for a missing user_benefit on an optional proposal, which the schema did not state (fixed: schema conditionals, verified by one live call). Engineering evidence review dispatched 6th (queued 10th): 7 findings, all citing ev_0fc29e6f0ee6...; 29 of 65 findings cite the evidence. Discovery alternated with model tasks: 5 runs from Claude requirements incl. 2 depth-1 facet followups; GitHub OK in all 10 attempts, 7 of them through narrowed queries; 19 of 23 skills_sh candidates carried a SKILL.md description. Composition: reuse 2, adapt 1, build 2 (Jev and deterministic agreed). Discovery Jev: 12 requests, 26 decisions, budget reached. Jev scheduling shadow confidence 0.17-0.23. 39 tasks left unstarted at max_tasks 14."}
     ],
+    "follow_up_replay": {"method": "run 5's five discovery requirements replayed with the final code, one shared advisory Decider, max_calls 12",
+                         "jev_requests_per_run": [3, 4, 4, 1, 0], "previous_per_run": "5-6", "usage": {"input_tokens": 18739, "output_tokens": 2298}, "mean_ms": 187,
+                         "result": "Budget 12 still reached in the 4th of 5 runs: about 4 requests per discovery run, so 5 discovery tasks need jev_max_calls of about 20. Decisions equal the deterministic choice in all 5."},
     "status": "VERIFIED_WITH_LIMITATIONS",
-    "verified": ["claude -p with tools disabled and an empty strict MCP config returns schema-valid findings and followups", "evidence exchange: tasks dispatched after REA evidence carry it and cite it", "Claude-generated discovery requirements pass the privacy gate and run concurrently with model tasks", "capability composition and depth-1 gap followups", "per-task cost and failure cause recorded"],
-    "measured": {"claude_task_seconds": "14-52", "claude_task_usd": "0.05-0.19", "discovery_task_seconds": "1-15", "jev_scheduling_shadow": "9 calls over runs 2-4, confidence 0.18-0.34 (always below the 0.6 action threshold); no evidence of scheduling value"}
+    "verified": ["claude -p with tools disabled and an empty strict MCP config returns schema-valid findings and followups", "evidence exchange: tasks dispatched after REA evidence carry it and cite it", "Claude-generated discovery requirements pass the privacy gate and run concurrently with model tasks", "capability composition and depth-1 gap followups", "per-task cost and failure cause recorded", "run 5: no Windows encoding failure after the UTF-8 fix", "evidence review is dispatched first among model tasks; discovery alternates with model tasks", "schema conditionals accepted by claude --json-schema (1 live call, compliant added_feature, $0.08)"],
+    "measured": {"claude_task_seconds": "14-52", "claude_task_usd": "0.05-0.19", "discovery_task_seconds": "1-15", "jev_scheduling_shadow": "12 calls over runs 2-5, confidence 0.17-0.34 (always below the 0.6 action threshold); no evidence of scheduling value"}
   },
   "defects_fixed": [
     {"defect": "MCP Registry search is a name substring match; every multi-word phrase returned 0 results", "fix": "retry with the three longest terms, equal share each", "evidence": "live 0 -> 5 results", "test": "McpRegistryTests"},
@@ -56,13 +61,22 @@
     {"defect": "Validator rules absent from worker guidance (allowed followup tracks; optional proposals must be HYPOTHESIS or INFERRED; query length)", "fix": "guidance states them"},
     {"defect": "FIFO let model tasks consume the whole task budget before discovery followups; discovery-first then starved model tasks", "fix": "alternate discovery and model dispatch", "test": "test_discovery_followups_are_not_starved_by_model_tasks"},
     {"defect": "Public query gate rejected commas", "fix": "comma allowed (no path, URL or identifier risk)", "test": "test_private_content_never_reaches_a_query"},
-    {"defect": "Worker stdout used the Windows ANSI code page; the coordinator decodes UTF-8", "fix": "worker reconfigures stdout and stderr to UTF-8", "test": "test_worker_output_is_utf8_on_every_platform"}
+    {"defect": "Worker stdout used the Windows ANSI code page; the coordinator decodes UTF-8", "fix": "worker reconfigures stdout and stderr to UTF-8", "test": "test_worker_output_is_utf8_on_every_platform", "live": "run 5"},
+    {"defect": "GitHub repository search ANDs every word: phrases of 4+ words returned EMPTY", "fix": "an empty phrase is retried with at most two subsets of its own words (first three keywords, then the two most specific)", "evidence": "run 5: 7 of 10 GitHub attempts succeeded only through a narrowed query", "test": "GithubTests"},
+    {"defect": "Composition coverage was lexical only; Jev reviewed coverage after selection, so a lead lexical matching missed could never be chosen", "fix": "per-facet Jev coverage review of the most relevant qualified leads before selection (lexical result is the fallback; low confidence keeps it)", "evidence": "endpoint extraction: advisory build -> adapt with recon-js-endpoints; deterministic unchanged", "test": "test_semantic_coverage_keeps_jev_relevant_lead_lexical_misses"},
+    {"defect": "skills_sh rows carry only a name; Jev overrated name-only skills", "fix": "read the SKILL.md description from the skill's own GitHub repository (top 5 per run, cached); a still name-only skill may be raised one label at most", "evidence": "run 5: 19 of 23 skills enriched; misses were skills absent from their repository HEAD", "test": "test_name_only_skills_capped_and_enriched_from_skill_md"},
+    {"defect": "Jev calls spent on decisions that could not change (all sources queried, all queries run, single option, candidates rejected by cost or audit) and one ranking request per source", "fix": "skip those; one ranking request per 10 rows across sources, at most 2 per run, local first; coverage review in 1 request", "evidence": "advisory requests per run 6 -> 4 (endpoint) and 9 -> 5 (pdf); replay 0-4 per run", "test": "test_no_requests_for_decisions_that_cannot_change, test_ranking_and_coverage_requests_are_capped_per_run"},
+    {"defect": "Engineering evidence review is queued behind initial tasks and could fall outside max_tasks (starved in run 3)", "fix": "evidence review first among model tasks", "evidence": "run 5: queued 10th, dispatched 6th", "test": "test_evidence_review_dispatched_before_earlier_model_tasks"},
+    {"defect": "--json-schema lacked the conditional rules validate_response enforces (optional proposal fields, data_flow, sources for DOCUMENTED/OBSERVED)", "fix": "if/then conditionals in the schema; validate_response stays authoritative", "evidence": "run 5 task rejected for missing user_benefit; 1 live call after the fix compliant", "test": "test_schema_states_conditional_rules_validate_response_enforces"}
   ],
   "limitations": [
-    "Composition uses lexical facet coverage; Jev reviews coverage only after lexical selection finds a component, so a Jev-relevant lead (REA for endpoint extraction) can still end in 'build'.",
-    "skills_sh results carry only a name and source; Jev scores them on thin metadata and can overrate them.",
-    "GitHub repository search is often EMPTY for long phrases; it was not changed.",
-    "jev_max_calls 12 per run is exhausted after about 12 of 31-51 decisions; later decisions use the deterministic fallback.",
+    "Semantic coverage only applies in advisory mode with confident Jev answers; off and shadow remain lexical. Batching rows from several sources in one request lowered Jev confidence for REA from about 0.8 to 0.67 (2 repeated probes); in one live comparison REA fell under 0.6 and kept its lexical score.",
+    "Single-facet requirements can end in 'reuse' on one lexical or Jev match (run 5: 'public release notes' -> firecrawl-developer-index); reuse is a qualified lead, never a functional check.",
+    "Jev also kept an irrelevant enriched skill (url-to-markdown) at 3.0 for endpoint extraction.",
+    "skills.sh entries absent from their repository HEAD stay name-only and capped.",
+    "jev_max_calls is one budget per investigation: about 4 requests per discovery run, so the 12 used here covers about 3 runs; set about 4 x expected discovery tasks.",
+    "Run 5 ran before the schema conditionals and Jev caps; those are verified by tests, one live Claude call and a discovery replay, not a sixth full run.",
+    "max_tasks 14 left 39 tasks unstarted, including the evidence reconsideration tasks.",
     "Jev task scheduling (shadow) confidence stayed 0.18-0.34; not enabled.",
     "One live investigation per configuration on one owned fixture; outcomes are not statistically compared.",
     "Codex worker path not run live here (independent assignment)."
@@ -71,6 +85,8 @@
     "Record the cause of every worker failure at the coordinator; an exception type alone cost a paid live run.",
     "State every validator rule in the worker instructions, or use the provider's structured output.",
     "Check registry search semantics (substring vs full text) with a live multi-word probe before trusting EMPTY.",
-    "On Windows, set child-process stdout encoding explicitly whenever the parent decodes UTF-8."
+    "On Windows, set child-process stdout encoding explicitly whenever the parent decodes UTF-8.",
+    "Put every conditional validator rule in the structured-output schema too; prose guidance alone still let one task fail.",
+    "Search APIs that AND every word need query narrowing; registries that match names need term splitting."
   ]
 }

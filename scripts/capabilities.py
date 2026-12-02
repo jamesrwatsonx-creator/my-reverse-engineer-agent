@@ -95,6 +95,17 @@ def terms(text):
     return {re.sub(r"(ions?|ing|ed|ers?|s)$", "", w) or w for w in re.findall(r"[a-z0-9]+", str(text).lower()) if len(w) >= 3}
 
 
+STOP = {"the", "and", "for", "from", "with", "into", "using", "via", "that", "this", "its", "are", "any", "all"}
+
+
+def narrower(q):
+    """Shorter word subsets of an already public query, for sources that AND every word (GitHub)."""
+    kw = list(dict.fromkeys(w for w in re.findall(r"[A-Za-z0-9+#.-]+", q) if len(w) >= 3 and w.lower() not in STOP))
+    core = [w for w in kw if w in sorted(kw, key=len, reverse=True)[:2]]  # two most specific words, original order
+    out = ([" ".join(kw[:3])] if len(kw) > 3 else []) + ([" ".join(core)] if len(kw) > 2 else [])
+    return [x for x in dict.fromkeys(out) if x.lower() != q.lower()]
+
+
 def requirement(data, private=()):
     """Normalize a worker's requirement. Raises on private or malformed content."""
     if isinstance(data, str):
@@ -165,7 +176,7 @@ def search_skills(q, limit, timeout):
     rows = get_json(url, timeout, {"skills.sh", "www.skills.sh"})["skills"]
     return [candidate("skills_sh", "skill", r["id"], r.get("name") or r["id"], "Agent skill from " + str(r.get("source")),
                       "https://skills.sh/" + r["id"], execution_usd=0, cost_model="local-instructions",
-                      requires=["review SKILL.md and scripts before install"], signals={"installs": r.get("installs")},
+                      requires=["review SKILL.md and scripts before install"], signals={"installs": r.get("installs"), "metadata": "name-only"},
                       repository="https://github.com/" + str(r.get("source")), endpoint=url) for r in rows[:limit]]
 
 
@@ -198,20 +209,69 @@ def search_mcp(q, limit, timeout):
     return out
 
 
-def search_github(q, limit, timeout):
+def gh(args, timeout):
     exe = shutil.which("gh")
     if not exe:
         raise RuntimeError("GitHub CLI unavailable")
-    p = subprocess.run([exe, "search", "repos", "--limit", str(limit), "--json",
-                        "fullName,description,url,stargazersCount,updatedAt,isArchived", "--", q],
-                       capture_output=True, text=True, encoding="utf-8", timeout=timeout, shell=False)
+    p = subprocess.run([exe, *args], capture_output=True, text=True, encoding="utf-8", timeout=timeout, shell=False)
     if p.returncode:
-        raise RuntimeError("GitHub search failed")
+        raise RuntimeError("GitHub request failed")
+    return json.loads(p.stdout)
+
+
+def search_github(q, limit, timeout):
+    # Repository search ANDs every word: phrases of four or more words were EMPTY live (2026-12-02),
+    # so an empty phrase is retried with at most two shorter subsets of its own words.
+    used = q
+    for used in [q, *narrower(q)]:
+        rows = gh(["search", "repos", "--limit", str(limit), "--json",
+                   "fullName,description,url,stargazersCount,updatedAt,isArchived", "--", used], timeout)
+        if rows:
+            break
     return [candidate("github", "library", r["fullName"], r["fullName"], r.get("description"), r["url"], execution_usd=0,
                       cost_model="source-code", requires=["review source before use"],
-                      signals={"stars": r.get("stargazersCount"), "updated": r.get("updatedAt")},
+                      signals={"stars": r.get("stargazersCount"), "updated": r.get("updatedAt"), **({"narrowed_query": used} if used != q else {})},
                       status="archived" if r.get("isArchived") else "active", repository=r["url"], endpoint="gh search repos")
-            for r in json.loads(p.stdout)]
+            for r in rows]
+
+
+def skill_description(c, timeout):
+    """skills.sh rows carry only a name: read the public SKILL.md description from the skill's own GitHub repository."""
+    repo = c["repository"].split("github.com/", 1)[1]
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
+        raise ValueError("Unexpected repository")
+    name = c["id"].rsplit("/", 1)[-1].lower()
+    paths = [t["path"] for t in gh(["api", "repos/" + repo + "/git/trees/HEAD?recursive=1"], timeout)["tree"] if t["path"].lower().endswith("skill.md")]
+    path = next((x for x in paths if ("/" + x.lower()).endswith("/" + name + "/skill.md")), None) or (paths[0] if paths == ["SKILL.md"] else None)
+    if not path:
+        raise ValueError("SKILL.md not found")
+    import base64
+    text = base64.b64decode(gh(["api", "repos/" + repo + "/contents/" + quote(path)], timeout)["content"])[:4000].decode("utf-8", "replace")
+    m = re.search(r"^description:\s*[>|]?-?\s*(.+)$", text, re.M)
+    if not m:
+        raise ValueError("No description")
+    return untrusted(m.group(1).strip("'\" "), 280)
+
+
+def enrich_skills(cands, req, memory, timeout, top=5):
+    """Fetch descriptions for the most relevant name-only skills so ranking does not judge on a name alone."""
+    thin = sorted((c for c in cands if c["signals"].get("metadata") == "name-only" and c["repository"]),
+                  key=lambda c: (-lexical_score(req, c), c["key"]))[:top]
+
+    def one(c):
+        hit = memory.cached("skill_md", c["id"])
+        try:
+            desc = hit[0] if hit else skill_description(c, timeout)
+        except (RuntimeError, ValueError, KeyError, TypeError, OSError, subprocess.TimeoutExpired):
+            return
+        memory.store("skill_md", c["id"], [desc])
+        c["summary"] = untrusted("Agent skill: " + desc)
+        c["signals"]["metadata"] = "SKILL.md"
+        if INSTRUCTION_LIKE.search(c["summary"]) and "instruction-like-text" not in c["flags"]:
+            c["flags"].append("instruction-like-text")
+    if thin:
+        with ThreadPoolExecutor(max_workers=len(thin)) as pool:
+            list(pool.map(one, thin))
 
 
 def search_npm(q, limit, timeout):
@@ -318,16 +378,23 @@ def popularity(c):
     return round(math.log10(1 + max([v for v in (sig.get(k) for k in ("stars", "installs", "monthly_downloads", "downloads")) if number(v)] or [0])), 2)
 
 
-def rank_candidates(req, cands, decider):
-    """Deterministic lexical baseline; Jev may adjust relevance only, per source kind."""
-    base = {c["key"]: lexical_score(req, c) for c in cands}
-    state = {"requirement": req["need"], "facets": req["facets"]}
-    for source in sorted({c["source"] for c in cands}):
-        group = [c for c in cands if c["source"] == source]
-        rows = [{"id": c["key"], "title": c["name"], "description": c["summary"]} for c in group]
-        base.update(decider.score(RANK_DECISION.get(source, "search_relevance"), state, rows, {r["id"]: base[r["id"]] for r in rows}))
+def rank_candidates(req, cands, decider, allow_paid=False):
+    """Deterministic lexical baseline; Jev may adjust relevance only.
+
+    One batched request per 10 candidates across sources (each row keeps its source's question), at most two
+    requests per run (local capabilities first, then lexical order; live runs had about 30 candidates and a shared
+    budget of 12 ran out after two runs), and none for candidates the gates reject whatever their relevance.
+    """
+    lexical = {c["key"]: lexical_score(req, c) for c in cands}
+    ask = sorted((c for c in cands if not audit_capability(c) and verify_cost(c, allow_paid) != "PAID"),
+                 key=lambda c: (c["source"] != "local", -lexical[c["key"]], -popularity(c), c["key"]))[:20]
+    rows = [{"id": c["key"], "title": c["name"], "description": c["summary"], "decision": RANK_DECISION.get(c["source"], "search_relevance")}
+            for c in sorted(ask, key=lambda c: (c["source"], c["key"]))]
+    base = decider.score("search_relevance", {"requirement": req["need"], "facets": req["facets"]}, rows, lexical)
     for c in cands:
-        c["relevance"] = base[c["key"]]
+        thin = c["source"] == "skills_sh" and c["signals"].get("metadata") != "SKILL.md"
+        # A name alone cannot show relevance: Jev may raise a name-only skill by one label at most (live overrating 2026-12-02).
+        c["relevance"] = min(base[c["key"]], lexical[c["key"]] + 1) if thin else base[c["key"]]
     return sorted(cands, key=lambda c: (-c["relevance"], -popularity(c), c["key"]))
 
 
@@ -413,6 +480,15 @@ def compose_capabilities(req, cands, decider, max_parts=4, allow_paid=False):
     # Zero-cost default: billed or unknown-cost leads are reported but never selected unless allowed.
     usable = [c for c in cands if c["gate"]["decision"] == "QUALIFIED_LEAD" and (allow_paid or c["gate"]["cost"] == "ZERO_COST")]
     cover = {c["key"]: {f for f in req["facets"] if facet_cover(f, c)} for c in usable}
+    # Lexical facet matching missed Jev-relevant leads (live 2026-12-02: REA for endpoint extraction ended in build),
+    # so the most relevant leads get a per-facet coverage review; the lexical result is the fallback.
+    review = sorted(usable, key=lambda c: (-c["relevance"], -len(cover[c["key"]]), c["key"]))[:max(1, min(3, 10 // max(1, len(req["facets"]))))]  # one request
+    rows = [{"id": str(i) + "|" + f, "title": f, "description": c["name"] + ": " + c["summary"][:200]}
+            for i, c in enumerate(review) for f in req["facets"]]
+    judged = decider.score("missing_capability", {"requirement": req["need"]}, rows,
+                           {r["id"]: 3 if r["title"] in cover[review[int(r["id"].split("|")[0])]["key"]] else 0 for r in rows})
+    for i, c in enumerate(review):
+        cover[c["key"]] = {f for f in req["facets"] if judged[str(i) + "|" + f] >= 2}
     single = max(usable, key=lambda c: (len(cover[c["key"]]), c["relevance"], popularity(c)), default=None)
     chosen, covered = [], set()
     while len(chosen) < max_parts:
@@ -421,10 +497,6 @@ def compose_capabilities(req, cands, decider, max_parts=4, allow_paid=False):
             break
         chosen.append(best)
         covered |= cover[best["key"]]
-    if chosen:  # Jev may review lexical coverage per facet (advisory mode only changes the outcome)
-        review = decider.score("missing_capability", {"requirement": req["need"], "components": [c["name"] for c in chosen]},
-                               [{"id": f, "title": f} for f in req["facets"]], {f: 3 if f in covered else 0 for f in req["facets"]})
-        covered = {f for f in req["facets"] if review[f] >= 2}
     uncovered = [f for f in req["facets"] if f not in covered]
     single_cover = cover[single["key"]] if single else set()
     feasible = {"build": "independent implementation of every facet"}
@@ -580,6 +652,8 @@ def select_sources(req, sources, decider, max_sources=4):
     sources = [s for s in sources if s in SOURCES]
     preferred = SOURCE_AFFINITY.get(req["kind"], SOURCE_AFFINITY[None])
     base = {s: (3 if s in preferred[:2] else 2 if s in preferred else 1) for s in sources}
+    if len(sources) <= max_sources:  # every requested source is queried in parallel: no decision to make
+        return sorted(sources, key=lambda s: (-base[s], sources.index(s)))
     rows = [{"id": s, "title": s, "description": "kinds: " + ", ".join(sorted(SOURCES[s]["kinds"]))} for s in sources]
     scores = decider.score("source_selection", {"requirement": req["need"], "kind": req["kind"]}, rows, base)
     ranked = sorted(sources, key=lambda s: (-scores[s], sources.index(s)))
@@ -588,6 +662,8 @@ def select_sources(req, sources, decider, max_sources=4):
 
 def prioritize_queries(req, decider, max_queries=2):
     base = {q: 3 - min(i, 2) for i, q in enumerate(req["queries"])}
+    if len(req["queries"]) <= max_queries:  # all are run: no decision to make
+        return list(req["queries"])
     scores = decider.score("query_prioritization", {"requirement": req["need"]},
                            [{"id": q, "title": q} for q in req["queries"]], base)
     return sorted(req["queries"], key=lambda q: -scores[q])[:max_queries]
@@ -635,7 +711,8 @@ def discover(req, *, sources=("local",), decider=None, memory=None, receipts_dir
                 attempts.append(attempt)
                 external += found
     cands = [c for c in merge_duplicates([json.loads(json.dumps(c)) for c in local + external], decider) if c["key"] not in exclude]
-    cands = evaluate_candidates(req, rank_candidates(req, cands, decider), min_relevance=min_relevance, allow_paid=allow_paid)
+    enrich_skills(cands, req, memory, timeout)
+    cands = evaluate_candidates(req, rank_candidates(req, cands, decider, allow_paid), min_relevance=min_relevance, allow_paid=allow_paid)
     composition = compose_capabilities(req, cands, decider, allow_paid=allow_paid)
     ok = [a for a in attempts if a["status"] in {"OK", "EMPTY", "CACHED"}]
     result = {"run_id": run_id, "requirement": req, "sources_requested": list(sources), "sources_selected": chosen,

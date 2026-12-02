@@ -21,13 +21,13 @@
     "implemented": ["discover_capabilities", "discover_local_capabilities", "inspect_capability", "discover_alternatives", "evaluate_candidates", "rank_candidates", "compose_capabilities", "detect_capability_gaps", "verify_cost", "verify_compatibility", "audit_capability", "plan_acquisition", "normalize_evidence", "record_execution_receipt", "publish_findings", "route_followup_tasks", "benchmark_capabilities", "remember_capability_outcomes", "revalidate_capabilities", "retire_or_replace_capability"],
     "delegated_to_existing_runtime": ["verify_functional_suitability", "qualify_capability", "execute_authorized_tool"],
     "interface_refuses_by_policy": ["acquire_capability"],
-    "limits": "verify_compatibility checks host runtimes only; composition uses lexical facet coverage unless Jev answers; performance is not measured."
+    "limits": "verify_compatibility checks host runtimes only; composition uses lexical facet coverage, plus a per-facet Jev coverage review of the top qualified leads in advisory mode (2026-12-02, jev-claude-live.json); performance is not measured."
   },
   "sources": [
     {"source": "treg", "contract": "GET https://treg.to/catalog/search?q= (documented open catalog route, anonymous); inspect GET /catalog/endpoints/{id}", "status": "LIVE_VERIFIED", "execution": "Not performed. Calls need a treg account token or wallet payment and are billed unless a verified free public route applies; the gate labels every treg lead REQUIRES_ACCOUNT_AND_BILLING and never composes it by default.", "content_warning": "treg's llms.txt addresses agents with install and sign-in instructions; treated as data and not followed."},
-    {"source": "skills_sh", "contract": "GET https://skills.sh/api/search?q= (used by the official skills CLI, vercel-labs/skills src/sources/search.ts); every term must match", "status": "LIVE_VERIFIED", "execution": "No install; skill text is untrusted until reviewed."},
+    {"source": "skills_sh", "contract": "GET https://skills.sh/api/search?q= (used by the official skills CLI, vercel-labs/skills src/sources/search.ts); every term must match. Rows carry only a name: the description is read from the skill's SKILL.md in its GitHub repository (top 5 per run); still name-only skills are capped at lexical + 1", "status": "LIVE_VERIFIED", "execution": "No install; skill text is untrusted until reviewed."},
     {"source": "mcp_registry", "contract": "GET /v0.1/servers?search=&limit=&version=latest (official OpenAPI docs/reference/api/openapi.yaml); inspect /v0.1/servers/{name}/versions/latest. search is a name substring match: multi-word phrases return 0, so the adapter retries the three longest terms (fixed 2026-12-02, jev-claude-live.json)", "status": "LIVE_VERIFIED", "execution": "No server configured or started."},
-    {"source": "github", "contract": "gh search repos --json fullName,description,url,stargazersCount,updatedAt,isArchived; inspect gh api repos/{owner}/{repo}", "status": "LIVE_VERIFIED", "requires": "authenticated gh CLI (existing host login)"},
+    {"source": "github", "contract": "gh search repos --json fullName,description,url,stargazersCount,updatedAt,isArchived; inspect gh api repos/{owner}/{repo}. Every word must match: an empty phrase is retried with at most two subsets of its words (2026-12-02)", "status": "LIVE_VERIFIED", "requires": "authenticated gh CLI (existing host login)"},
     {"source": "npm", "contract": "GET https://registry.npmjs.org/-/v1/search?text=&size=; inspect /{name}/latest", "status": "LIVE_VERIFIED"},
     {"source": "huggingface", "contract": "GET https://huggingface.co/api/models?search=&limit=&sort=downloads&direction=-1; inspect /api/models/{id}", "status": "LIVE_VERIFIED"},
     {"source": "local", "contract": "registry/tools.json, installed Python distributions, ~/.claude skills and plugin skills, configured MCP server names, global npm packages; names only, no paths", "status": "VERIFIED"},
@@ -62,7 +62,7 @@
   "benchmarks": {
     "per_source_ms": {"local_inventory_first_scan": 1422, "github": "1094-1313", "skills_sh": "578-1172", "mcp_registry": "313-360", "treg": "344-360", "npm": "203-453"},
     "discovery_run_total_ms": "406 (cached) to 3110",
-    "jev": "measured live 2026-12-02 in jev-claude-live.json: 150-280 ms per request, about 7.8k tokens per 9-request discovery run, jev-1.14.0"
+    "jev": "measured live 2026-12-02 in jev-claude-live.json: 150-280 ms per request, about 7.8k tokens per 9-request discovery run, jev-1.14.0; after allocation changes 0-4 requests per run, about 1.5k input tokens per request"
   },
   "regression_tests": "tests/test_capabilities.py: cost gate and zero-cost composition, untrusted instruction text, malformed/timeout/unavailable providers, duplicate discovery cache and candidate merging, authorization refusals, private-content query rejection, Jev advisory/shadow/low-confidence/invalid/missing-key/budget fallbacks, coordinator delivery, gap follow-ups, disabled discovery, outcome-first mode",
   "blockers": [

@@ -289,9 +289,10 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
     started = 0
     def next_index():
         # Alternate: FIFO starved discovery (live run 1), always-first starved model tasks (live run 3).
-        if state["tasks"] and state["tasks"][-1]["track"] == "discovery":
-            return next((i for i, t in enumerate(pending) if t["track"] != "discovery"), 0)
-        return next((i for i, t in enumerate(pending) if t["track"] == "discovery"), 0)
+        # Among model tasks a verified-evidence review goes first: it is queued last but later tasks cite it.
+        want = not (state["tasks"] and state["tasks"][-1]["track"] == "discovery")
+        return min(range(len(pending)), key=lambda i: ((pending[i]["track"] == "discovery") != want,
+                   not pending[i]["decision"].startswith("Engineering evidence review"), i))
     checkpoint()
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while True:

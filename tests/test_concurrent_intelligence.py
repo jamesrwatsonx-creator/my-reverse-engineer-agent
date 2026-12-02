@@ -139,5 +139,15 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
         tracks=["discovery" if t["track"]=="discovery" else "model" for t in state["tasks"]]
         self.assertEqual(tracks,["model","discovery","model","discovery","model"])  # neither kind starves the other
 
+    def test_evidence_review_dispatched_before_earlier_model_tasks(self):
+        feed = EvidenceFeed()
+        feed.publish({"evidence_id": "ev_" + "b" * 64, "path": "evidence/rea.json", "delivery": "COMPLETE"})
+        feed.close()
+        with tempfile.TemporaryDirectory() as d:
+            result = run(Path(d), "fixture", {"workers": 1, "max_tasks": 2}, worker=lambda *a: {"findings": [], "followups": []},
+                         evidence_feed=feed)
+            state = json.loads(Path(result["path"]).read_text())
+        self.assertTrue(state["tasks"][0]["decision"].startswith("Engineering evidence review"))  # queued 10th, run first
+
 if __name__=="__main__":
     unittest.main()

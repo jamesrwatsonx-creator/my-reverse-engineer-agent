@@ -39,6 +39,15 @@ def schema():
                                                "added_feature","data_opportunity","resource_candidate"]}}}
     followup={"type":"object","additionalProperties":False,"required":["track","question","decision"],
               "properties":{"track":{"enum":sorted(ALL_TRACKS)},"question":s,"decision":s,"requirement":{"type":"object"}}}
+    # Conditional rules validate_response enforces (one live task failed on a missing user_benefit, 2026-12-02).
+    finding["allOf"]=[
+        {"if":{"required":["category"],"properties":{"category":{"enum":["experience_improvement","added_feature","data_opportunity"]}}},
+         "then":{"required":["user_benefit","smallest_test","tradeoff"],"properties":{"classification":{"enum":["HYPOTHESIS","INFERRED"]},
+                 "user_benefit":s,"smallest_test":s,"tradeoff":s}}},
+        {"if":{"required":["category"],"properties":{"category":{"const":"data_opportunity"}}},
+         "then":{"required":["data_flow"],"properties":{"data_flow":{"type":"object","required":["signal","current_use","proposed_use","consent_boundary"],
+                 "properties":{k:s for k in ("signal","current_use","proposed_use","consent_boundary")}}}}},
+        {"if":{"properties":{"classification":{"enum":["DOCUMENTED","OBSERVED"]}}},"then":{"properties":{"sources":{"minItems":1}}}}]
     return {"type":"object","required":["findings","followups"],
             "properties":{"findings":{"type":"array","items":finding},"followups":{"type":"array","items":followup}}}
 
@@ -82,7 +91,7 @@ def run(provider, payload, timeout=180):
                 else:
                     result=response(envelope["result"])
             except ValueError as exc:  # report why, without echoing model text
-                raise ValueError(type(exc).__name__+": "+str(exc)[:120]+" (result "+str(len(envelope["result"]))+" chars, cost "+str(usage["total_cost_usd"])+")") from None
+                raise ValueError(("" if type(exc) is ValueError else type(exc).__name__+": ")+str(exc)[:120]+" (result "+str(len(envelope["result"]))+" chars, cost "+str(usage["total_cost_usd"])+")") from None
             return {**result,"worker_usage":usage}
         raise ValueError("Unknown worker provider")
 

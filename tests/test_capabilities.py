@@ -193,6 +193,99 @@ class JevTests(Base):
         self.assertEqual((m["usage"], m["models"]), ({"input_tokens": 7, "output_tokens": 2}, ["m1"]))
 
 
+class AllocationAndCompositionTests(Base):
+    def recorder(self, score=3, confidence=0.9, picks=None):
+        self.asked = []
+
+        def call(state, questions, model):
+            self.asked.append(questions)
+            first = next(iter(questions.values()))
+            if first["type"] == "choice":
+                opts = list(first["criteria"])
+                pick = "build" if "build" in opts else opts[0]
+                return {"model": "m", "usage": {"input_tokens": 1, "output_tokens": 1}, "answers": {"choice": {
+                    "type": "choice", "choice": pick, "confidence": 0.1, "probabilities": {o: float(o == pick) for o in opts}}}}
+            return {"model": "m", "usage": {"input_tokens": 1, "output_tokens": 1},
+                    "answers": {k: {"type": "score", "score": (picks or {}).get(k.split("|")[-1], score), "confidence": confidence} for k in questions}}
+        return call
+
+    def test_no_requests_for_decisions_that_cannot_change(self):
+        d = Decider("advisory", call=self.recorder(), max_calls=50)
+        self.discover({"github": fake([LIB]), "npm": fake([OCR]), "treg": fake([PAID]), "skills_sh": fake([EVIL])}, decider=d)
+        kinds = [x["decision"] for x in d.log]
+        self.assertNotIn("source_selection", kinds)  # 4 sources, all queried
+        self.assertNotIn("query_prioritization", kinds)  # 1 query
+        ranked = [q for q in self.asked if any("Candidate" in v["instructions"] and "|" not in k for k, v in q.items())]
+        self.assertEqual(len(ranked), 1)  # one batched request across sources
+        self.assertEqual(set(ranked[0]), {"local:catalog:pdfplumber", "github:a/pdf-table", "npm:ocr-pages"})  # paid and flagged not asked
+        self.assertIn("this repository", ranked[0]["github:a/pdf-table"]["instructions"])  # each row keeps its source question
+        self.assertEqual(d.choose("build_adapt_reuse", {}, {"build": "x"}, "build"), "build")
+        self.assertEqual(len([x for x in self.asked if "choice" in x and list(x["choice"]["criteria"]) == ["build"]]), 0)
+
+    def test_ranking_and_coverage_requests_are_capped_per_run(self):
+        many = [("github", "library", "r/pdf-" + str(i), "pdf table tool " + str(i), "pdf table extraction", None,
+                 {"execution_usd": 0, "repository": "https://github.com/r/pdf-" + str(i)}) for i in range(30)]
+        d = Decider("advisory", call=self.recorder(), max_calls=50)
+        with patch.object(cap, "local_inventory", lambda: [("catalog", "pdfplumber", "pdf table extraction parser", "NOT_RUN")]),                 patch.dict(cap.SOURCES, {"github": fake(many)}):
+            cap.discover(cap.requirement({**REQ, "facets": ["pdf table", "ocr pages", "table csv", "pdf forms"]}), sources=("local", "github"), decider=d)
+        ranking = [q for q in self.asked if all("|" not in k for k in q) and "choice" not in q]
+        self.assertEqual(len(ranking), 2)  # 31 candidates, live runs needed 3 or more
+        self.assertIn("local:catalog:pdfplumber", {k for q in ranking for k in q})  # local capabilities are always ranked
+        coverage = [q for q in self.asked if any("|" in k for k in q)]
+        self.assertEqual((len(coverage), len(coverage[0])), (1, 8))  # 2 candidates x 4 facets in one request
+
+    def test_semantic_coverage_keeps_jev_relevant_lead_lexical_misses(self):
+        rea = ("local", "tool", "agent-skill:rea", "reverse-engineer-anything", "Reverse engineer bundles and binaries", None,
+               {"execution_usd": 0, "cost_model": "already-available", "status": "available"})
+        req = {"need": "javascript endpoint extraction", "facets": ["javascript static analysis", "http route recovery"], "queries": ["endpoint extraction"]}
+        def go(decider):
+            with patch.object(cap, "local_inventory", lambda: []), patch.dict(cap.SOURCES, {"github": fake([rea])}):
+                return cap.discover(cap.requirement(req), sources=("github",), decider=decider)
+        off = go(Decider("off"))
+        self.assertEqual(off["composition"]["decision"], "build")
+        adv = go(Decider("advisory", call=self.recorder(3), max_calls=50))
+        self.assertEqual(adv["composition"]["decision"], "reuse")  # Jev: relevant and covers both facets
+        self.assertEqual(adv["composition"]["components"][0]["facets"], sorted(req["facets"]))
+        low = go(Decider("advisory", call=self.recorder(3, confidence=0.3), max_calls=50))
+        self.assertEqual(low["composition"]["decision"], "build")  # low confidence keeps the lexical result
+
+    def test_name_only_skills_capped_and_enriched_from_skill_md(self):
+        thin = ("skills_sh", "skill", "o/r/pentest-agent", "pentest-agent", "Agent skill from o/r", "https://skills.sh/o/r/pentest-agent",
+                {"execution_usd": 0, "repository": "https://github.com/o/r", "signals": {"metadata": "name-only"}})
+        d = Decider("advisory", call=self.recorder(3), max_calls=50)
+        with patch.object(cap, "gh", side_effect=RuntimeError("offline")):
+            r = self.discover({"skills_sh": fake([thin])}, decider=d)
+        skill = next(c for c in r["candidates"] if c["source"] == "skills_sh")
+        self.assertEqual(skill["relevance"], 1)  # Jev said 3 on a name alone; lexical 0 + 1
+        import base64
+        md = base64.b64encode("---|name: pentest-agent|description: Extract pdf tables from scanned documents|---|".replace("|", chr(10)).encode()).decode()
+        def gh(args, timeout):
+            return {"tree": [{"path": "skills/pentest-agent/SKILL.md"}, {"path": "skills/other/SKILL.md"}]} if "trees" in args[1] else {"content": md}
+        with patch.object(cap, "gh", gh):
+            r = self.discover({"skills_sh": fake([thin])}, decider=Decider("advisory", call=self.recorder(3), max_calls=50))
+        skill = next(c for c in r["candidates"] if c["source"] == "skills_sh")
+        self.assertEqual((skill["signals"]["metadata"], skill["summary"]), ("SKILL.md", "Agent skill: Extract pdf tables from scanned documents"))
+        self.assertEqual(skill["relevance"], 3)
+        top_level = {"tree": [{"path": "other/SKILL.md"}, {"path": "pentest-agent/SKILL.md"}]}  # live repository layout
+        with patch.object(cap, "gh", lambda args, timeout: top_level if "trees" in args[1] else {"content": md}):
+            self.assertEqual(cap.skill_description({"id": "o/r/pentest-agent", "repository": "github.com/o/r"}, 5),
+                             "Extract pdf tables from scanned documents")
+
+
+class GithubTests(unittest.TestCase):
+    def test_long_phrase_without_hits_retries_shorter_subsets(self):
+        seen = []
+
+        def gh(args, timeout):
+            seen.append(args[-1])
+            return [] if len(args[-1].split()) > 2 else [{"fullName": "a/b", "url": "https://github.com/a/b"}]
+        with patch.object(cap, "gh", gh):
+            rows = cap.search_github("javascript endpoint extraction from static analysis", 5, 5)
+        self.assertEqual(seen, ["javascript endpoint extraction from static analysis", "javascript endpoint extraction", "javascript extraction"])
+        self.assertEqual(rows[0]["signals"]["narrowed_query"], "javascript extraction")
+        self.assertEqual(cap.narrower("pdf table"), [])
+
+
 class McpRegistryTests(unittest.TestCase):
     def test_phrase_without_hits_retries_longest_terms(self):
         seen = []

@@ -9,6 +9,23 @@ import agent_worker
 import native_inspection
 
 class ProviderTests(unittest.TestCase):
+    def test_schema_states_conditional_rules_validate_response_enforces(self):
+        import jsonschema
+        from concurrent_intelligence import validate_response
+        f={"claim":"c","classification":"INFERRED","sources":[],"decision":"d","counterevidence":"x","implication":"i","category":"added_feature"}
+        cases=[(f,False),({**f,"user_benefit":"b","smallest_test":"t","tradeoff":"t"},True),
+               ({**f,"user_benefit":"b","smallest_test":"t","tradeoff":"t","classification":"DOCUMENTED","sources":["u"]},False),
+               ({**f,"user_benefit":"b","smallest_test":"t","tradeoff":"t","category":"data_opportunity"},False),
+               ({**f,"category":"original","classification":"OBSERVED"},False)]
+        for finding,ok in cases:  # live 2026-12-02: a schema-valid result failed on a missing user_benefit
+            doc={"findings":[finding],"followups":[]}
+            with self.subTest(finding=finding):
+                schema_ok=jsonschema.Draft202012Validator(agent_worker.schema()).is_valid(doc)
+                try:
+                    validate_response(doc); valid=True
+                except ValueError:
+                    valid=False
+                self.assertEqual((schema_ok,valid),(ok,ok))
     @unittest.skipUnless(importlib.util.find_spec("lief"),"optional LIEF not installed")
     def test_real_native_parser(self):
         # The CI Python interpreter is an authorized local executable.
