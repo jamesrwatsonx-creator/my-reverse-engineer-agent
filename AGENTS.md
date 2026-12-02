@@ -88,3 +88,6 @@ During authorized investigation, cross-reference a proportionate set of comparab
 
 ## Local provider adapters
 Use runtime_setup.py to qualify the local host; dependency installation is explicit and isolated. Built-in CLI workers are provisional until a real probe succeeds. Only pass sanitized approved context; do not assume CLI read-only filesystem settings restrict external MCPs. Review host connector configuration before live runs. Native LIEF evidence is structural, not proof of feature implementation. Keep provider selection/promotion and independent verification gates intact.
+
+## Optional Jev acceleration
+Use Jev for bounded typed judgments, not original reasoning or evidence verification. Default off; shadow scheduling only until measured against the unchanged baseline. Preserve all observations and deterministic authorization rules. Use approved public/minimized context only. Review existing jev-guard and jev-ultrafast as candidate integrations; never silently install user-global hooks or require an additional text-model key. Actual provider failures fall back to baseline. Do not claim speedup from API availability.

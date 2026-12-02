@@ -36,6 +36,8 @@ def doctor():
             results[package]={"status":"INSTALLED","version":importlib.metadata.version(package)}
         except importlib.metadata.PackageNotFoundError:
             results[package]={"status":"MISSING"}
+    import os
+    results["jev"]={"status":"KEY_PRESENT" if os.environ.get("TYPESAFE_API_KEY") else "KEY_MISSING", "note":"No network request made"}
     results["python"]={"version":sys.version.split()[0],"status":"AVAILABLE"}
     results["note"]="Availability only; not authentication, MCP connectivity or live research qualification."
     return results

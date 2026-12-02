@@ -191,10 +191,18 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
                 return pool.submit(lambda: (_ for _ in ()).throw(RuntimeError("Public GitHub search not enabled")))
             return pool.submit(search, payload, timeout)
         return pool.submit(worker, command, payload, timeout)
+    jev_mode = config.get("jev_mode", "off")
+    if jev_mode not in {"off","shadow"}:
+        raise ValueError("Jev initially supports off or shadow mode only")
+    state["jev_decisions"] = []
     started = 0
     checkpoint()
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while pending or running:
+            if jev_mode == "shadow" and len(pending)>1 and len(running)<workers and started<max_tasks and len(state["jev_decisions"])<int(config.get("jev_max_calls",3)):
+                from jev_intelligence import rank_tasks
+                suggestion=rank_tasks(pending,model=config.get("jev_model","jev-latest"))
+                state["jev_decisions"].append({**suggestion,"baseline_next":pending[0]["id"]})
             while pending and len(running) < workers and started < max_tasks:
                 task = pending.pop(0)
                 task["status"] = "RUNNING"
