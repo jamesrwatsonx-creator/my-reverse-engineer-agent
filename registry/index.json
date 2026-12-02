@@ -33,6 +33,16 @@
         "runtime",
         "smoke-fixtures"
       ]
+    },
+    {
+      "slug": "codex-live-qualification",
+      "name": "Independent Codex and Jev qualification",
+      "type": "synthetic-fixture",
+      "url": "https://github.com/jamesrwatsonx-creator/my-reverse-engineer-agent",
+      "status": "PARTIAL",
+      "last_reviewed": "2026-12-02",
+      "summary": "Authenticated Jev, verified REA evidence delivery and reviewed fixture reuse on Windows. See docs/qualification/codex-review.json for coverage and open obligations.",
+      "tags": ["qualification", "codex", "jev", "rea"]
     }
   ]
 }

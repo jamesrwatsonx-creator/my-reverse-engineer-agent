@@ -5,9 +5,10 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from concurrent_intelligence import EvidenceFeed, run, local_worker, validate_response, partition_findings
+from concurrent_intelligence import EvidenceFeed, github_worker, run, local_worker, validate_response, partition_findings
 
 def finding(claim, decision):
     return {"claim": claim, "classification": "HYPOTHESIS", "sources": [],
@@ -113,6 +114,18 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
         result=local_worker([sys.executable,"-c","import json,sys; p=json.load(sys.stdin); print(json.dumps({'findings': [], 'followups': [], 'echo': p['target']}))"],{"target":"fixture"},5)
         self.assertEqual(result["echo"],"fixture")
 
+    def test_type_safe_key_stays_out_of_real_worker_environment(self):
+        cmd = [sys.executable, "-c", "import json,os; print(json.dumps({'present': 'TYPESAFE_API_KEY' in os.environ}))"]
+        with patch.dict("os.environ", {"TYPESAFE_API_KEY":"synthetic-value"}):
+            self.assertFalse(local_worker(cmd, {}, 5)["present"])
+
+    def test_legacy_github_worker_applies_public_query_boundary(self):
+        for query in ("Secret Target parser", "owner/private-repository", "registered alias validator"):
+            with self.subTest(query=query), patch("concurrent_intelligence.subprocess.run") as child:
+                with self.assertRaises(ValueError):
+                    github_worker({"target":"Secret Target", "question":query, "private_terms":["registered alias"]}, 5)
+                child.assert_not_called()
+
     def test_worker_failure_cause_is_recorded(self):
         cmd=[sys.executable,"-c","import sys; print('worker-error: ValueError: Invalid worker response', file=sys.stderr); sys.exit(1)"]
         with self.assertRaises(RuntimeError) as e:
@@ -198,6 +211,19 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
         self.assertEqual(state["coalesced_discovery"],[{"task":state["tasks"][0]["id"],"parent":"task-1","decision":"second decision"}])
         self.assertIn("different obligation",{t["decision"] for t in state["unstarted"] if t["priority"] == "essential"})
         self.assertEqual(sum(t["priority"] == "optional" for t in state["unstarted"]),3)
+
+    def test_unverified_discovery_fixture_does_not_displace_a_scoped_task(self):
+        def discover(payload, timeout):
+            return {"findings":[], "followups":[{"track":"construction", "question":"Try the unverified candidate",
+                                                  "decision":payload["decision"]}]}
+
+        with tempfile.TemporaryDirectory() as d:
+            result = run(Path(d), "fixture", {"workers":1, "max_tasks":8,
+                         "discovery":{"requirements":[{"need":"PDF extraction"}]}},
+                         worker=lambda *args: {"findings":[], "followups":[]}, discover=discover)
+            state = json.loads(Path(result["path"]).read_text())
+        self.assertTrue(all(t["priority"] == "essential" for t in state["tasks"]))
+        self.assertTrue(any(t["priority"] == "optional" and t["parent"] for t in state["unstarted"]))
 
 if __name__=="__main__":
     unittest.main()

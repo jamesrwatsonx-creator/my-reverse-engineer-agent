@@ -14,6 +14,7 @@ import hashlib
 import importlib.metadata
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
@@ -26,7 +27,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from jev_intelligence import Decider  # noqa: E402
+from jev_intelligence import Decider, KEY_ENV, subprocess_env  # noqa: E402
 
 MODES = ("reverse_engineer", "reconstruct", "improve", "new_outcome")
 KINDS = ("tool", "api", "skill", "mcp_server", "library", "model", "data")
@@ -71,7 +72,7 @@ CONTRACT = {
 
 def private_terms(extra=()):
     """Terms that must never leave the machine in a discovery query."""
-    terms = {getpass.getuser(), Path.home().name, *extra}
+    terms = {getpass.getuser(), Path.home().name, os.getenv(KEY_ENV), *extra}
     return sorted({t.strip().lower() for t in terms if isinstance(t, str) and len(t.strip()) >= 3})
 
 
@@ -213,7 +214,8 @@ def gh(args, timeout):
     exe = shutil.which("gh")
     if not exe:
         raise RuntimeError("GitHub CLI unavailable")
-    p = subprocess.run([exe, *args], capture_output=True, text=True, encoding="utf-8", timeout=timeout, shell=False)
+    p = subprocess.run([exe, *args], capture_output=True, text=True, encoding="utf-8", timeout=timeout,
+                       shell=False, env=subprocess_env())
     if p.returncode:
         raise RuntimeError("GitHub request failed")
     return json.loads(p.stdout)
@@ -225,7 +227,7 @@ def search_github(q, limit, timeout):
     used = q
     for used in [q, *narrower(q)]:
         rows = gh(["search", "repos", "--limit", str(limit), "--json",
-                   "fullName,description,url,stargazersCount,updatedAt,isArchived", "--", used], timeout)
+                   "fullName,description,url,stargazersCount,updatedAt,isArchived", "--", used + " is:public"], timeout)
         if rows:
             break
     return [candidate("github", "library", r["fullName"], r["fullName"], r.get("description"), r["url"], execution_usd=0,
@@ -240,6 +242,8 @@ def skill_description(c, timeout):
     repo = c["repository"].split("github.com/", 1)[1]
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("Unexpected repository")
+    if gh(["api", "repos/" + repo], timeout).get("visibility") != "public":
+        raise ValueError("Skill source repository is not public")
     name = c["id"].rsplit("/", 1)[-1].lower()
     paths = [t["path"] for t in gh(["api", "repos/" + repo + "/git/trees/HEAD?recursive=1"], timeout)["tree"] if t["path"].lower().endswith("skill.md")]
     path = next((x for x in paths if ("/" + x.lower()).endswith("/" + name + "/skill.md")), None) or (paths[0] if paths == ["SKILL.md"] else None)
@@ -339,7 +343,7 @@ def local_inventory():
         try:
             from agent_worker import executable
             p = subprocess.run([executable("npm"), "ls", "-g", "--depth=0", "--json"], capture_output=True, text=True,
-                               encoding="utf-8", timeout=30, shell=False)
+                               encoding="utf-8", timeout=30, shell=False, env=subprocess_env())
             for name in json.loads(p.stdout or "{}").get("dependencies", {}):
                 items.append(("npm-global", name, "globally installed npm package", "installed"))
         except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired):
@@ -361,10 +365,12 @@ def discover_local_capabilities(req, limit=8, verified_keys=()):
                     version = importlib.metadata.version(name)
                 except importlib.metadata.PackageNotFoundError:
                     continue
-            c = candidate("local", "tool", origin + ":" + name, name, summary, None, execution_usd=0, cost_model="already-available",
+            kind = {"python-package": "library", "agent-skill": "skill", "mcp-server": "mcp_server"}.get(origin, "tool")
+            c = candidate("local", kind, origin + ":" + name, name, summary, None, execution_usd=0, cost_model="already-available",
                           version=version,
                           requires=[] if origin != "catalog" else ["catalog entry; runtime status " + str(status)],
-                          signals={"origin": origin, "overlap": overlap, "on_path": bool(shutil.which(name))}, status="available")
+                          signals={"origin": origin, "overlap": overlap, "on_path": bool(shutil.which(name)),
+                                   "local_only": origin != "catalog"}, status="available")
             out.append(c)
     return sorted(out, key=lambda c: (c["key"] not in verified_keys, -c["signals"]["overlap"]))[:limit]
 
@@ -394,7 +400,8 @@ def rank_candidates(req, cands, decider, allow_paid=False):
     budget of 12 ran out after two runs), and none for candidates the gates reject whatever their relevance.
     """
     lexical = {c["key"]: lexical_score(req, c) for c in cands}
-    ask = sorted((c for c in cands if not audit_capability(c) and verify_cost(c, allow_paid) != "PAID"),
+    ask = sorted((c for c in cands if not c["signals"].get("local_only") and not audit_capability(c)
+                  and verify_cost(c, allow_paid) != "PAID"),
                  key=lambda c: (c["source"] != "local", -lexical[c["key"]], -popularity(c), c["key"]))[:20]
     rows = [{"id": c["key"], "title": c["name"], "description": c["summary"], "decision": RANK_DECISION.get(c["source"], "search_relevance")}
             for c in sorted(ask, key=lambda c: (c["source"], c["key"]))]
@@ -468,7 +475,8 @@ def merge_duplicates(cands, decider):
     for c in out:
         names.setdefault(c["name"].lower(), []).append(c)
     for group in names.values():
-        if len(group) == 2 and group[0]["source"] != group[1]["source"]:
+        if (len(group) == 2 and group[0]["source"] != group[1]["source"]
+                and not any(c["signals"].get("local_only") or audit_capability(c) for c in group)):
             a, b = group
             same = decider.choose("duplicate_detection", {"a": [a["name"], a["summary"][:200]], "b": [b["name"], b["summary"][:200]]},
                                   {"same": "same capability", "different": "different capabilities"}, "different")
@@ -521,7 +529,8 @@ def compose_capabilities(req, cands, decider, max_parts=4, allow_paid=False):
     cover = {c["key"]: {f for f in req["facets"] if facet_cover(f, c)} for c in usable}
     # Lexical facet matching missed Jev-relevant leads (live 2026-12-02: REA for endpoint extraction ended in build),
     # so the most relevant leads get a per-facet coverage review; the lexical result is the fallback.
-    review = sorted(usable, key=lambda c: (-c["relevance"], -len(cover[c["key"]]), c["key"]))[:max(1, min(3, 10 // max(1, len(req["facets"]))))]  # one request
+    review = sorted((c for c in usable if not c["signals"].get("local_only")),
+                    key=lambda c: (-c["relevance"], -len(cover[c["key"]]), c["key"]))[:max(1, min(3, 10 // max(1, len(req["facets"]))))]
     rows = [{"id": str(i) + "|" + f, "title": f, "description": c["name"] + ": " + c["summary"][:200]}
             for i, c in enumerate(review) for f in req["facets"]]
     judged = decider.score("missing_capability", {"requirement": req["need"]}, rows,
@@ -543,15 +552,19 @@ def compose_capabilities(req, cands, decider, max_parts=4, allow_paid=False):
     if single and single_cover:
         feasible["adapt"] = ("evaluate " + single["name"] + " on an owned fixture before reuse" if full_single_cover
                              else "extend " + single["name"] + " and build missing facets")
-    # A single metadata match can be a useful lead, but weak support for reuse as-is.
-    if full_single_cover and len(single_cover) > 1:
-        feasible["reuse"] = "reuse " + single["name"] + " as is"
     if len(chosen) > 1 and covered != single_cover:
         feasible["compose"] = "combine " + ", ".join(c["name"] for c in chosen) + ("; build " + ", ".join(uncovered) if uncovered else "")
-    fallback = "reuse" if "reuse" in feasible and single["relevance"] >= 2.5 else \
-        "compose" if "compose" in feasible else "adapt" if "adapt" in feasible else "build"
-    decision = decider.choose("build_adapt_reuse", {"requirement": req["need"], "facets": req["facets"],
-                                                    "uncovered": uncovered}, feasible, fallback)
+    fallback = "compose" if "compose" in feasible else "adapt" if "adapt" in feasible else "build"
+    # Option text may name locally installed private resources. Keep it on this host.
+    decision = fallback
+    if not any(c["signals"].get("local_only") for c in [*chosen, *([single] if single else [])]):
+        decision = decider.choose("build_adapt_reuse", {"requirement": req["need"], "facets": req["facets"],
+                                                        "uncovered": uncovered}, feasible, fallback)
+    if decision == "build":
+        chosen, covered = [], set()
+    elif decision == "adapt":
+        chosen, covered = [single], single_cover
+    uncovered = [f for f in req["facets"] if f not in covered]
     runtimes = sorted({r for c in chosen for r in c["requires"] if r.startswith("runtime:")})
     overlap = [[a["name"], b["name"], sorted(cover[a["key"]] & cover[b["key"]])] for i, a in enumerate(chosen)
                for b in chosen[i + 1:] if cover[a["key"]] & cover[b["key"]]]
@@ -626,7 +639,7 @@ def inspect_capability(c, timeout=15):
     if s in {"github", "skills_sh"}:
         repo = c.get("repository") or ("github.com/" + i)
         p = subprocess.run([shutil.which("gh") or "gh", "api", "repos/" + repo.split("github.com/", 1)[1]], capture_output=True,
-                           text=True, encoding="utf-8", timeout=timeout, shell=False)
+                           text=True, encoding="utf-8", timeout=timeout, shell=False, env=subprocess_env())
         if p.returncode:
             return {"status": "missing", "version": None}
         r = json.loads(p.stdout)
@@ -742,7 +755,7 @@ def discover(req, *, sources=("local",), decider=None, memory=None, receipts_dir
         except (TimeoutError, subprocess.TimeoutExpired) as exc:
             found, status = [], "TIMEOUT:" + type(exc).__name__
         except RuntimeError as exc:
-            found, status = [], "UNAVAILABLE:" + str(exc)[:80]
+            found, status = [], "UNAVAILABLE:" + type(exc).__name__
         except (ValueError, KeyError, TypeError) as exc:
             found, status = [], "MALFORMED:" + type(exc).__name__
         except OSError as exc:  # URLError, HTTPError, connection failures
@@ -823,10 +836,11 @@ def coordinator_task(payload, timeout, *, settings, decider, memory, receipts_di
                      "rejected_count": len(result["rejected"]), "provider_status": {a["source"]: a["status"] for a in result["attempts"]}})
     followups = []
     if req["depth"] < int(settings.get("max_depth", 1)):
-        for facet in result["gaps"][:2]:
+        searched = {q.casefold() for q in result["queries"]}
+        for facet in [f for f in result["gaps"] if f.casefold() not in searched][:2]:
             followups.append({"track": "discovery", "question": facet, "decision": payload["decision"],
                               "requirement": {"need": facet, "facets": [facet], "kind": req["kind"], "mode": req["mode"], "depth": req["depth"] + 1}})
-    if comp["components"] and not qualification:
+    if comp["decision"] != "build" and comp["components"] and not qualification:
         followups.append({"track": "construction", "question": "Define the smallest owned fixture test for the proposed "
                           + comp["decision"] + " plan for " + req["need"] + "; do not install anything.", "decision": payload["decision"]})
     return {"findings": findings, "followups": followups}

@@ -131,6 +131,25 @@ class PolicyTests(Base):
         self.assertEqual(cap.public_query("Extract features, promises and requirements", private),
                          "Extract features, promises and requirements")
 
+    def test_local_inventory_is_not_sent_to_jev(self):
+        def call(*args, **kwargs):
+            self.fail("Private local candidate metadata reached Jev")
+        d = Decider("advisory", call=call)
+        inventory = [("agent-skill", "Private example", "Extract PDF page text", "installed")]
+        with patch.object(cap, "local_inventory", return_value=inventory):
+            result = cap.discover({"need": "PDF page text"}, decider=d)
+        self.assertEqual(result["composition"]["decision"], "adapt")
+        self.assertEqual(result["composition"]["components"][0]["name"], "Private example")
+
+    def test_credential_is_rejected_before_provider_or_jev_queries(self):
+        with patch.dict("os.environ", {"TYPESAFE_API_KEY": "synthetic-opaque-value"}):
+            with self.assertRaisesRegex(ValueError, "private or identifying"):
+                cap.discover({"need": "PDF", "queries": ["synthetic-opaque-value pdf"]}, sources=("github",))
+
+    def test_provider_failure_does_not_echo_untrusted_response_text(self):
+        r = self.discover({"github": fake([], exc=RuntimeError("untrusted detail"))})
+        self.assertIn("UNAVAILABLE:RuntimeError", {a["status"] for a in r["attempts"]})
+
     def test_gaps_composition_and_separation(self):
         r = self.discover({"github": fake([LIB]), "npm": fake([OCR])})
         comp = r["composition"]
@@ -151,6 +170,24 @@ class PolicyTests(Base):
         self.assertEqual(comp["decision"],"adapt")
         self.assertNotIn("reuse",comp["options"])
         self.assertEqual(comp["components"][0]["key"],skill["key"])
+
+    def test_two_metadata_facets_still_require_a_fixture_before_reuse(self):
+        req = cap.requirement({"need":"PDF text extraction", "facets":["pdf page text", "pdf table extraction"]})
+        cli = cap.candidate("github", "library", "fixture", "PDF CLI", "Extract PDF page text and PDF table extraction",
+                            execution_usd=0)
+        cli["relevance"] = 3
+        cap.evaluate_candidates(req, [cli])
+        comp = cap.compose_capabilities(req, [cli], Decider("off"))
+        self.assertEqual(comp["decision"], "adapt")
+        self.assertNotIn("reuse", comp["options"])
+
+    def test_same_facet_search_does_not_requeue_the_same_query(self):
+        with tempfile.TemporaryDirectory() as d:
+            result = cap.coordinator_task({"question":"extract PDF text", "decision":"fixture", "requirement":
+                                           {"need":"extract PDF text", "queries":["extract PDF text"]}}, 5,
+                                          settings={"sources":[]}, decider=Decider("off"), memory=cap.Memory(),
+                                          receipts_dir=Path(d))
+        self.assertEqual(result["followups"], [])
 
     def test_reviewed_functional_receipt_overrides_weak_metadata_for_exact_pin_and_scope(self):
         from receipts import file_hash
@@ -299,7 +336,7 @@ class AllocationAndCompositionTests(Base):
         off = go(Decider("off"))
         self.assertEqual(off["composition"]["decision"], "build")
         adv = go(Decider("advisory", call=self.recorder(3), max_calls=50))
-        self.assertEqual(adv["composition"]["decision"], "reuse")  # Jev: relevant and covers both facets
+        self.assertEqual(adv["composition"]["decision"], "adapt")  # Jev found both facets; fixture still needed
         self.assertEqual(adv["composition"]["components"][0]["facets"], sorted(req["facets"]))
         low = go(Decider("advisory", call=self.recorder(3, confidence=0.3), max_calls=50))
         self.assertEqual(low["composition"]["decision"], "build")  # low confidence keeps the lexical result
@@ -315,6 +352,8 @@ class AllocationAndCompositionTests(Base):
         import base64
         md = base64.b64encode("---|name: pentest-agent|description: Extract pdf tables from scanned documents|---|".replace("|", chr(10)).encode()).decode()
         def gh(args, timeout):
+            if args[1] == "repos/o/r":
+                return {"visibility": "public"}
             return {"tree": [{"path": "skills/pentest-agent/SKILL.md"}, {"path": "skills/other/SKILL.md"}]} if "trees" in args[1] else {"content": md}
         with patch.object(cap, "gh", gh):
             r = self.discover({"skills_sh": fake([thin])}, decider=Decider("advisory", call=self.recorder(3), max_calls=50))
@@ -322,7 +361,9 @@ class AllocationAndCompositionTests(Base):
         self.assertEqual((skill["signals"]["metadata"], skill["summary"]), ("SKILL.md", "Agent skill: Extract pdf tables from scanned documents"))
         self.assertEqual(skill["relevance"], 3)
         top_level = {"tree": [{"path": "other/SKILL.md"}, {"path": "pentest-agent/SKILL.md"}]}  # live repository layout
-        with patch.object(cap, "gh", lambda args, timeout: top_level if "trees" in args[1] else {"content": md}):
+        def top_level_gh(args, timeout):
+            return top_level if "trees" in args[1] else gh(args, timeout)
+        with patch.object(cap, "gh", top_level_gh):
             self.assertEqual(cap.skill_description({"id": "o/r/pentest-agent", "repository": "github.com/o/r"}, 5),
                              "Extract pdf tables from scanned documents")
 
@@ -332,13 +373,21 @@ class GithubTests(unittest.TestCase):
         seen = []
 
         def gh(args, timeout):
-            seen.append(args[-1])
-            return [] if len(args[-1].split()) > 2 else [{"fullName": "a/b", "url": "https://github.com/a/b"}]
+            self.assertTrue(args[-1].endswith(" is:public"))
+            query = args[-1].removesuffix(" is:public")
+            seen.append(query)
+            return [] if len(query.split()) > 2 else [{"fullName": "a/b", "url": "https://github.com/a/b"}]
         with patch.object(cap, "gh", gh):
             rows = cap.search_github("javascript endpoint extraction from static analysis", 5, 5)
         self.assertEqual(seen, ["javascript endpoint extraction from static analysis", "javascript endpoint extraction", "javascript extraction"])
         self.assertEqual(rows[0]["signals"]["narrowed_query"], "javascript extraction")
         self.assertEqual(cap.narrower("pdf table"), [])
+
+    def test_private_skill_repository_never_reads_tree_or_content(self):
+        with patch.object(cap, "gh", return_value={"visibility": "private"}) as gh:
+            with self.assertRaisesRegex(ValueError, "not public"):
+                cap.skill_description({"id": "o/r/reader", "repository": "github.com/o/r"}, 5)
+            gh.assert_called_once_with(["api", "repos/o/r"], 5)
 
 
 class McpRegistryTests(unittest.TestCase):

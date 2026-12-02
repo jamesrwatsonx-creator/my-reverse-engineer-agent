@@ -12,6 +12,8 @@ import subprocess
 import sys
 import tempfile
 
+from jev_intelligence import subprocess_env
+
 def executable(name):
     # On Windows prefer native binaries or npm's cmd shim, not PowerShell scripts.
     for candidate in ([name+".exe", name+".cmd", name] if os.name=="nt" else [name]):
@@ -22,7 +24,7 @@ def executable(name):
 
 def invoke(argv, **kwargs):
     return subprocess.run(argv, shell=False, encoding="utf-8", errors="replace",
-                          capture_output=True, **kwargs)
+                          capture_output=True, env=subprocess_env(), **kwargs)
 
 def response(text):
     from concurrent_intelligence import validate_response

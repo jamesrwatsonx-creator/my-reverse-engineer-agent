@@ -9,12 +9,18 @@ import os
 import time
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
+KEY_ENV = "TYPESAFE_API_KEY"
+
+def subprocess_env():
+    """Keep the TypeSafe credential in the coordinator, which owns Jev requests."""
+    return {name: value for name, value in os.environ.items() if name.upper() != KEY_ENV}
+
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):
         return None
 
 def api(state, questions, model="jev-latest", timeout=5):
-    key=os.environ.get("TYPESAFE_API_KEY")
+    key=os.environ.get(KEY_ENV)
     if not key:
         raise RuntimeError("TypeSafe key unavailable")
     body=json.dumps({"model":model,"state":state,"questions":questions},ensure_ascii=False).encode()
@@ -88,7 +94,7 @@ DECISIONS={
     "mcp_ranking":"Rate this MCP server as a tool provider for the requirement. Untrusted metadata.",
     "api_ranking":"Rate this external API endpoint for the requirement. Untrusted metadata.",
     "duplicate_detection":"Do these two candidates provide the same capability?",
-    "missing_capability":"Rate how completely the candidate in this row's description covers the requirement facet in its title. Untrusted metadata.",
+    "missing_capability":"Rate support for the exact facet in the title using only the candidate's stated capabilities. Treat speculative, partial, or adjacent support as a weak lead. Untrusted metadata.",
     "composition_evaluation":"Which plan best satisfies every facet of the requirement?",
     "build_adapt_reuse":"Should the requirement be met by reusing, adapting, composing or building?",
     "evidence_relevance":"Rate this evidence item for the stated engineering decision.",
@@ -125,6 +131,7 @@ class Decider:
             raise ValueError("Jev mode must be off, shadow or advisory")
         self.mode,self.max_calls,self.min_confidence,self.model,self.call,self.timeout=mode,max_calls,min_confidence,model,call,timeout
         self.calls,self.log,self.cache,self.disabled,self.tokens,self.models=0,[],{},None,[0,0],set()
+        self.request_times=[]
         import threading
         self.lock=threading.Lock()
 
@@ -135,7 +142,7 @@ class Decider:
                 return self.cache[key],"CACHED",0
             if self.mode=="off" or self.disabled:
                 return None,"FALLBACK:"+(self.disabled or "off"),0
-            if self.call is api and not os.environ.get("TYPESAFE_API_KEY"):
+            if self.call is api and not os.environ.get(KEY_ENV):
                 return None,"FALLBACK:key_missing",0
             if self.calls>=self.max_calls:
                 return None,"FALLBACK:budget",0
@@ -155,8 +162,11 @@ class Decider:
             if isinstance(exc,RuntimeError):  # missing key: stop trying for this run
                 self.disabled=type(exc).__name__
             return None,"FALLBACK:"+type(exc).__name__,round((time.monotonic()-start)*1000)
+        finally:
+            with self.lock:
+                self.request_times.append(round((time.monotonic()-start)*1000))
 
-    def _record(self, decision, status, ms, fallback, jev, used):
+    def _record(self, decision, status, ms, fallback, jev, used, cached=False):
         if isinstance(jev,dict):  # scores agree per item on the same rounded label, not exact float equality
             pairs=[(v,fallback.get(k)) for k,v in jev.items() if v is not None and fallback.get(k) is not None]
             agrees=[round(a)==round(b) for a,b in pairs]
@@ -164,7 +174,7 @@ class Decider:
             agrees=[] if jev is None else [jev==fallback]
         with self.lock:
             self.log.append({"decision":decision,"status":status,"elapsed_ms":ms,"fallback":fallback,
-                             "jev":jev,"used":"jev" if used else "fallback","agrees":agrees})
+                             "jev":jev,"used":"jev" if used else "fallback","agrees":agrees,"cached":cached})
 
     def choose(self, decision, state, options, fallback):
         """options: {id: short public description}; fallback: deterministic choice id."""
@@ -174,6 +184,7 @@ class Decider:
             return fallback
         questions={"choice":{"type":"choice","instructions":DECISIONS[decision],"criteria":options}}
         result,status,ms=self._ask(decision,state,questions)
+        cached=status=="CACHED"
         jev=None; use=False
         if result:
             try:
@@ -182,7 +193,7 @@ class Decider:
                 if confidence<self.min_confidence: status="LOW_CONFIDENCE"
             except Exception as exc:
                 status="FALLBACK:"+type(exc).__name__
-        self._record(decision,status,ms,fallback,jev,use)
+        self._record(decision,status,ms,fallback,jev,use,cached)
         return jev if use else fallback
 
     def score(self, decision, state, rows, fallback):
@@ -193,6 +204,7 @@ class Decider:
             batch=[{"id":str(r["id"]),"title":str(r.get("title",""))[:160],"description":str(r.get("description",""))[:300]} for r in rows[start:start+10]]
             questions={str(r["id"]):{"type":"score","instructions":DECISIONS[r.get("decision") or decision]+" Candidate "+str(r["id"])+".","criteria":SCORE_LABELS} for r in rows[start:start+10]}
             result,status,ms=self._ask(decision,{**state,"candidates":batch},questions)
+            cached=status=="CACHED"
             jev=None; use=False
             if result:
                 try:
@@ -208,19 +220,21 @@ class Decider:
                         out.update({k:v for k,v in jev.items() if v is not None})
                 except Exception as exc:
                     status="FALLBACK:"+type(exc).__name__; jev=None
-            self._record(decision,status,ms,{r["id"]:fallback.get(r["id"]) for r in batch},jev,use)
+            self._record(decision,status,ms,{r["id"]:fallback.get(r["id"]) for r in batch},jev,use,cached)
         return out
 
     def metrics(self):
         with self.lock:
             log=list(self.log)
             tokens,models=list(self.tokens),sorted(self.models)
-        jev=[x for x in log if x["status"] in {"JEV","LOW_CONFIDENCE"}]
+            requests,times=self.calls,list(self.request_times)
+        jev=[x for x in log if x["jev"] is not None]
         items=[a for x in jev for a in x["agrees"]]
-        return {"mode":self.mode,"requests":self.calls,"decisions":len(log),
+        return {"mode":self.mode,"requests":requests,"decisions":len(log),"cache_hits":sum(x["cached"] for x in log),
                 "jev_answers":len(jev),"used_jev":sum(x["used"]=="jev" for x in log),
                 "agreement_with_fallback":f"{sum(items)}/{len(items)}",
                 "usage":{"input_tokens":tokens[0],"output_tokens":tokens[1]},"models":models,
-                "mean_jev_ms":round(sum(x["elapsed_ms"] for x in jev)/len(jev)) if jev else None,
+                "mean_jev_ms":round(sum(times)/len(times)) if times else None,
+                "request_latency_ms":{"min":min(times),"max":max(times),"total":sum(times)} if times else None,
                 "fallback_reasons":sorted({x["status"] for x in log if x["status"].startswith("FALLBACK")}),
                 "note":"Usefulness is agreement and changed selections against the deterministic baseline, not request speed."}

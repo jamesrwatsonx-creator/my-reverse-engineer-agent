@@ -1472,5 +1472,581 @@
     },
     "regression": "89 local tests, two skips. The existing runtime-smoke and case gap audits stay structural. The case learning audit records a scoped candidate.",
     "next": "Load the TypeSafe credential into the process actually launching Codex jobs, then run the cached mode comparisons and bounded authenticated investigation."
+  },
+  "authenticated_qualification": {
+    "date_utc": "2026-12-02",
+    "base_commit": "98c4917a93d666c6562b6ec0f0ca27f172d98f2b",
+    "status": "VERIFIED_WITH_LIMITATIONS",
+    "investigation_status": "PARTIAL",
+    "scope": "Existing Windows/Codex and REA 7.0.0 installation, synthetic JavaScript package, existing report oracle, approved public catalog metadata.",
+    "previous_resume_preserved": true,
+    "upstream": {
+      "main": "5000433e44dd40a81f99b383db2ab024bb495075",
+      "fork": "e9fe6437a7da381f0aa5aa77571dcf03317122e7",
+      "git_range": "identical to previous resume",
+      "release_npm_installed": "7.0.0",
+      "decision": "retain pin",
+      "replit": "Official docs and Nov 27 changelog reviewed. Local host retained for fixture and CLI auth."
+    },
+    "jev": {
+      "model": "jev-1.14.0",
+      "physical_requests": 40,
+      "provider_reported_usage": {
+        "input_tokens": 45874,
+        "output_tokens": 5523
+      },
+      "typed": {
+        "choice": "pdf",
+        "mixed_scores": {
+          "pdf": 2.96,
+          "css": 0.01
+        },
+        "same_scores": {
+          "pdf": 2.96,
+          "css": 0.01
+        },
+        "cached": {
+          "pdf": 2.96,
+          "css": 0.01
+        },
+        "exhausted_fallback": "css",
+        "batches": [
+          {
+            "elapsed_ms": 187,
+            "usage": {
+              "input_tokens": 336,
+              "output_tokens": 31
+            },
+            "answers": {
+              "choice": {
+                "type": "choice",
+                "confidence": 1.0,
+                "choice": "pdf"
+              }
+            }
+          },
+          {
+            "elapsed_ms": 203,
+            "usage": {
+              "input_tokens": 486,
+              "output_tokens": 30
+            },
+            "answers": {
+              "pdf": {
+                "type": "score",
+                "confidence": 0.96,
+                "score": 2.96
+              },
+              "css": {
+                "type": "score",
+                "confidence": 0.99,
+                "score": 0.01
+              }
+            }
+          },
+          {
+            "elapsed_ms": 156,
+            "usage": {
+              "input_tokens": 486,
+              "output_tokens": 30
+            },
+            "answers": {
+              "pdf": {
+                "type": "score",
+                "confidence": 0.96,
+                "score": 2.96
+              },
+              "css": {
+                "type": "score",
+                "confidence": 1.0,
+                "score": 0.01
+              }
+            }
+          }
+        ],
+        "metrics": {
+          "mode": "advisory",
+          "requests": 3,
+          "decisions": 5,
+          "jev_answers": 3,
+          "used_jev": 4,
+          "agreement_with_fallback": "0/5",
+          "usage": {
+            "input_tokens": 1308,
+            "output_tokens": 91
+          },
+          "models": [
+            "jev-1.14.0"
+          ],
+          "mean_jev_ms": 182,
+          "fallback_reasons": [
+            "FALLBACK:budget"
+          ],
+          "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+        }
+      },
+      "comparison": {
+        "method": "Each family shares one cache of external provider responses and uses the same local inventory. PDF additionally replays wire responses for byte-equivalent Jev inputs. Distinct adaptive branches require fresh judgments. Per-mode PDF usage includes replay and is not additive.",
+        "javascript": {
+          "off": {
+            "decision": "build",
+            "qualified": 9,
+            "uncovered": [
+              "javascript static analysis",
+              "http traffic capture",
+              "javascript constant folding"
+            ],
+            "metrics": {
+              "mode": "off",
+              "requests": 0,
+              "decisions": 3,
+              "jev_answers": 0,
+              "used_jev": 0,
+              "agreement_with_fallback": "0/0",
+              "usage": {
+                "input_tokens": 0,
+                "output_tokens": 0
+              },
+              "models": [],
+              "mean_jev_ms": null,
+              "fallback_reasons": [
+                "FALLBACK:off"
+              ],
+              "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+            }
+          },
+          "shadow": {
+            "decision": "build",
+            "qualified": 9,
+            "uncovered": [
+              "javascript static analysis",
+              "http traffic capture",
+              "javascript constant folding"
+            ],
+            "metrics": {
+              "mode": "shadow",
+              "requests": 3,
+              "decisions": 3,
+              "jev_answers": 3,
+              "used_jev": 0,
+              "agreement_with_fallback": "13/17",
+              "usage": {
+                "input_tokens": 5580,
+                "output_tokens": 698
+              },
+              "models": [
+                "jev-1.14.0"
+              ],
+              "mean_jev_ms": 177,
+              "fallback_reasons": [],
+              "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+            }
+          },
+          "advisory": {
+            "decision": "adapt",
+            "qualified": 7,
+            "uncovered": [
+              "http traffic capture",
+              "javascript constant folding"
+            ],
+            "metrics": {
+              "mode": "advisory",
+              "requests": 4,
+              "decisions": 4,
+              "jev_answers": 4,
+              "used_jev": 4,
+              "agreement_with_fallback": "12/18",
+              "usage": {
+                "input_tokens": 5985,
+                "output_tokens": 729
+              },
+              "models": [
+                "jev-1.14.0"
+              ],
+              "mean_jev_ms": 305,
+              "fallback_reasons": [],
+              "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+            }
+          }
+        },
+        "pdf": {
+          "off": {
+            "decision": "adapt",
+            "qualified": 10,
+            "uncovered": [
+              "pdf page text"
+            ],
+            "metrics": {
+              "mode": "off",
+              "requests": 0,
+              "decisions": 4,
+              "jev_answers": 0,
+              "used_jev": 0,
+              "agreement_with_fallback": "0/0",
+              "usage": {
+                "input_tokens": 0,
+                "output_tokens": 0
+              },
+              "models": [],
+              "mean_jev_ms": null,
+              "fallback_reasons": [
+                "FALLBACK:off"
+              ],
+              "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+            }
+          },
+          "shadow": {
+            "decision": "adapt",
+            "qualified": 10,
+            "uncovered": [
+              "pdf page text"
+            ],
+            "metrics": {
+              "mode": "shadow",
+              "requests": 4,
+              "decisions": 4,
+              "jev_answers": 4,
+              "used_jev": 0,
+              "agreement_with_fallback": "6/18",
+              "usage": {
+                "input_tokens": 5192,
+                "output_tokens": 632
+              },
+              "models": [
+                "jev-1.14.0"
+              ],
+              "mean_jev_ms": 277,
+              "fallback_reasons": [],
+              "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+            }
+          },
+          "advisory": {
+            "decision": "reuse",
+            "qualified": 9,
+            "uncovered": [],
+            "metrics": {
+              "mode": "advisory",
+              "requests": 4,
+              "decisions": 4,
+              "jev_answers": 4,
+              "used_jev": 3,
+              "agreement_with_fallback": "5/17",
+              "usage": {
+                "input_tokens": 5144,
+                "output_tokens": 639
+              },
+              "models": [
+                "jev-1.14.0"
+              ],
+              "mean_jev_ms": 82,
+              "fallback_reasons": [],
+              "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+            }
+          }
+        },
+        "pdf_physical_requests": 6,
+        "pdf_physical_latencies_ms": [
+          250,
+          296,
+          297,
+          265,
+          157,
+          172
+        ],
+        "catalog_hit_counts": {
+          "github": 5,
+          "skills_sh": 5,
+          "mcp_registry": 5,
+          "treg": 2
+        },
+        "assessment": "Shadow preserved the deterministic choice and facets. For JavaScript, advisory demoted Android and unrelated search leads and surfaced a static-analysis lead. Generic security metadata was overrated and capture and constant folding stayed uncovered. For PDF, several genuine extraction leads were surfaced, but tentative table support was overread and produced a premature reuse recommendation. No external tool was executed.",
+        "mixed_batch": "Same PDF-positive score 2.96 and confidence 0.96 in mixed and homogeneous controls, near-zero negative score both times. Sparse controls do not establish general batching equivalence.",
+        "corrected_pdf": {
+          "decision": "compose",
+          "uncovered": [],
+          "metrics": {
+            "mode": "advisory",
+            "requests": 4,
+            "decisions": 4,
+            "cache_hits": 0,
+            "jev_answers": 4,
+            "used_jev": 3,
+            "agreement_with_fallback": "9/14",
+            "usage": {
+              "input_tokens": 4443,
+              "output_tokens": 530
+            },
+            "models": [
+              "jev-1.14.0"
+            ],
+            "mean_jev_ms": 184,
+            "request_latency_ms": {
+              "min": 141,
+              "max": 265,
+              "total": 734
+            },
+            "fallback_reasons": [],
+            "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+          },
+          "assessment": "A metadata-only composition still needs an owned fixture. All acquisition and execution gates remained false."
+        }
+      }
+    },
+    "integrated": {
+      "synthetic_fixture": "fixtures/qualification/rea7/jsapp",
+      "concurrency": 4,
+      "task_budget": 28,
+      "jev_request_budget": 20,
+      "budget_reason": "Seven baseline tracks, authorized gap triage, two unique operator requirements, engineering review and reconsideration. Headroom for distinct follow-ups while bounding cost. One follow-up live PDF verification used four of the remaining assignment calls.",
+      "run_revision_note": "The investigation ran with credential inheritance isolation, a shared public query guard, and repeated-facet suppression. Final scheduling, metadata reuse and disclosure fixes were covered separately by the final regression suite and the targeted authenticated PDF replay.",
+      "task_statuses": {
+        "REVIEW_REQUIRED": 28
+      },
+      "findings": 111,
+      "findings_citing_rea": 31,
+      "started_essential": 28,
+      "unstarted": {
+        "optional": 3,
+        "essential": 4
+      },
+      "pending": [
+        {
+          "id": "task-8",
+          "track": "experience",
+          "priority": "optional",
+          "parent": null,
+          "question": "Identify before/during/after jobs, applications users switch to and why. Propose evidence-linked ways to reduce switching."
+        },
+        {
+          "id": "task-9",
+          "track": "gauntlet",
+          "priority": "optional",
+          "parent": null,
+          "question": "Identify overlooked data signals and value from adjacent workflows. Separate observed use from proposed reuse; assess consent, retention and privacy."
+        },
+        {
+          "id": "task-10",
+          "track": "ecosystem",
+          "priority": "optional",
+          "parent": null,
+          "question": "Identify up to ten distinct, evidence-linked optional features from comparable or adjacent products and actual user jobs. Include benefit, tradeoff and smallest test; report fewer when justified."
+        },
+        {
+          "id": "task-29",
+          "track": "construction",
+          "priority": "essential",
+          "parent": "task-18",
+          "question": "Define the smallest owned fixture test for the proposed adapt plan for Hidden background processes and concurrency; do not install anything."
+        },
+        {
+          "id": "task-30",
+          "track": "construction",
+          "priority": "essential",
+          "parent": "task-20",
+          "question": "Define the smallest owned fixture test for the proposed adapt plan for Incomplete third-party integrations; do not install anything."
+        },
+        {
+          "id": "task-31",
+          "track": "construction",
+          "priority": "essential",
+          "parent": "task-22",
+          "question": "Define the smallest owned fixture test for the proposed adapt plan for Client-side implementation uncertainty; do not install anything."
+        },
+        {
+          "id": "task-35",
+          "track": "construction",
+          "priority": "essential",
+          "parent": "task-34",
+          "question": "Define the smallest owned fixture test for the proposed adapt plan for Confidence calibration and abstention scoring; do not install anything."
+        }
+      ],
+      "elapsed_seconds": 153.93,
+      "discovery_reasoning_overlap": true,
+      "engineering_review": {
+        "id": "task-23",
+        "track": "engineering",
+        "priority": "essential",
+        "input_evidence_ids": [
+          "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+        ],
+        "dispatch_position": 6
+      },
+      "evidence_reconsiderations": [
+        {
+          "id": "task-24",
+          "track": "product",
+          "priority": "essential",
+          "input_evidence_ids": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ]
+        },
+        {
+          "id": "task-25",
+          "track": "experience",
+          "priority": "essential",
+          "input_evidence_ids": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ]
+        }
+      ],
+      "coalesced_discovery": [
+        {
+          "task": "task-11",
+          "parent": null,
+          "decision": "Operator-scoped requirement"
+        }
+      ],
+      "discovery_receipts": 10,
+      "discovery_feedback_finding_ids": [
+        "task-23-3",
+        "task-3-3",
+        "task-5-0",
+        "task-4-0",
+        "task-6-0",
+        "task-6-3",
+        "task-7-2",
+        "task-15-0",
+        "task-13-1",
+        "task-21-2",
+        "task-17-2",
+        "task-26-0",
+        "task-27-0"
+      ],
+      "fixture_reuse_finding_ids": [
+        "task-24-1",
+        "task-23-3",
+        "task-25-1",
+        "task-3-3",
+        "task-5-0",
+        "task-4-0",
+        "task-6-0",
+        "task-7-2",
+        "task-15-0",
+        "task-15-1",
+        "task-13-1",
+        "task-21-2",
+        "task-19-2",
+        "task-17-2",
+        "task-26-1",
+        "task-28-1",
+        "task-27-1"
+      ],
+      "functional_resource": {
+        "name": "jsonschema",
+        "version": "4.26.0",
+        "checks": 4,
+        "decision": "reuse",
+        "coverage_basis": "reviewed_fixture",
+        "receipt": {
+          "path": "investigations/codex-live-qualification/resumed-functional/jsonschema-functional-v2.json",
+          "sha256": "32e80e4d765d337a0a439f95a7207fa4ef5a78a5ee47d31eb9140501237b7ff9"
+        },
+        "discovery_receipt": {
+          "path": "investigations/codex-live-qualification/authenticated/1796234632323922300/intelligence-runs/1796234632336008400/discovery-runs/20261202T180352Z-48de417a83.json",
+          "sha256": "10934f0917b290654f6fb69826ee30ad653a02b0d5f5d435a053176b4a7622a8"
+        },
+        "external_resources_functionally_verified": 0,
+        "integration_performed": false
+      },
+      "jev_query_control": {
+        "requested": [
+          "document parsing",
+          "pdf text extraction",
+          "pdf table extraction"
+        ],
+        "selected": [
+          "document parsing",
+          "pdf text extraction"
+        ],
+        "result": "Two queries selected. The observed selection matched deterministic first-two order. Advisory did not establish superior query prioritization."
+      },
+      "jev": {
+        "mode": "advisory",
+        "requests": 20,
+        "decisions": 36,
+        "jev_answers": 20,
+        "used_jev": 14,
+        "agreement_with_fallback": "15/59",
+        "usage": {
+          "input_tokens": 21907,
+          "output_tokens": 2699
+        },
+        "models": [
+          "jev-1.14.0"
+        ],
+        "mean_jev_ms": 209,
+        "fallback_reasons": [
+          "FALLBACK:budget"
+        ],
+        "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+      },
+      "evidence": {
+        "evidence_delivery": "COMPLETE",
+        "bytes": 171150,
+        "sha256": "a045f66e6d1a2505b537734f3867760c41f6e1a5042a02a30435fc466ba9ce1c",
+        "evidence_id": "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a",
+        "verification": {
+          "method": "rea inspect-analysis-view re-admission",
+          "parent_digest_matches_evidence_id": true
+        },
+        "analysis_coverage": {
+          "application": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0
+          },
+          "semantic": {
+            "status": "unknown",
+            "truncated": false,
+            "omitted_nodes": 0,
+            "omitted_relations": 0
+          },
+          "truncation_reported": false
+        }
+      },
+      "unresolved_endpoints": 3,
+      "state": {
+        "path": "investigations/codex-live-qualification/authenticated/1796234632323922300/intelligence-runs/1796234632336008400/state.json",
+        "sha256": "d1553796aadc520d4f6640c9c9a0ca81dffd8af3f6f3f7d41e9855fb73d35aa1"
+      }
+    },
+    "corrections": [
+      "Scope as-is reuse to passing reviewed fixtures. Keep estimated facets and components consistent with the selected build, adapt, or compose plan.",
+      "Avoid repeating an attempted facet query and keep discovery-proposed fixture design optional while preserving it in the queue.",
+      "Keep TypeSafe key out of worker, REA and catalog subprocess environments. Reject it from outbound queries, enforce the same privacy check for legacy GitHub searches, and keep local inventory metadata out of Jev judgments.",
+      "Constrain GitHub search and skill enrichment to public repositories. Reject instruction-like metadata before semantic deduplication and omit external exception text from provider status.",
+      "Count cache hits and measure actual request latency separately from successful judgment count and budget fallbacks."
+    ],
+    "remaining_limits": [
+      "Three endpoint expressions and semantic coverage remain unresolved by static analysis. No fixture traffic, server implementation or user journey was observed.",
+      "Only one exact report resource qualified on an owned fixture. Candidate relevance and coverage remain estimates and require review.",
+      "No demonstrated advantage for autonomous scheduling or query selection, broad candidate precision, or Linux live worker/Jev operation.",
+      "Four generated validation suggestions and three optional exploration tracks were pending in the live run. The final scheduler demotes only secondary discovery fixture suggestions via regression.",
+      "Use bounded supervised practical investigations with explicit acceptance and review. The fixture does not support unattended completeness claims."
+    ],
+    "regression": {
+      "local": "99 tests, 98 passed and one skipped because fast-check is absent locally. Real REA and opt-in public discovery passed.",
+      "audits": "Workbench validation, qualification and runtime-smoke gap audits, and four-item learning audit structurally valid. No functional equivalence or promotion.",
+      "ci_workflow": "WorkBench structural and smoke tests, Ubuntu test and Windows windows-provider jobs for the published commit."
+    },
+    "local_artifacts": [
+      {
+        "path": "investigations/codex-live-qualification/resumed-functional/authenticated-modes-js-live.json",
+        "sha256": "14a2d889ca3de4e140a448495ddc61369b09658476efef7a18e205f9866efb74"
+      },
+      {
+        "path": "investigations/codex-live-qualification/resumed-functional/authenticated-pdf-and-typed.json",
+        "sha256": "ec8f8a0fa0d1ef7c1543ac40a359d121544cff78a83e5af5b8e725d10643d4e3"
+      },
+      {
+        "path": "investigations/codex-live-qualification/resumed-functional/authenticated-final-pdf.json",
+        "sha256": "6c891ab72a168224888476efaa159fe2029d0415408fd38ea9e4ba380586627e"
+      },
+      {
+        "path": "investigations/codex-live-qualification/authenticated/1796234632323922300/config.json",
+        "sha256": "778ae570ed9406edf2336c8b3501bd0c248b5183918bc7cab0d7db8715c48dc0"
+      }
+    ],
+    "promotion": "None. No raw outputs, credentials, acquired resources or case artifacts were published."
   }
 }

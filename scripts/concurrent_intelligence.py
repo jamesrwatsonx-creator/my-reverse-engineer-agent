@@ -17,6 +17,8 @@ import sys
 import threading
 import time
 
+from jev_intelligence import subprocess_env
+
 ROOT = Path(__file__).resolve().parents[1]
 TRACKS = {
     "product": "Recover product promises, functional jobs and requirements from public documentation.",
@@ -88,7 +90,7 @@ def local_worker(command, payload, timeout):
     if not command:
         raise RuntimeError("No semantic worker configured")
     p = subprocess.run(command, input=json.dumps(payload), text=True, encoding="utf-8",
-                       capture_output=True, timeout=timeout, check=False, shell=False)
+                       capture_output=True, timeout=timeout, check=False, shell=False, env=subprocess_env())
     if p.returncode:
         cause = [l for l in (p.stderr or "").splitlines() if l.startswith("worker-error: ")]
         raise RuntimeError("Worker exit " + str(p.returncode) + (" " + cause[-1][:260] if cause else ""))
@@ -97,15 +99,15 @@ def local_worker(command, payload, timeout):
     return json.loads(p.stdout)
 
 def github_worker(payload, timeout):
+    from capabilities import private_terms, public_query
+
+    q = public_query(payload["question"], private_terms([payload.get("target"), *payload.get("private_terms", [])]))
     exe = shutil.which("gh")
     if not exe:
         raise RuntimeError("GitHub CLI unavailable")
-    q = payload["question"]
-    if len(q) > 160 or not re.fullmatch(r"[\w .+/-]+", q):
-        raise ValueError("Expected a short plain public search query")
     p = subprocess.run([exe, "search", "repos", "--limit", "5", "--json",
-                        "fullName,description,url,license,updatedAt", "--", q],
-                       capture_output=True, text=True, encoding="utf-8", timeout=timeout, shell=False)
+                        "fullName,description,url,license,updatedAt", "--", q + " is:public"],
+                       capture_output=True, text=True, encoding="utf-8", timeout=timeout, shell=False, env=subprocess_env())
     if p.returncode:
         raise RuntimeError("GitHub search failed")
     rows = json.loads(p.stdout)
@@ -298,6 +300,7 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
         if task["track"] == "github":
             if not config.get("allow_public_github_search", False):
                 return pool.submit(lambda: (_ for _ in ()).throw(RuntimeError("Public GitHub search not enabled")))
+            payload["private_terms"] = [case.name, *((discovery or {}).get("private_terms", []))]
             return pool.submit(search, payload, timeout)
         if task["track"] == "discovery":
             if discover is None:
@@ -375,7 +378,10 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
                                  "track": task["track"], "review_status": "UNREVIEWED"}
                         state["findings"].append(entry)
                     for followup in result["followups"]:
-                        enqueue(**followup, parent=task["id"], optional=task["priority"] == "optional")
+                        # Discovery can suggest a fixture for an unverified lead. Keep that work visible
+                        # without letting it outrank the investigation's scoped obligations.
+                        exploratory_fixture = task["track"] == "discovery" and followup["track"] == "construction"
+                        enqueue(**followup, parent=task["id"], optional=task["priority"] == "optional" or exploratory_fixture)
                 except Exception as exc:
                     task["status"] = "BLOCKED" if isinstance(exc, RuntimeError) else "FAIL"
                     task["reason"] = type(exc).__name__

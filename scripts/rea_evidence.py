@@ -15,6 +15,8 @@ import re
 import subprocess
 import tempfile
 
+from jev_intelligence import subprocess_env
+
 ROOT = Path(__file__).resolve().parents[1]
 OPERATION = "analyze_javascript_application"
 PREDICATE = "rea.javascript-application-analysis"
@@ -29,7 +31,7 @@ def qualified_version(root=ROOT):
 
 
 def run_bytes(argv, timeout):
-    return subprocess.run(argv, capture_output=True, timeout=timeout, shell=False, check=False)
+    return subprocess.run(argv, capture_output=True, timeout=timeout, shell=False, check=False, env=subprocess_env())
 
 
 def classify(data):
