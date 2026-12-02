@@ -13,6 +13,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,12 +135,18 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
     output = case / "intelligence-runs" / str(time.time_ns())
     output.mkdir(parents=True, exist_ok=False)
     command = config.get("worker_command")
+    provider = config.get("worker_provider")
+    if provider is not None:
+        if provider not in {"codex","claude"} or command is not None:
+            raise ValueError("Choose one worker provider or explicit command")
+        command = [sys.executable, str(ROOT / "scripts" / "agent_worker.py"), "--provider", provider,
+                   "--timeout", str(max(1,int(config.get("timeout_seconds",180))-5))]
     if command is not None and (not isinstance(command, list) or not command or
                                 not all(isinstance(x, str) and x for x in command)):
         raise ValueError("worker_command must be an explicit argument list")
     max_tasks = int(config.get("max_tasks", 16))
     workers = int(config.get("workers", 4))
-    timeout = int(config.get("timeout_seconds", 60))
+    timeout = int(config.get("timeout_seconds", 180 if provider else 60))
     if not 1 <= max_tasks <= 100 or not 1 <= workers <= 12 or not 1 <= timeout <= 300:
         raise ValueError("Invalid bounded execution configuration")
     scope = config.get("scope", "Public and explicitly authorized evidence only")
@@ -177,7 +184,8 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
     # Snapshot construction occurs on the coordinator thread, not inside concurrent workers.
     def submit(pool, task):
         payload = json.loads(json.dumps({**task, "target": target, "scope": scope, "instructions": GUIDANCE,
-                   "initial_context": initial, "gaps": gaps, "findings": state["findings"]}))
+                   "initial_context": initial, "gaps": gaps, "findings": state["findings"],
+                   "allow_web_search": config.get("allow_web_search") is True}))
         if task["track"] == "github":
             if not config.get("allow_public_github_search", False):
                 return pool.submit(lambda: (_ for _ in ()).throw(RuntimeError("Public GitHub search not enabled")))

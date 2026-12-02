@@ -2755,6 +2755,25 @@
       "role": [
         "reference"
       ]
+    },
+    {
+      "id": "lief",
+      "url": "https://github.com/lief-project/LIEF",
+      "kinds": [
+        "desktop",
+        "mobile",
+        "game",
+        "other"
+      ],
+      "purpose": "Read-only executable metadata and structural version comparison",
+      "source_status": "metadata-reviewed",
+      "runtime_status": "NOT_RUN",
+      "pin": "0.17.6",
+      "license_review": "PENDING",
+      "role": [
+        "investigation"
+      ],
+      "notes": "Candidate adapter scripts/native_inspection.py; no promotion until reviewed receipt. Free core only."
     }
   ]
 }
