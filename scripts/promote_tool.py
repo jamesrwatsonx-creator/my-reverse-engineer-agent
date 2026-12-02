@@ -71,7 +71,7 @@ def promote(receipt_path, *, reviewed, root=ROOT):
     if not reviewed:
         raise ValueError("Promotion requires explicit --review acknowledgment")
     root = root.resolve()
-    relative = receipt_path.absolute().relative_to(root).as_posix()
+    relative = receipt_path.resolve().relative_to(root).as_posix()  # resolve both: Windows 8.3 short names
     parts = pathlib.PurePosixPath(relative).parts
     if len(parts) < 5 or parts[0] != "investigations" or parts[2] != "receipts":
         raise ValueError("Use a retained receipt under investigations/<slug>/receipts/")
