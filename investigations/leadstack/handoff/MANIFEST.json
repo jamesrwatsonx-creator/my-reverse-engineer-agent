@@ -1,0 +1,47 @@
+{
+  "source_repo": "https://github.com/jamesrwatsonx-creator/my-reverse-engineer-agent",
+  "source_commit": "9cea1a02b20ad2feee386f4d067c2c548238ac1e",
+  "target_slug": "leadstack",
+  "destination": "Public investigation branch. Production repository unassigned.",
+  "readiness": "PARTIAL",
+  "package_version": "1.0.1",
+  "approval_ref": "Owner authorized publication and preservation in the dedicated investigation branch.",
+  "files": [
+    {
+      "path": "ACCEPTANCE.md",
+      "sha256": "fcc05f89bb59f2f6eb06ac7aed1aa925391571a214dfbe8f39ccb82f176a1c06"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "sha256": "857208060214936a4a1334fe1fd1128c54ac475f6d78379de64ef0d2d8e2b612"
+    },
+    {
+      "path": "BUILD_AGENT.md",
+      "sha256": "deafa769eb72ddd24ae53c774d5285e2e7e2720cddf4ef7eae124786bff6e0ed"
+    },
+    {
+      "path": "BUILD_PLAN.md",
+      "sha256": "298c72fd7274580c11cfca6aca306972aca835b776df56ebf945f7d8e7e93dba"
+    },
+    {
+      "path": "CONTRACTS.md",
+      "sha256": "2ef860ba607878712c4c6c9e08ed4bcb3e66067d154ede739a5a44e5e71ed538"
+    },
+    {
+      "path": "DEPENDENCIES.json",
+      "sha256": "2d4b364be250be53ae728f291f83dbb0f500a9cd675c74274a96d109bf26365b"
+    },
+    {
+      "path": "GAPS.md",
+      "sha256": "d6b2e573928d5c8e5df586224e4ee058d9525f456912b59031201c9369fc6dac"
+    },
+    {
+      "path": "PRODUCT_SPEC.md",
+      "sha256": "9c7a91814cc7be59a74b414828ce9293a37cdef1a90f8edd65a74220f3aed499"
+    },
+    {
+      "path": "UX_SPEC.md",
+      "sha256": "01111d6572a9d1da5e0a07834e6804ada0ab26384b0f76453105722a65ce4cac"
+    }
+  ]
+}

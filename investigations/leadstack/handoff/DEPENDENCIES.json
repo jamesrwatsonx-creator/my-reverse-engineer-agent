@@ -1,0 +1,51 @@
+{
+  "dependencies": [
+    {
+      "id": "postgresql",
+      "pin": "Production release pending. Embedded fixture PostgreSQL via PGlite 0.6.1",
+      "license": "PostgreSQL License",
+      "source": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+      "status": "RLS and transaction subset passed in embedded fixture; production DB and multi-client concurrency pending",
+      "fallback": "Verify pinned PostgreSQL container in destination"
+    },
+    {
+      "id": "pglite",
+      "pin": "0.6.1",
+      "license": "Apache-2.0",
+      "source": "https://github.com/electric-sql/pglite",
+      "status": "E09 passed on Node 24.15.0",
+      "fallback": "Owned PostgreSQL instance"
+    },
+    {
+      "id": "graphile-worker",
+      "pin": "0.18.0",
+      "license": "MIT",
+      "source": "https://github.com/graphile/worker",
+      "status": "Package installed; worker runtime and recovery pending on networked PostgreSQL",
+      "runtime": "Node >=22.18.0",
+      "fallback": "Own bounded outbox poller with leases"
+    },
+    {
+      "id": "playwright",
+      "pin": "1.61.1",
+      "license": "Apache-2.0",
+      "source": "https://github.com/microsoft/playwright",
+      "status": "Owned disclosure and public observation passed with system Chrome",
+      "fallback": "Equivalent Chrome driver"
+    },
+    {
+      "id": "identity calendar payments messaging",
+      "pin": null,
+      "license": "Provider selection pending",
+      "source": "https://www.leadstack.dev/docs/architecture",
+      "status": "Sandbox integrations pending",
+      "credentials": [
+        "OIDC_CLIENT_SECRET",
+        "CHANNEL_TOKEN",
+        "CALENDAR_CLIENT_SECRET",
+        "PAYMENT_WEBHOOK_SECRET"
+      ],
+      "fallback": "Owned in-memory provider doubles for tests"
+    }
+  ]
+}
