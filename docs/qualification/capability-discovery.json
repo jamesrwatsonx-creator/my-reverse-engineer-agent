@@ -67,7 +67,7 @@
   "regression_tests": "tests/test_capabilities.py: cost gate and zero-cost composition, untrusted instruction text, malformed/timeout/unavailable providers, duplicate discovery cache and candidate merging, authorization refusals, private-content query rejection, Jev advisory/shadow/low-confidence/invalid/missing-key/budget fallbacks, coordinator delivery, gap follow-ups, disabled discovery, outcome-first mode",
   "blockers": [
     "Resolved 2026-12-02: Jev qualified live (jev-claude-live.json).",
-    "Resolved for Claude 2026-12-02: live Claude worker formulated discovery requirements (jev-claude-live.json). Codex remains unqualified live.",
+    "Claude and Codex independently formulated live discovery requirements on owned fixtures. See jev-claude-live.json and codex-review.json for the different Jev and worker coverage on each host.",
     "Ranking quality without Jev is lexical: several qualified leads are weak (for example style configs matching 'javascript static analysis')."
   ],
   "learning_candidates": [

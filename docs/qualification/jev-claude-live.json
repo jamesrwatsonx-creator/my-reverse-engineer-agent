@@ -2,6 +2,7 @@
   "receipt_kind": "host-qualification",
   "note": "Live Jev decision interface and live Claude CLI worker qualification on owned or public inputs. Not catalog promotion; independent review (Codex assignment: CODEX_ASSIGNMENT.md) is required. Network, model and catalog responses change over time.",
   "date_utc": "2026-12-02",
+  "independent_codex_review": "codex-review.json. The Codex worker and deterministic fallback were reproduced on the owned fixture. Authenticated Jev comparison remains blocked on the Codex host.",
   "session": "Claude Code 2.1.334 (claude-opus-5-5), Windows 11, Python 3.11.9 (.runtime-venv), Node v24.22.1, rea-agents 7.0.0",
   "base_commit": "a28e7c9d307358a3bd615ec3ad6e0b22e1989a21", "completion_base_commit": "fd5b96e17de999fe9577d3f9e33ed85d9c97d0d0",
   "credential": "TYPESAFE_API_KEY present in the process environment (length checked only; never printed, logged or committed). Not set at user or machine scope.",

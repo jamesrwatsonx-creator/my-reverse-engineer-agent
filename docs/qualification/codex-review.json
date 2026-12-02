@@ -1,0 +1,1420 @@
+{
+  "receipt_kind": "independent-codex-host-qualification",
+  "reviewer": "Codex",
+  "date_utc": "2026-12-02",
+  "repository": "jamesrwatsonx-creator/my-reverse-engineer-agent",
+  "branch": "architecture/concurrent-gauntlet-runtime",
+  "baseline_commit": "7fe1eeb29ed69427db9c2e0f2524cb957516b963",
+  "corrected_code_commit": "7e4c33b9e24b9591bbddaad2addd970292ffabb1",
+  "baseline_ci": {
+    "run": 46928944729,
+    "commit": "7fe1eeb29ed69427db9c2e0f2524cb957516b963",
+    "test_linux": "SUCCESS",
+    "windows_provider": "SUCCESS",
+    "confirmed_with": "gh run view"
+  },
+  "status": "PARTIAL",
+  "scope": "Owned static JavaScript fixture, benign raw 6502 function and offline SQLite data, and anonymous/public catalog metadata. Fixture endpoint strings were not contacted. The Codex child used strict JSON, read-only sandbox, no shell tool, no user MCP config and disabled web search.",
+  "upstream": {
+    "repo": "https://github.com/morluto/rea",
+    "previous_main": "7d8c7666904d7bee786874a2e3f538ad412e77f3",
+    "observed_main": "995f1243e33ab74ede4b94b6d361a3b6f73e1925",
+    "commits_ahead": 153,
+    "listed_changed_files": 224,
+    "fork_main": "e9fe6437a7da381f0aa5aa77571dcf03317122e7",
+    "fork_parent": "morluto/rea",
+    "release": "rea-agents-7.0.0",
+    "release_published_utc": "2026-11-30T04:45:17Z",
+    "npm_latest": "7.0.0",
+    "npm_license": "MIT",
+    "installed": "7.0.0",
+    "decision": "Retain the stable pin. The reviewed graph source changes centralize graph admission and normalized-result validation. CLI option changes consolidate JSON parser validation. Skill setup changes consolidate confirmed file-not-found handling. Tested the pinned evidence workflow. Defer source-main adoption and review of the rest of the 153-commit range.",
+    "compare_url": "https://github.com/morluto/rea/compare/7d8c7666904d7bee786874a2e3f538ad412e77f3...995f1243e33ab74ede4b94b6d361a3b6f73e1925",
+    "replit": "Reviewed official docs and Nov 27 changelog. Hosted previews and existing-app review could support a later web build. This qualification depends on local Windows MCP/dev tools and existing CLI auth, so used the existing local environment.",
+    "replit_sources": [
+      "https://docs.replit.com/welcome",
+      "https://docs.replit.com/updates/2026/11/27/changelog"
+    ],
+    "catalog_resource_refresh": {
+      "status": "METADATA_REFRESH_COMPLETE_WITH_BLOCKERS",
+      "counts": {
+        "tracked": 182,
+        "head_observed": 180,
+        "blocked": 2,
+        "releases_observed": 122
+      },
+      "blocked_sources": [
+        "AlixAbbasi/Triton-Symbolic",
+        "microsoft/onnxruntime"
+      ],
+      "head_changed": 135,
+      "release_changed": 109,
+      "local_sha256": "a82bb4bffdd0c46023fd2ee473a3251797621b1b8b1bdbf4991444d4c56851d0",
+      "local_snapshot": "investigations/codex-live-qualification/resource-refresh-parallel.json",
+      "scope": "Catalog/source baseline union plus resolved parent/source lineage, using resource_refresh.scan in ten independent metadata shards. Replit reviewed separately. Metadata observations do not advance the last reviewed SHA. Deep review of unrelated changes remains pending."
+    },
+    "owner_rescan": "Enumerated 1,105 entries returned by the paginated account repository endpoint. Triaged the 30 most recently pushed for active qualification relevance. Retained the workbench/REA lineage. Recently changed general-purpose skill collections did not satisfy a material fixture requirement."
+  },
+  "host": {
+    "python": "3.11.9 (.runtime-venv)",
+    "node": "24.22.1",
+    "codex": "0.173.0",
+    "java": "25.0.5",
+    "rea_mcp": {
+      "status": "VERIFIED_ON_FIXTURES",
+      "tools": 274,
+      "version": "7.0.0",
+      "tool_catalog_sha256": "b70ff6c041303a38633a5d6ca8d014276e52af98f08fa7b816c03a2422c74ead",
+      "skill": "reverse-engineer-anything 63, doctor registration and skill alignment healthy",
+      "sqlite": "SQLite 3.53.4 returned the expected row and UTF-8 value in the owned offline snapshot",
+      "sqlite_evidence_id": "ev_5c440d35a365e114c72519f9a312de57fbf9433df6975ce5028068e3d50e5645",
+      "saved_local_bundle_sha256": "10eaa0cbee93a593cce39dde7de55e09f4f808fdab79bf21d37bbeb470a7dbb4"
+    },
+    "ghidra": {
+      "version": "12.2",
+      "status": "VERIFIED_ON_FIXTURE",
+      "expected": 12,
+      "decompiled_result": 12,
+      "fixture_hex": "a90718690560",
+      "entry_point": "0x0",
+      "architecture": "6502",
+      "evidence_id": "ev_308b23e99c090866969a191db542f0e76d0d5cf25da72d2a6f7a697c9bdb1451",
+      "negative_control": "Windows provider rejected explicitly selected raw x86_64 as unsupported. Closed the native session."
+    },
+    "lief": "0.17.6 parsed the locally installed Python interpreter and the self-comparison reported no changes.",
+    "historical_providers": "Kaitai, Z3, PM4Py and fast-check keep their previous scoped receipts. Corresponding packages were unavailable in the current host setup. The local fast-check integration test skipped. No dependency was installed.",
+    "jev": {
+      "status": "BLOCKED",
+      "reason": "TYPESAFE_API_KEY absent from the process",
+      "http_requests": 0
+    },
+    "codex_schema_probe": {
+      "status": "VERIFIED",
+      "baseline_schema": "HTTP 400 when submitted directly to Codex strict output",
+      "corrected_schema": "Live output accepted with closed schema and explicit nullable fields. Shared validator still enforces conditional rules.",
+      "utf8": "Owned café marker survived live Codex file output and pipeline ingestion, plus the Windows subprocess regression test.",
+      "docs": "https://developers.openai.com/codex/cli/reference"
+    }
+  },
+  "commands": [
+    "python scripts/runtime_setup.py doctor",
+    "rea doctor --skill --client codex --json",
+    "python scripts/runtime_setup.py probe --provider codex",
+    "python -m unittest discover -s tests -v",
+    "python -m unittest discover -s tests -p test_capabilities.py -k live -v (REA_LIVE_DISCOVERY=1)",
+    "python scripts/gap_engine.py audit --slug runtime-smoke",
+    "python scripts/gap_engine.py plan --slug codex-live-qualification",
+    "python scripts/gap_engine.py audit --slug codex-live-qualification",
+    "python scripts/intelligence.py audit --slug codex-live-qualification",
+    "python fixtures/qualification/discovery/jev_mode_comparison.py . <local receipt> [requirement-json]",
+    "python scripts/pipeline_runner.py --slug codex-live-qualification --target 'owned REA 7 qualification fixture' --rea-artifact fixtures/qualification/rea7/jsapp --intelligence-config <local config>",
+    "Replay: identical pipeline arguments, INVESTIGATIONS pointed to the local case replay subdirectory"
+  ],
+  "run_bounds": {
+    "worker_provider": "codex",
+    "workers": 4,
+    "max_tasks": 14,
+    "timeout_seconds": 240,
+    "scheduling_jev_mode": "shadow",
+    "scheduling_jev_max_calls": 3,
+    "discovery_jev_mode": "advisory",
+    "discovery_jev_max_calls": 20,
+    "discovery_sources": [
+      "local",
+      "github",
+      "skills_sh",
+      "mcp_registry",
+      "treg"
+    ],
+    "max_depth": 1,
+    "allow_paid": false,
+    "config_sha256": "e650eae8eebe8fe4d9c3d888f072806be26a34dc29bac64702a55430284ba2e1"
+  },
+  "comparisons": {
+    "javascript_endpoint_extraction": {
+      "input": "Checked-in default three facets",
+      "local_report_sha256": "2e312138c44ea48493015c5978990933d17729c6f6324adf67d76de38aa84064",
+      "mode_outcomes_equal": true,
+      "why": "No TypeSafe key in the process at invocation. Shadow and advisory used deterministic fallback.",
+      "off": {
+        "attempts": [
+          [
+            "local",
+            "(inventory)",
+            "OK",
+            8,
+            1704
+          ],
+          [
+            "github",
+            "javascript endpoint extraction",
+            "OK",
+            2,
+            1000
+          ],
+          [
+            "mcp_registry",
+            "javascript endpoint extraction",
+            "OK",
+            5,
+            734
+          ],
+          [
+            "skills_sh",
+            "javascript endpoint extraction",
+            "OK",
+            5,
+            703
+          ],
+          [
+            "treg",
+            "javascript endpoint extraction",
+            "EMPTY",
+            0,
+            312
+          ]
+        ],
+        "decision": "build",
+        "components": [],
+        "uncovered": [
+          "javascript static analysis",
+          "http traffic capture",
+          "javascript constant folding"
+        ],
+        "rejected_n": 11
+      },
+      "qualified_count": 9,
+      "jev_responses_per_mode": [
+        0,
+        0,
+        0
+      ],
+      "actual_http_requests": 0
+    },
+    "pdf_text_extraction": {
+      "input": "Two facets selected independently (pdf text extraction and pdf page text). Claude receipt does not list the two strings.",
+      "local_report_sha256": "e9837a2169aa12e68ef40ab42a3b6887ffb50644e0a5ead68a334de532234236",
+      "mode_outcomes_equal": true,
+      "why": "No TypeSafe key in the process at invocation. Shadow and advisory used deterministic fallback.",
+      "off": {
+        "attempts": [
+          [
+            "local",
+            "(inventory)",
+            "OK",
+            8,
+            1453
+          ],
+          [
+            "github",
+            "pdf text extraction",
+            "OK",
+            5,
+            922
+          ],
+          [
+            "skills_sh",
+            "pdf text extraction",
+            "OK",
+            5,
+            969
+          ],
+          [
+            "mcp_registry",
+            "pdf text extraction",
+            "OK",
+            5,
+            813
+          ],
+          [
+            "treg",
+            "pdf text extraction",
+            "OK",
+            2,
+            360
+          ]
+        ],
+        "decision": "adapt",
+        "components": [
+          "pdf-extraction"
+        ],
+        "uncovered": [
+          "pdf page text"
+        ],
+        "rejected_n": 15
+      },
+      "qualified_count": 10,
+      "jev_responses_per_mode": [
+        0,
+        0,
+        0
+      ],
+      "actual_http_requests": 0
+    },
+    "provider_effect": "All four sources returned metadata on PDF search. Treg returned no leads for the live worker's selected requests. With exactly four external sources, final code queries all four and deliberately skips the source-selection judgment. No live Jev-directed selection or ranking was observed.",
+    "quality": "Lexical ranking favored multiple unrelated results. The endpoint comparison scored a URL-to-Markdown skill at 3/3 despite lacking the three requested JS/capture/constant-folding facets. The PDF result surfaced relevant PDF libraries but selected instructions rather than a verified extractor. A named markdown skill and several unrelated local tools could share vocabulary with the request without being useful.",
+    "weak_reuse": "Independently reproduced reuse-as-is of firecrawl-developer-index for the single facet public release notes. Its metadata describes a procedural skill calling a connector, with no available local firecrawl executable. The corrected planner proposes checking a single-facet lead on an owned fixture before reuse.",
+    "usefulness_fixture": "The run found already-installed Python jsonschema 4.26.0. It correctly accepted the known valid report and rejected three held-out missing-field, enum, and unexpected-field cases, offline. Composition had still proposed build for this need, so discovery usefulness exceeded the fallback selection. No equally grounded validation for the JS constant-folding or PDF leads.",
+    "synthetic_jev_budget": "A test client accepted 20 distinct valid judgments and the 21st fell back with FALLBACK:budget. No HTTP requests.",
+    "enrichment_boundary": "An instruction-like description injected into the owned metadata test was flagged after enrichment and excluded before Jev and execution."
+  },
+  "runs": [
+    {
+      "revision": "Baseline plus the worker adapter correction only",
+      "local_state": "investigations/codex-live-qualification/intelligence-runs/1796232193948383200/state.json",
+      "state_sha256": "ec0d86a0aee03d98174f4232e9d29a8036ed8282bb266540822c08e9400247b5",
+      "status": "PARTIAL",
+      "pipeline_exit_code": 2,
+      "started_tasks": 14,
+      "task_statuses": {
+        "REVIEW_REQUIRED": 14
+      },
+      "seconds_dispatch_to_last_completion": 93.29,
+      "findings": 56,
+      "findings_citing_rea": 22,
+      "unstarted_by_track": {
+        "gauntlet": 1,
+        "ecosystem": 2,
+        "product": 1,
+        "experience": 3,
+        "evolution": 2,
+        "engineering": 4,
+        "discovery": 21
+      },
+      "unstarted_total": 34,
+      "unstarted_reconsiderations": 4,
+      "tasks_in_dispatch_order": [
+        {
+          "task": "task-1",
+          "track": "product",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 20.49,
+          "input_evidence": [],
+          "input_finding_count": 0,
+          "findings": 3,
+          "findings_citing_rea": 0
+        },
+        {
+          "task": "task-2",
+          "track": "experience",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 30.26,
+          "input_evidence": [],
+          "input_finding_count": 0,
+          "findings": 5,
+          "findings_citing_rea": 0
+        },
+        {
+          "task": "task-3",
+          "track": "evolution",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 23.73,
+          "input_evidence": [],
+          "input_finding_count": 0,
+          "findings": 3,
+          "findings_citing_rea": 0
+        },
+        {
+          "task": "task-4",
+          "track": "ecosystem",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 21.37,
+          "input_evidence": [],
+          "input_finding_count": 0,
+          "findings": 3,
+          "findings_citing_rea": 0
+        },
+        {
+          "task": "task-17",
+          "track": "discovery",
+          "parent": "task-1",
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 7.4,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 3,
+          "findings": 2,
+          "findings_citing_rea": 1
+        },
+        {
+          "task": "task-11",
+          "track": "engineering",
+          "parent": null,
+          "kind": "Engineering evidence review",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 47.01,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 6,
+          "findings": 6,
+          "findings_citing_rea": 6,
+          "node_citations": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a#jag_node_05d74bb8beb8b46e1d8039ed311d95bc1feb7dbb2cb4d27aabc03e551240a7a0",
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a#jag_node_29668eade3f0d9a81f01a9e15912bf5beecb54e775ae15762d08518025841d57",
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a#jag_node_e3ae7844813aa0fbe8463d30b841aa55f9642f6ae62c74682ed6491af11adf8d",
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a#jsrg_node_49a705b6a0bc84816abb9830fcc1bb5273573b396b40746282d9280e3820355c",
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a#jsrg_node_5cd068dfd0cce1c62d72e2560ac2d9b51b3ce93c033a862c9f846f069ed5dc74",
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a#jsrg_node_87d08834ba509ae8b1bd50eb515f686f0a11959b3c6f479786761f21a725568f",
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a#jsrg_node_96778e020f27c26ec9127891b8b89032071b99cf05b0e0ac627cd67e88f87081"
+          ]
+        },
+        {
+          "task": "task-18",
+          "track": "discovery",
+          "parent": "task-4",
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 6.35,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 9,
+          "findings": 5,
+          "findings_citing_rea": 1
+        },
+        {
+          "task": "task-5",
+          "track": "gauntlet",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 24.21,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 11,
+          "findings": 3,
+          "findings_citing_rea": 2
+        },
+        {
+          "task": "task-19",
+          "track": "discovery",
+          "parent": "task-4",
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 6.88,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 16,
+          "findings": 3,
+          "findings_citing_rea": 1
+        },
+        {
+          "task": "task-6",
+          "track": "construction",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 27.27,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 21,
+          "findings": 4,
+          "findings_citing_rea": 3
+        },
+        {
+          "task": "task-21",
+          "track": "discovery",
+          "parent": "task-3",
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 3.59,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 24,
+          "findings": 3,
+          "findings_citing_rea": 1
+        },
+        {
+          "task": "task-7",
+          "track": "engineering",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 30.74,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 27,
+          "findings": 4,
+          "findings_citing_rea": 3
+        },
+        {
+          "task": "task-22",
+          "track": "discovery",
+          "parent": "task-3",
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 3.69,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 30,
+          "findings": 6,
+          "findings_citing_rea": 1
+        },
+        {
+          "task": "task-8",
+          "track": "experience",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 37.49,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 36,
+          "findings": 6,
+          "findings_citing_rea": 3
+        }
+      ],
+      "discovery_runs": [
+        {
+          "receipt": "20261202T172334Z-142b88f13c.json",
+          "sha256": "55f319369618a7a837717743130d1ea0ca8adfd1ca5af6d1d6e6227c347c1f55",
+          "need": "Analyze JavaScript and resolve constant expressions",
+          "depth": 0,
+          "decision": "build",
+          "estimated_coverage": "0/2 facets from existing resources",
+          "components": [],
+          "attempts": [
+            {
+              "source": "local",
+              "status": "OK",
+              "count": 8,
+              "ms": 5578
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 1797
+            },
+            {
+              "source": "skills_sh",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 609
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 1110
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 422
+            }
+          ],
+          "acquisition_performed": false,
+          "execution_performed": false
+        },
+        {
+          "receipt": "20261202T172337Z-f79192b6bf.json",
+          "sha256": "7b5d08d50438628a556673ae9812385799eaf98be8f29111740597999e6750bd",
+          "need": "JavaScript static analysis with conservative constant folding",
+          "depth": 0,
+          "decision": "build",
+          "estimated_coverage": "0/3 facets from existing resources",
+          "components": [],
+          "attempts": [
+            {
+              "source": "local",
+              "status": "OK",
+              "count": 8,
+              "ms": 3391
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 2937
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 2390
+            },
+            {
+              "source": "skills_sh",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 547
+            },
+            {
+              "source": "skills_sh",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 641
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 766
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 828
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 313
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 297
+            }
+          ],
+          "acquisition_performed": false,
+          "execution_performed": false
+        },
+        {
+          "receipt": "20261202T172344Z-cd3ad3bcf2.json",
+          "sha256": "b9bcf142326b4dc6f63ed47a9041e805915d868b3793f1a8a809ca5a33a8d35c",
+          "need": "Local JSON Schema validation for structured reports",
+          "depth": 0,
+          "decision": "build",
+          "estimated_coverage": "0/2 facets from existing resources",
+          "components": [],
+          "attempts": [
+            {
+              "source": "local",
+              "status": "OK",
+              "count": 8,
+              "ms": 2953
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 1937
+            },
+            {
+              "source": "skills_sh",
+              "status": "OK",
+              "count": 1,
+              "ms": 671
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 796
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 313
+            }
+          ],
+          "acquisition_performed": false,
+          "execution_performed": false
+        },
+        {
+          "receipt": "20261202T172350Z-5083e4d005.json",
+          "sha256": "2f4ad2ab169522f69a2f14d4c60635e36aa2fddbb30724c29aad41ecf99e6063",
+          "need": "JavaScript static analysis with constant folding",
+          "depth": 0,
+          "decision": "build",
+          "estimated_coverage": "0/2 facets from existing resources",
+          "components": [],
+          "attempts": [
+            {
+              "source": "local",
+              "status": "OK",
+              "count": 8,
+              "ms": 1704
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 1859
+            },
+            {
+              "source": "skills_sh",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 921
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 796
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 344
+            }
+          ],
+          "acquisition_performed": false,
+          "execution_performed": false
+        },
+        {
+          "receipt": "20261202T172406Z-da1632cbeb.json",
+          "sha256": "014032460231f02f147b9557cae47fbc2c383e24b7a49d904e86317d91dad2bb",
+          "need": "Local JSON Schema validation for structured reports",
+          "depth": 0,
+          "decision": "build",
+          "estimated_coverage": "0/3 facets from existing resources",
+          "components": [],
+          "attempts": [
+            {
+              "source": "local",
+              "status": "OK",
+              "count": 8,
+              "ms": 1859
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 1813
+            },
+            {
+              "source": "skills_sh",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 672
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 1016
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 343
+            }
+          ],
+          "acquisition_performed": false,
+          "execution_performed": false
+        }
+      ],
+      "jev_discovery": {
+        "mode": "advisory",
+        "requests": 1,
+        "decisions": 15,
+        "jev_answers": 0,
+        "used_jev": 0,
+        "agreement_with_fallback": "0/0",
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "models": [],
+        "mean_jev_ms": null,
+        "fallback_reasons": [
+          "FALLBACK:RuntimeError"
+        ],
+        "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+      },
+      "jev_scheduling_shadow": [
+        {
+          "status": "FALLBACK",
+          "selected": null,
+          "reason": "RuntimeError",
+          "elapsed_ms": 0,
+          "baseline_next": "task-1"
+        },
+        {
+          "status": "FALLBACK",
+          "selected": null,
+          "reason": "RuntimeError",
+          "elapsed_ms": 0,
+          "baseline_next": "task-17"
+        },
+        {
+          "status": "FALLBACK",
+          "selected": null,
+          "reason": "RuntimeError",
+          "elapsed_ms": 0,
+          "baseline_next": "task-11"
+        }
+      ],
+      "actual_jev_http_requests": 0,
+      "discovery_budget_exhausted": false,
+      "rea": {
+        "evidence_id": "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a",
+        "evidence_delivery": "COMPLETE",
+        "bytes": 171150,
+        "sha256": "a045f66e6d1a2505b537734f3867760c41f6e1a5042a02a30435fc466ba9ce1c",
+        "verification": {
+          "method": "rea inspect-analysis-view re-admission",
+          "parent_digest_matches_evidence_id": true
+        },
+        "analysis_coverage": {
+          "application": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0
+          },
+          "semantic": {
+            "status": "unknown",
+            "truncated": false,
+            "omitted_nodes": 0,
+            "omitted_relations": 0
+          },
+          "truncation_reported": false
+        }
+      }
+    },
+    {
+      "revision": "7e4c33b9e24b9591bbddaad2addd970292ffabb1",
+      "local_state": "investigations/codex-live-qualification/replay/codex-live-qualification/intelligence-runs/1796232430432872700/state.json",
+      "state_sha256": "3d4e622e71c8999fe754641e2eb13bc4b5e629fcf330bd80f8071ad58264b90a",
+      "status": "PARTIAL",
+      "pipeline_exit_code": 2,
+      "started_tasks": 14,
+      "task_statuses": {
+        "REVIEW_REQUIRED": 14
+      },
+      "seconds_dispatch_to_last_completion": 84.45,
+      "findings": 47,
+      "findings_citing_rea": 18,
+      "unstarted_by_track": {
+        "engineering": 3,
+        "experience": 1,
+        "gauntlet": 1,
+        "ecosystem": 2,
+        "evolution": 2,
+        "discovery": 16
+      },
+      "unstarted_total": 25,
+      "unstarted_reconsiderations": 2,
+      "tasks_in_dispatch_order": [
+        {
+          "task": "task-1",
+          "track": "product",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 21.9,
+          "input_evidence": [],
+          "input_finding_count": 0,
+          "findings": 3,
+          "findings_citing_rea": 0
+        },
+        {
+          "task": "task-2",
+          "track": "experience",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 25.67,
+          "input_evidence": [],
+          "input_finding_count": 0,
+          "findings": 4,
+          "findings_citing_rea": 0
+        },
+        {
+          "task": "task-3",
+          "track": "evolution",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 21.46,
+          "input_evidence": [],
+          "input_finding_count": 0,
+          "findings": 3,
+          "findings_citing_rea": 0
+        },
+        {
+          "task": "task-4",
+          "track": "ecosystem",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 19.62,
+          "input_evidence": [],
+          "input_finding_count": 0,
+          "findings": 2,
+          "findings_citing_rea": 0
+        },
+        {
+          "task": "task-16",
+          "track": "discovery",
+          "parent": "task-4",
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 5.28,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 2,
+          "findings": 3,
+          "findings_citing_rea": 1
+        },
+        {
+          "task": "task-11",
+          "track": "engineering",
+          "parent": null,
+          "kind": "Engineering evidence review",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 45.14,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 5,
+          "findings": 5,
+          "findings_citing_rea": 4
+        },
+        {
+          "task": "task-17",
+          "track": "discovery",
+          "parent": "task-4",
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 5.24,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 8,
+          "findings": 2,
+          "findings_citing_rea": 1
+        },
+        {
+          "task": "task-12",
+          "track": "product",
+          "parent": null,
+          "kind": "Evidence reconsideration",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 33.36,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 11,
+          "findings": 3,
+          "findings_citing_rea": 3
+        },
+        {
+          "task": "task-23",
+          "track": "discovery",
+          "parent": "task-16",
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 2.85,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 15,
+          "findings": 2,
+          "findings_citing_rea": 1
+        },
+        {
+          "task": "task-5",
+          "track": "gauntlet",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 25.99,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 17,
+          "findings": 3,
+          "findings_citing_rea": 2
+        },
+        {
+          "task": "task-19",
+          "track": "discovery",
+          "parent": "task-3",
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 4.98,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 19,
+          "findings": 6,
+          "findings_citing_rea": 1
+        },
+        {
+          "task": "task-13",
+          "track": "experience",
+          "parent": null,
+          "kind": "Evidence reconsideration",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 22.34,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 25,
+          "findings": 3,
+          "findings_citing_rea": 3
+        },
+        {
+          "task": "task-24",
+          "track": "discovery",
+          "parent": "task-16",
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 2.55,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 28,
+          "findings": 4,
+          "findings_citing_rea": 1
+        },
+        {
+          "task": "task-6",
+          "track": "construction",
+          "parent": null,
+          "kind": "regular",
+          "status": "REVIEW_REQUIRED",
+          "failure_detail": null,
+          "seconds": 28.75,
+          "input_evidence": [
+            "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
+          ],
+          "input_finding_count": 32,
+          "findings": 4,
+          "findings_citing_rea": 1
+        }
+      ],
+      "discovery_runs": [
+        {
+          "receipt": "20261202T172730Z-769551bb4d.json",
+          "sha256": "c97ce463632544e3bfb836c53898c37a8b7b78be57e1e1a40ffc57baa5b4b4b9",
+          "need": "JavaScript static constant folding without executing source",
+          "depth": 0,
+          "decision": "build",
+          "estimated_coverage": "0/3 facets estimated from candidate metadata",
+          "components": [],
+          "attempts": [
+            {
+              "source": "local",
+              "status": "OK",
+              "count": 8,
+              "ms": 2344
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 2906
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 2859
+            },
+            {
+              "source": "skills_sh",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 938
+            },
+            {
+              "source": "skills_sh",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 875
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 1234
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 1140
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 562
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 562
+            }
+          ],
+          "acquisition_performed": false,
+          "execution_performed": false
+        },
+        {
+          "receipt": "20261202T172732Z-da07ed2334.json",
+          "sha256": "3b02cab96fa35166c8f930da9082ebf435d32350375982b00b4350e77c9a56e9",
+          "need": "JSON Schema validation for structured observation reports",
+          "depth": 0,
+          "decision": "build",
+          "estimated_coverage": "0/3 facets estimated from candidate metadata",
+          "components": [],
+          "attempts": [
+            {
+              "source": "local",
+              "status": "OK",
+              "count": 8,
+              "ms": 3515
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 1703
+            },
+            {
+              "source": "skills_sh",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 641
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 969
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 360
+            }
+          ],
+          "acquisition_performed": false,
+          "execution_performed": false
+        },
+        {
+          "receipt": "20261202T172736Z-7c97885252.json",
+          "sha256": "c1c9a97bdf09e65c75077c3f8263e42d842c715630356215be98779e2481cda0",
+          "need": "Parse JavaScript syntax",
+          "depth": 1,
+          "decision": "build",
+          "estimated_coverage": "0/1 facets estimated from candidate metadata",
+          "components": [],
+          "attempts": [
+            {
+              "source": "local",
+              "status": "OK",
+              "count": 4,
+              "ms": 188
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 1,
+              "ms": 984
+            },
+            {
+              "source": "skills_sh",
+              "status": "OK",
+              "count": 1,
+              "ms": 2156
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 984
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 360
+            }
+          ],
+          "acquisition_performed": false,
+          "execution_performed": false
+        },
+        {
+          "receipt": "20261202T172739Z-336f95d7a0.json",
+          "sha256": "185e80e4c6c0a7c6af7955edb2a97d7c8e70f89b95bd75c275a1fa0f8da61161",
+          "need": "JavaScript static analysis with constant folding",
+          "depth": 0,
+          "decision": "build",
+          "estimated_coverage": "0/2 facets estimated from candidate metadata",
+          "components": [],
+          "attempts": [
+            {
+              "source": "local",
+              "status": "OK",
+              "count": 8,
+              "ms": 2359
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 2609
+            },
+            {
+              "source": "skills_sh",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 796
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 5,
+              "ms": 968
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 406
+            }
+          ],
+          "acquisition_performed": false,
+          "execution_performed": false
+        },
+        {
+          "receipt": "20261202T172803Z-79fa9c7385.json",
+          "sha256": "12c447dc0a4ec99dd164632578836663d565a2a2bf32a436b5a153f1f9584d08",
+          "need": "Preserve Unicode string values",
+          "depth": 1,
+          "decision": "build",
+          "estimated_coverage": "0/1 facets estimated from candidate metadata",
+          "components": [],
+          "attempts": [
+            {
+              "source": "local",
+              "status": "OK",
+              "count": 3,
+              "ms": 62
+            },
+            {
+              "source": "github",
+              "status": "OK",
+              "count": 5,
+              "ms": 2469
+            },
+            {
+              "source": "skills_sh",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 860
+            },
+            {
+              "source": "mcp_registry",
+              "status": "OK",
+              "count": 4,
+              "ms": 829
+            },
+            {
+              "source": "treg",
+              "status": "EMPTY",
+              "count": 0,
+              "ms": 359
+            }
+          ],
+          "acquisition_performed": false,
+          "execution_performed": false
+        }
+      ],
+      "jev_discovery": {
+        "mode": "advisory",
+        "requests": 0,
+        "decisions": 15,
+        "jev_answers": 0,
+        "used_jev": 0,
+        "agreement_with_fallback": "0/0",
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0
+        },
+        "models": [],
+        "mean_jev_ms": null,
+        "fallback_reasons": [
+          "FALLBACK:key_missing"
+        ],
+        "note": "Usefulness is agreement and changed selections against the deterministic baseline, not request speed."
+      },
+      "jev_scheduling_shadow": [
+        {
+          "status": "FALLBACK",
+          "selected": null,
+          "reason": "RuntimeError",
+          "elapsed_ms": 0,
+          "baseline_next": "task-1"
+        },
+        {
+          "status": "FALLBACK",
+          "selected": null,
+          "reason": "RuntimeError",
+          "elapsed_ms": 0,
+          "baseline_next": "task-16"
+        },
+        {
+          "status": "FALLBACK",
+          "selected": null,
+          "reason": "RuntimeError",
+          "elapsed_ms": 0,
+          "baseline_next": "task-11"
+        }
+      ],
+      "actual_jev_http_requests": 0,
+      "discovery_budget_exhausted": false,
+      "rea": {
+        "evidence_id": "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a",
+        "evidence_delivery": "COMPLETE",
+        "bytes": 171150,
+        "sha256": "a045f66e6d1a2505b537734f3867760c41f6e1a5042a02a30435fc466ba9ce1c",
+        "verification": {
+          "method": "rea inspect-analysis-view re-admission",
+          "parent_digest_matches_evidence_id": true
+        },
+        "analysis_coverage": {
+          "application": {
+            "status": "complete",
+            "truncated": false,
+            "omitted_count": 0
+          },
+          "semantic": {
+            "status": "unknown",
+            "truncated": false,
+            "omitted_nodes": 0,
+            "omitted_relations": 0
+          },
+          "truncation_reported": false
+        }
+      },
+      "revision_note": "Replay ran with the corrected runtime except the equivalent duplicate-facet guard added before commit. Every replay requirement had distinct facets, so the guard gives the same result."
+    }
+  ],
+  "claude_fix_review": [
+    [
+      "MCP Registry term retry",
+      "Reproduced nonempty results with real public queries. Mock verifies bounded term retry; name matches can still be irrelevant."
+    ],
+    [
+      "Jev agreement and usage",
+      "Rounded-label and token assertions hold. Found and fixed all-low-confidence batches counted as used."
+    ],
+    [
+      "Bounded worker diagnostics",
+      "Task details work. Counterexample demonstrated: provider subtype and usage strings could appear in diagnostics, and missing result could mask validation failure. Corrected."
+    ],
+    [
+      "Claude structured adapter",
+      "Envelope preference and shared validator verified in regression. No new Claude runs. Its published JSON Schema was rejected by live Codex strict output; corrected separately."
+    ],
+    [
+      "Worker guidance",
+      "Read-through confirms tracks, optional proposal classification and public query bound. Runtime validates outputs and query inputs; guidance alone cannot enforce them."
+    ],
+    [
+      "Alternating dispatch",
+      "Reproduced track alternation. Original order left depth-1 discovery and reconsideration pending in first run. Corrected scheduler reached both on replay."
+    ],
+    [
+      "Comma privacy gate",
+      "Allowed comma in permitted plain text. Found public entry point treated a caller-provided depth as proof of sanitization and fixed the bypass with a negative regression."
+    ],
+    [
+      "UTF-8",
+      "Windows subprocess regression and live strict-schema output both preserved Unicode."
+    ],
+    [
+      "GitHub narrowing",
+      "Bounded retries reuse subsets of the public query and pass them as one argument. Unit test confirms subsets, live GitHub calls returned candidates."
+    ],
+    [
+      "Semantic coverage review",
+      "Mocked high-confidence result changes facet coverage. Mocked low confidence keeps lexical result; cost, acquisition and execution gates still deterministic. Without credentials, live semantic composition is blocked."
+    ],
+    [
+      "SKILL.md enrichment",
+      "Retained untrusted flag and instruction-like gate. The name-only cap works; description metadata still cannot establish execution or suitability."
+    ],
+    [
+      "Jev allocation",
+      "Review and existing tests confirm capped ranking and coverage and skipped decisions. Twenty configured calls, zero HTTP requests locally. Cannot reproduce Claude's four/five-call counts or exhaustion live."
+    ],
+    [
+      "Engineering review priority",
+      "Review was the first model task dispatched after the initial fan-out in both runs. A later worker used observed evidence and earlier discovery findings."
+    ],
+    [
+      "Claude conditional schema",
+      "Draft 2020-12 tests and shared validator agree for tested optional proposal, data flow and source conditions. Codex strict shape is checked live and conditionals are retained by the shared validator."
+    ]
+  ],
+  "regression": {
+    "baseline": "82 tests, 2 skipped",
+    "corrected": "87 tests, 2 skipped locally; live opt-in discovery separately passed",
+    "baseline_negative_checks": 7,
+    "runtime_smoke_gap_audit": "structurally valid; four unresolved obligations",
+    "equivalence_certified": false,
+    "codex_case_audits": "Workbench structure, case gap plan, structural gap audit and candidate learning audit valid. Five unresolved obligations; no promotion."
+  },
+  "residual_risks": [
+    "Live TypeSafe connectivity, advisory quality, mixed-source confidence delta, budgets/latency and Jev semantic coverage remain unverified in Codex.",
+    "Task cap left 25 unstarted obligations in replay, including two evidence reconsiderations. A valid report does not close them.",
+    "Complete evidence delivery preserves three unresolved endpoints and unknown semantic coverage. No runtime endpoint behavior was measured.",
+    "Fallback composition produced false negatives for available JSON Schema validation and has no execution-level proof for external candidates.",
+    "No full hosted or cross-platform live qualification. CI covers structural and smoke tests, not authenticated worker/Jev execution."
+  ],
+  "transfer_or_promotion": "None. Case artifacts and raw outputs remain local."
+}

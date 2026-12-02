@@ -184,7 +184,7 @@
     {
       "capability": "Codex and Claude reasoning workers (previous work)",
       "status": "NOT_QUALIFIED_LIVE",
-      "superseded_by": "docs/qualification/jev-claude-live.json (2026-12-02): Claude worker VERIFIED_WITH_LIMITATIONS in 4 live runs; Codex still NOT_QUALIFIED_LIVE (CODEX_ASSIGNMENT.md)",
+      "superseded_by": "docs/qualification/jev-claude-live.json (2026-12-02): Claude worker VERIFIED_WITH_LIMITATIONS in 5 live runs. docs/qualification/codex-review.json: Codex worker VERIFIED_WITH_LIMITATIONS in 2 bounded live runs.",
       "method": "tests/test_provider_integration.py::test_claude_envelope (mocked subprocess); runtime_setup.py doctor",
       "observed": {"codex": "codex-cli 0.173.0 available", "claude": "2.1.334 available"},
       "limitations": ["No receipt of runtime_setup.py probe exists; a live probe consumes usage and was not run here."]

@@ -37,7 +37,7 @@ Fixture-scoped and pending independent review. Catalog `runtime_status` stays `N
 | Native function matching | PARTIAL | 293 symbol pairs; unnamed functions need byte or analyze_function observations |
 | Jev typed decisions | VERIFIED | Live `jev-1.14.0`, 150-280 ms per request; advisory ranking and per-facet coverage review; never changed a gate; 0-4 requests per discovery run. [Receipt](qualification/jev-claude-live.json) |
 | Claude CLI worker | VERIFIED_WITH_LIMITATIONS | 5 bounded live runs: structured output (schema conditionals), evidence review first, concurrent discovery, depth-1 followups; 14 defects fixed. [Receipt](qualification/jev-claude-live.json) |
-| Codex CLI worker | NOT_QUALIFIED_LIVE | Independent assignment: [CODEX_ASSIGNMENT.md](qualification/CODEX_ASSIGNMENT.md) |
+| Codex CLI worker | VERIFIED_WITH_LIMITATIONS | Codex 0.173.0 on Windows accepted strict structured output and UTF-8, reviewed REA evidence and ran concurrent public catalog discovery on the owned JavaScript fixture. Investigation coverage was partial. Live Jev was blocked by a missing process credential. [Independent receipt](qualification/codex-review.json) |
 
 Windows-unavailable REA lanes (process capture, GDB/Rizin, packet, signal, firmware extraction, Wakaru, pwntools) remain Linux-only. The workbench gap engine, receipts, promotion and fast-check smoke now pass on Windows and run in the windows-provider CI job (root causes and fixes in [capability-discovery.json](qualification/capability-discovery.json)).
 
