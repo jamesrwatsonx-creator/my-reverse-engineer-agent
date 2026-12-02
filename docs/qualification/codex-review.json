@@ -1416,5 +1416,61 @@
     "Fallback composition produced false negatives for available JSON Schema validation and has no execution-level proof for external candidates.",
     "No full hosted or cross-platform live qualification. CI covers structural and smoke tests, not authenticated worker/Jev execution."
   ],
-  "transfer_or_promotion": "None. Case artifacts and raw outputs remain local."
+  "transfer_or_promotion": "None. Case artifacts and raw outputs remain local.",
+  "authenticated_resume": {
+    "date_utc": "2026-12-02",
+    "base_commit": "fbec5345ce462023c911cbfdc4738997a42457f1",
+    "status": "PARTIAL",
+    "credential": {
+      "status": "BLOCKED",
+      "observed": "Project Python inherited no TYPESAFE_API_KEY in either normal or profile-free launch.",
+      "previous_observation": "User confirmed credential in a separate parent PowerShell process.",
+      "http_requests": 0
+    },
+    "authenticated_checks": {
+      "typed_choice_and_score": "NOT_RUN",
+      "off_shadow_advisory_same_provider_cache": "NOT_RUN",
+      "source_selection_and_relevance": "NOT_RUN",
+      "mixed_source_batch_confidence": "NOT_RUN",
+      "semantic_composition": "NOT_RUN",
+      "budget_latency_cache_and_tokens": "NOT_RUN",
+      "live_integrated_codex_jev": "NOT_RUN"
+    },
+    "upstream_recheck": {
+      "main": "5000433e44dd40a81f99b383db2ab024bb495075",
+      "previous_main": "995f1243e33ab74ede4b94b6d361a3b6f73e1925",
+      "changes": "Two commits: Swift witness-table test reuse and reference-source extension classification refactor.",
+      "npm_latest": "7.0.0",
+      "decision": "Keep existing pin and reviewed fixture scope. Reuse prior catalog freshness metadata on the same case."
+    },
+    "functional_suitability": {
+      "discovered_candidate": "local:python-package:jsonschema",
+      "installed_version": "4.26.0",
+      "existing_discovery_receipt": "intelligence-runs/1796232193948383200/discovery-runs/20261202T172344Z-cd3ad3bcf2.json",
+      "metadata_only_recommendation": "build",
+      "reviewed_fixture_recommendation": "reuse",
+      "passed_owned_checks": 4,
+      "checked": "Valid report, missing required property, invalid enumerated value, unexpected property.",
+      "proof": {
+        "path": "resumed-functional/jsonschema-functional-v2.json",
+        "sha256": "32e80e4d765d337a0a439f95a7207fa4ef5a78a5ee47d31eb9140501237b7ff9"
+      },
+      "coordinator_check": {
+        "path": "resumed-functional/handoff-check.json",
+        "sha256": "fd192983b2f16119fdb3a11a447f479f466b4e029e1f32ba7bc4984e5f3683ad"
+      },
+      "integration_performed": false,
+      "scope": "Operator-selected case file verified by hash. Exact candidate pin, public need, candidate kind and facet set. Only relevance can be outweighed. Test worker received the finding; live Codex was not run here."
+    },
+    "coverage": {
+      "previous_live_replay_unstarted": 25,
+      "replay_discovery_requirements": 21,
+      "exact_duplicates_in_saved_replay": 0,
+      "repeated_queries_in_saved_replay": 1,
+      "implemented": "Preserve the source decision and parent of each exact duplicate search. Keep different facets, queries and depths independent. Schedule essential work before optional exploration and retain all unfinished work.",
+      "verification": "Regression uses two origins for the same requirement and a distinct requirement. The latter stays pending under a tight task cap. No new live coverage measurement."
+    },
+    "regression": "89 local tests, two skips. The existing runtime-smoke and case gap audits stay structural. The case learning audit records a scoped candidate.",
+    "next": "Load the TypeSafe credential into the process actually launching Codex jobs, then run the cached mode comparisons and bounded authenticated investigation."
+  }
 }

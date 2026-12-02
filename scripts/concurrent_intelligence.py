@@ -42,6 +42,7 @@ GUIDANCE = (
     "queries (short public search phrases); each need, facet and query is plain words under 80 characters; kind (tool, api, skill, mcp_server, library, model, data)}. Never put target names, private data, "
     "paths, code or credentials in a discovery requirement. Discovered resources are reconstruction options, not evidence of the original. "
     "A useful discovery may eliminate work, retain a decision, or simplify a design. "
+    "Queue followups only for distinct questions that could change the current decision. Check existing findings before requesting another search for the same capability, and combine related facets in one requirement. "
     "Do not invent history or assume the opposite of consensus is true. No protected access, target writes, "
     "unreviewed installs or execution. No private data in external queries. "
     "Respect task scope and stop if a discovery cannot materially improve the named decision."
@@ -212,27 +213,47 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
         decider = Decider(discovery.get("jev_mode", "off"), max_calls=int(discovery.get("jev_max_calls", 12)),
                           min_confidence=float(discovery.get("jev_min_confidence", 0.6)))
         memory = capabilities.Memory(case / "capability_memory.json")
+        functional_receipts = capabilities.load_functional_receipts(case, discovery.get("functional_receipts", []))
         if discover is None:
             def discover(payload, timeout):
                 return capabilities.coordinator_task(payload, timeout, settings=discovery, decider=decider, memory=memory,
-                                                     receipts_dir=output / "discovery-runs", private=[target, case.name])
+                                                     receipts_dir=output / "discovery-runs", private=[target, case.name],
+                                                     functional_receipts=functional_receipts)
     state = {"target": target, "scope": scope, "findings": [], "tasks": [], "gaps": gaps, "mode": mode,
              "initial_context": initial, "unstarted": [], "status": "RUNNING",
              "shared_evidence": [], "evidence_feed": "open" if evidence_feed else "none",
-             "functional_equivalence_verified": False}
-    pending, seen, running = [], set(), {}
-    def enqueue(track, question, decision, parent=None, requirement=None):
+             "functional_equivalence_verified": False, "coalesced_discovery": []}
+    pending, seen, running = [], {}, {}
+    def enqueue(track, question, decision, parent=None, requirement=None, optional=False):
         key = (track, " ".join(question.lower().split()), " ".join(decision.lower().split()))
+        if track == "discovery" and discovery is not None:
+            try:
+                req = capabilities.requirement(requirement or {"need": question})
+            except (ValueError, TypeError, AttributeError):
+                pass  # keep malformed tasks visible so normal execution can report the error
+            else:
+                key = (track, req["need"].casefold(), req["kind"], (requirement or {}).get("mode") or mode, req["depth"],
+                       tuple(sorted({f.casefold() for f in req["facets"]})), tuple(q.casefold() for q in req["queries"]))
         if key in seen:
+            existing = seen[key]
+            if track == "discovery":
+                state["coalesced_discovery"].append({"task": existing["id"], "parent": parent, "decision": decision})
+            if not optional:
+                existing["priority"] = "essential"
             return
-        seen.add(key)
-        pending.append({"id": "task-" + str(len(seen)), "track": track, "question": question,
-                        "decision": decision, "parent": parent, **({"requirement": requirement} if requirement else {})})
+        task = {"id": "task-" + str(len(seen) + 1), "track": track, "question": question, "decision": decision,
+                "parent": parent, "priority": "optional" if optional else "essential",
+                **({"requirement": requirement} if requirement else {})}
+        seen[key] = task
+        pending.append(task)
     for track, question in TRACKS.items():
         enqueue(track, question, MODE_DECISION.get(mode, "Independent reconstruction approach"))
-    enqueue("experience", "Identify before/during/after jobs, applications users switch to and why. Propose evidence-linked ways to reduce switching.", "User journey continuity")
-    enqueue("gauntlet", "Identify overlooked data signals and value from adjacent workflows. Separate observed use from proposed reuse; assess consent, retention and privacy.", "Data opportunity")
-    enqueue("ecosystem", "Identify up to ten distinct, evidence-linked optional features from comparable or adjacent products and actual user jobs. Include benefit, tradeoff and smallest test; report fewer when justified.", "Optional feature opportunities")
+    enqueue("experience", "Identify before/during/after jobs, applications users switch to and why. Propose evidence-linked ways to reduce switching.", "User journey continuity", optional=True)
+    enqueue("gauntlet", "Identify overlooked data signals and value from adjacent workflows. Separate observed use from proposed reuse; assess consent, retention and privacy.", "Data opportunity", optional=True)
+    enqueue("ecosystem", "Identify up to ten distinct, evidence-linked optional features from comparable or adjacent products and actual user jobs. Include benefit, tradeoff and smallest test; report fewer when justified.", "Optional feature opportunities", optional=True)
+    if discovery is not None:
+        for req in discovery.get("requirements", []):
+            enqueue("discovery", req["need"], "Operator-scoped requirement", requirement=req)
     for gap in gaps:
         if gap.get("disposition") in {"OPEN","TEST","BLOCKED","DEFERRED"}:
             enqueue("construction", "Without accessing restricted original mechanisms, investigate proportionate independent options for: "
@@ -307,7 +328,8 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
         def priority(i):
             task = pending[i]
             lane = task["track"] == "discovery"
-            return (lane != want_discovery, not task["decision"].startswith("Engineering evidence review"),
+            return (task["priority"] == "optional", lane != want_discovery,
+                    not task["decision"].startswith("Engineering evidence review"),
                     is_followup(task) == last.get(lane, False), i)
 
         return min(range(len(pending)), key=priority)
@@ -353,7 +375,7 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
                                  "track": task["track"], "review_status": "UNREVIEWED"}
                         state["findings"].append(entry)
                     for followup in result["followups"]:
-                        enqueue(**followup, parent=task["id"])
+                        enqueue(**followup, parent=task["id"], optional=task["priority"] == "optional")
                 except Exception as exc:
                     task["status"] = "BLOCKED" if isinstance(exc, RuntimeError) else "FAIL"
                     task["reason"] = type(exc).__name__

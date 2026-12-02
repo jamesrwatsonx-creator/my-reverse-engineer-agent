@@ -348,17 +348,25 @@ def local_inventory():
         return items
 
 
-def discover_local_capabilities(req, limit=8):
+def discover_local_capabilities(req, limit=8, verified_keys=()):
     want = terms(" ".join([req["need"], *req["facets"], *req["queries"]]))
     out = []
     for origin, name, summary, status in local_inventory():
         overlap = len(want & terms(name + " " + summary))
-        if overlap:
+        key = f"local:{origin}:{name}"
+        if overlap or key in verified_keys:
+            version = None
+            if origin == "python-package":
+                try:
+                    version = importlib.metadata.version(name)
+                except importlib.metadata.PackageNotFoundError:
+                    continue
             c = candidate("local", "tool", origin + ":" + name, name, summary, None, execution_usd=0, cost_model="already-available",
+                          version=version,
                           requires=[] if origin != "catalog" else ["catalog entry; runtime status " + str(status)],
                           signals={"origin": origin, "overlap": overlap, "on_path": bool(shutil.which(name))}, status="available")
             out.append(c)
-    return sorted(out, key=lambda c: -c["signals"]["overlap"])[:limit]
+    return sorted(out, key=lambda c: (c["key"] not in verified_keys, -c["signals"]["overlap"]))[:limit]
 
 
 # ---- evaluation, ranking, gates, composition --------------------------------------------------------
@@ -476,7 +484,38 @@ def facet_cover(facet, c):
     return bool(want) and hit >= (len(want) if len(want) <= 2 else math.ceil(0.67 * len(want)))
 
 
+def load_functional_receipts(case, refs):
+    """Read fixture results explicitly pinned by the operator, separate from worker or provider data."""
+    from receipts import confined_file, file_hash, read_json
+    results = []
+    for ref in refs:
+        path = confined_file(case, ref["path"])
+        if file_hash(path) != ref["sha256"]:
+            raise ValueError("Functional receipt hash mismatch")
+        result = read_json(path)
+        scope = requirement({"need": result["need"], "facets": result["facets"], "kind": result.get("kind")})
+        checks = result["checks"]
+        if (result.get("result") != "PASS" or not result.get("version") or not result.get("candidate_key")
+                or not checks or any(check["expected"] != check["actual"] for check in checks)
+                or {check["facet"] for check in checks} != set(scope["facets"])):
+            raise ValueError("Functional receipt must retain passing checks for every stated facet")
+        results.append({**scope, "candidate_key": result["candidate_key"], "version": result["version"],
+                        "receipt": {"path": ref["path"], "sha256": ref["sha256"]}})
+    return results
+
+
 def compose_capabilities(req, cands, decider, max_parts=4, allow_paid=False):
+    verified = next((c for c in cands if c.get("functional_suitability")), None)
+    if verified:
+        reason = "reuse " + verified["name"] + " for the tested requirement"
+        return {"decision": "reuse", "deterministic_choice": "reuse", "options": {"reuse": reason},
+                "components": [{"key": verified["key"], "name": verified["name"], "url": verified["url"],
+                                "facets": sorted(set(req["facets"]))}], "uncovered_facets": [],
+                "functional_verification": verified["functional_suitability"], "coverage_basis": "reviewed_fixture",
+                "functional_overlap": [], "runtimes": [], "dependency_note": "scope limited to the tested host and pin",
+                "implementation_savings": "all requested facets passed the reviewed fixture checks",
+                "performance": "not measured", "portability": "not verified", "classification": "reconstruction_method",
+                "original_evidence": False, "note": "Reuse recommendation only. Integration requires a separate decision."}
     # Zero-cost default: billed or unknown-cost leads are reported but never selected unless allowed.
     usable = [c for c in cands if c["gate"]["decision"] == "QUALIFIED_LEAD" and (allow_paid or c["gate"]["cost"] == "ZERO_COST")]
     cover = {c["key"]: {f for f in req["facets"] if facet_cover(f, c)} for c in usable}
@@ -673,7 +712,7 @@ def prioritize_queries(req, decider, max_queries=2):
 
 
 def discover(req, *, sources=("local",), decider=None, memory=None, receipts_dir=None, timeout=15, limit=5,
-             min_relevance=1.5, allow_paid=False, private=(), exclude=()):
+             min_relevance=1.5, allow_paid=False, private=(), exclude=(), functional_receipts=()):
     """Run one requirement end to end. Never raises for provider failures; records them."""
     started = time.monotonic()
     decider = decider or Decider("off")
@@ -681,7 +720,11 @@ def discover(req, *, sources=("local",), decider=None, memory=None, receipts_dir
     req = requirement(req, private_terms(private))
     run_id = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + hashlib.sha256(json.dumps(req, sort_keys=True).encode()).hexdigest()[:10]
     t0 = time.monotonic()
-    local = discover_local_capabilities(req) if "local" in sources else []
+    checks = {c["candidate_key"]: c for c in functional_receipts if
+              c["need"].casefold() == req["need"].casefold() and
+              c["kind"] == req["kind"] and
+              {f.casefold() for f in c["facets"]} == {f.casefold() for f in req["facets"]}}
+    local = discover_local_capabilities(req, verified_keys=checks) if "local" in sources else []
     attempts = [{"source": "local", "query": "(inventory)", "status": "OK" if local else "EMPTY", "count": len(local),
                  "ms": round((time.monotonic() - t0) * 1000)}] if "local" in sources else []
     chosen = select_sources(req, [s for s in sources if s != "local"], decider) if len(sources) > ("local" in sources) else []
@@ -716,6 +759,15 @@ def discover(req, *, sources=("local",), decider=None, memory=None, receipts_dir
     cands = [c for c in merge_duplicates([json.loads(json.dumps(c)) for c in local + external], decider) if c["key"] not in exclude]
     enrich_skills(cands, req, memory, timeout)
     cands = evaluate_candidates(req, rank_candidates(req, cands, decider, allow_paid), min_relevance=min_relevance, allow_paid=allow_paid)
+    for c in cands:
+        c.pop("functional_suitability", None)
+        check = checks.get(c["key"])
+        gate = c["gate"]
+        if (check and c["source"] == "local" and c["version"] == check["version"]
+                and gate["cost"] == "ZERO_COST" and not gate["compatibility"]["missing"]
+                and not (set(gate["reasons"]) - {"low-relevance"})):
+            c["functional_suitability"] = {"status": "VERIFIED_ON_FIXTURE", "version": c["version"],
+                                            "receipt": check["receipt"]}
     composition = compose_capabilities(req, cands, decider, allow_paid=allow_paid)
     ok = [a for a in attempts if a["status"] in {"OK", "EMPTY", "CACHED"}]
     result = {"run_id": run_id, "requirement": req, "sources_requested": list(sources), "sources_selected": chosen,
@@ -740,7 +792,7 @@ def discover_alternatives(result, **kwargs):
     return discover(result["requirement"], exclude=exclude, **kwargs)
 
 
-def coordinator_task(payload, timeout, *, settings, decider, memory, receipts_dir, private=()):
+def coordinator_task(payload, timeout, *, settings, decider, memory, receipts_dir, private=(), functional_receipts=()):
     """Discovery track for concurrent_intelligence: returns the worker response contract."""
     raw = payload.get("requirement") or {"need": payload["question"]}
     raw = {**raw, "mode": raw.get("mode") or payload.get("mode"), "track": payload.get("parent_track") or "construction"}
@@ -748,7 +800,7 @@ def coordinator_task(payload, timeout, *, settings, decider, memory, receipts_di
     result = discover(req, sources=tuple(settings.get("sources", ["local"])), decider=decider, memory=memory,
                       receipts_dir=receipts_dir, timeout=min(timeout, int(settings.get("timeout_seconds", 15))),
                       limit=int(settings.get("limit", 5)), min_relevance=float(settings.get("min_relevance", 1.5)),
-                      allow_paid=settings.get("allow_paid") is True)
+                      allow_paid=settings.get("allow_paid") is True, functional_receipts=functional_receipts)
     ref = "discovery-runs/" + result["receipt"]["path"] if result.get("receipt") else result["run_id"]
     evidence = [e["evidence_id"] for e in payload.get("shared_evidence", [])]
     findings = []
@@ -759,10 +811,14 @@ def coordinator_task(payload, timeout, *, settings, decider, memory, receipts_di
                          "implication": "Reconstruction option pending authorized fixture qualification.", "category": "resource_candidate",
                          "capability_key": c["key"]})
     comp = result["composition"]
+    qualification = comp.get("functional_verification")
+    qualification_sources = ["fixture:" + qualification["receipt"]["path"]] if qualification else []
+    limits = ("Reviewed fixture covers this exact requirement and version. Integration was not performed."
+              if qualification else "Facet coverage estimated from metadata; test functional suitability on an owned fixture.")
     findings.append({"claim": f"Construction recommendation for '{req['need']}': {comp['decision']} ({comp['options'][comp['decision']]}); "
                               f"{comp['implementation_savings']}; uncovered: {', '.join(comp['uncovered_facets']) or 'none'}.",
-                         "classification": "INFERRED", "sources": [ref] + [c["url"] for c in comp["components"] if c["url"]] + ["evidence:" + e for e in evidence],
-                         "decision": payload["decision"], "counterevidence": "Facet coverage estimated from metadata; test functional suitability on an owned fixture.",
+                         "classification": "INFERRED", "sources": [ref, *qualification_sources] + [c["url"] for c in comp["components"] if c["url"]] + ["evidence:" + e for e in evidence],
+                         "decision": payload["decision"], "counterevidence": limits,
                      "implication": "Proposed reconstruction method; recovered original behavior stays separate.", "category": "reconstruction",
                      "rejected_count": len(result["rejected"]), "provider_status": {a["source"]: a["status"] for a in result["attempts"]}})
     followups = []
@@ -770,7 +826,7 @@ def coordinator_task(payload, timeout, *, settings, decider, memory, receipts_di
         for facet in result["gaps"][:2]:
             followups.append({"track": "discovery", "question": facet, "decision": payload["decision"],
                               "requirement": {"need": facet, "facets": [facet], "kind": req["kind"], "mode": req["mode"], "depth": req["depth"] + 1}})
-    if comp["components"]:
+    if comp["components"] and not qualification:
         followups.append({"track": "construction", "question": "Define the smallest owned fixture test for the proposed "
                           + comp["decision"] + " plan for " + req["need"] + "; do not install anything.", "decision": payload["decision"]})
     return {"findings": findings, "followups": followups}

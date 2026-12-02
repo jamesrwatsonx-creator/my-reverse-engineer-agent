@@ -175,5 +175,29 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
         self.assertEqual(tasks[4]["input_evidence_ids"],[evidence_id])
         self.assertIn("second root",{t["question"] for t in state["unstarted"]})
 
+    def test_duplicate_discovery_retains_decisions_and_distinct_facets_stay_pending(self):
+        req = {"need":"PDF validation","facets":["schema check","required fields"]}
+
+        def worker(command, payload, timeout):
+            if payload["id"] != "task-1":
+                return {"findings":[],"followups":[]}
+            return {"findings":[],"followups":[
+                {"track":"discovery","question":"check same validator","decision":"second decision",
+                 "requirement":{**req,"facets":list(reversed(req["facets"]))}},
+                {"track":"discovery","question":"check stricter validator","decision":"different obligation",
+                 "requirement":{**req,"facets":[*req["facets"],"extra fields"]}}]}
+
+        def discover(payload, timeout):
+            return {"findings":[],"followups":[]}
+
+        with tempfile.TemporaryDirectory() as d:
+            result = run(Path(d),"fixture",{"workers":1,"max_tasks":2,"discovery":{"requirements":[req]}},
+                         worker=worker,discover=discover)
+            state = json.loads(Path(result["path"]).read_text())
+        self.assertEqual([t["track"] for t in state["tasks"]],["discovery","product"])
+        self.assertEqual(state["coalesced_discovery"],[{"task":state["tasks"][0]["id"],"parent":"task-1","decision":"second decision"}])
+        self.assertIn("different obligation",{t["decision"] for t in state["unstarted"] if t["priority"] == "essential"})
+        self.assertEqual(sum(t["priority"] == "optional" for t in state["unstarted"]),3)
+
 if __name__=="__main__":
     unittest.main()

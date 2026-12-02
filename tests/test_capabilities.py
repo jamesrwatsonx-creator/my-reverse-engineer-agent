@@ -152,6 +152,36 @@ class PolicyTests(Base):
         self.assertNotIn("reuse",comp["options"])
         self.assertEqual(comp["components"][0]["key"],skill["key"])
 
+    def test_reviewed_functional_receipt_overrides_weak_metadata_for_exact_pin_and_scope(self):
+        from receipts import file_hash
+        req = {"need": "recover notes", "facets": ["preserve Unicode"]}
+        key = "local:python-package:fixture-reader"
+        record = {**req, "candidate_key": key, "version": "1.2", "result": "PASS",
+                  "checks": [{"facet": "preserve Unicode", "expected": "café", "actual": "café"}]}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)/"fixture.json"
+            path.write_text(json.dumps(record),encoding="utf-8")
+            ref = {"path": path.name, "sha256": file_hash(path)}
+            checks = cap.load_functional_receipts(path.parent, [ref])
+            with patch.object(cap,"local_inventory",return_value=[("python-package", "fixture-reader", "Generic package", "installed")]), \
+                    patch.object(cap.importlib.metadata,"version",return_value="1.2") as version:
+                self.assertEqual(cap.discover(req)["composition"]["decision"], "build")
+                result = cap.discover(req,functional_receipts=checks)
+                self.assertEqual(result["composition"]["decision"],"reuse")
+                self.assertEqual(result["composition"]["coverage_basis"],"reviewed_fixture")
+                self.assertEqual(result["rejected"][key],["low-relevance"])
+                self.assertFalse(result["candidates"][0]["gate"]["execution_allowed"])
+                self.assertFalse(result["acquisition_performed"])
+                self.assertEqual(cap.discover({**req,"facets":["preserve Unicode","preserve ordering"]},functional_receipts=checks)["composition"]["decision"],"build")
+                self.assertEqual(cap.discover({**req,"kind":"api"},functional_receipts=checks)["composition"]["decision"],"build")
+                version.return_value="2.0"
+                self.assertEqual(cap.discover(req,functional_receipts=checks)["composition"]["decision"],"build")
+            path.write_text(json.dumps({**record,"result":"FAIL"}),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"hash mismatch"):
+                cap.load_functional_receipts(path.parent,[ref])
+            with self.assertRaisesRegex(ValueError,"passing checks"):
+                cap.load_functional_receipts(path.parent,[{**ref,"sha256":file_hash(path)}])
+
 
 class JevTests(Base):
     def answer(self, score=3, confidence=0.9):
