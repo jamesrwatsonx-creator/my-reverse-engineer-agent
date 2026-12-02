@@ -6,7 +6,7 @@ import threading
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from concurrent_intelligence import run, local_worker
+from concurrent_intelligence import run, local_worker, validate_response, partition_findings
 
 def finding(claim, decision):
     return {"claim": claim, "classification": "HYPOTHESIS", "sources": [],
@@ -33,10 +33,10 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             case=Path(d)
             (case/"GAP_REGISTER.json").write_text(json.dumps({"items":[{"id":"private","disposition":"BLOCKED","acceptance":"Independent model"}]}))
-            result=run(case,"owned fixture",{"workers":3,"max_tasks":12,"allow_public_github_search":True},worker=worker,search=search)
+            result=run(case,"owned fixture",{"workers":3,"max_tasks":16,"allow_public_github_search":True},worker=worker,search=search)
             state=json.loads(Path(result["path"]).read_text())
             self.assertEqual(result["status"],"REVIEW_REQUIRED")
-            self.assertEqual(len(state["tasks"]),10)
+            self.assertEqual(len(state["tasks"]),13)
             self.assertTrue(any(t["decision"]=="Gap private" for t in state["tasks"]))
             self.assertTrue(any(f["claim"]=="Revise design based on discovery" for f in state["findings"]))
             self.assertFalse(state["functional_equivalence_verified"])
@@ -49,6 +49,21 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
             self.assertEqual(result["status"],"PARTIAL")
             self.assertEqual(state["tasks"][0]["status"],"FAIL")
             self.assertGreater(result["unstarted"],0)
+    def test_optional_outputs_and_privacy(self):
+        f = {**finding("Optional weekly summary","Data opportunity"), "category":"data_opportunity",
+             "user_benefit":"Less manual summarization","smallest_test":"Owned opt-in sample",
+             "tradeoff":"Privacy and retention", "data_flow":{"signal":"User notes","current_use":"Unknown",
+             "proposed_use":"Local summary","consent_boundary":"Explicit opt-in and deletion"}}
+        validate_response({"findings":[f],"followups":[]})
+        report = partition_findings([f])
+        self.assertEqual(len(report["groups"]["data_opportunity"]),1)
+        self.assertFalse(report["acquisition_authorized"])
+        self.assertEqual(report["groups"]["original"],[])
+        with self.assertRaises(ValueError):
+            validate_response({"findings":[{**f,"classification":"OBSERVED","sources":["fixture"]}],"followups":[]})
+        with self.assertRaises(ValueError):
+            validate_response({"findings":[{**f,"data_flow":{}}],"followups":[]})
+
     def test_real_subprocess_json_contract(self):
         result=local_worker([sys.executable,"-c","import json,sys; p=json.load(sys.stdin); print(json.dumps({'findings': [], 'followups': [], 'echo': p['target']}))"],{"target":"fixture"},5)
         self.assertEqual(result["echo"],"fixture")

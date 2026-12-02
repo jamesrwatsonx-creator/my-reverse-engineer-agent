@@ -1,6 +1,6 @@
 # Product Understanding and Adjacent Features
 
-Full REA-style observation runs unrestricted. In parallel, a gauntlet-style pass treats the application as if someone who works on it and troubleshoots it is communicating back: recovering purpose, main users, and how existing capabilities could be done more effectively. A third track reconstructs the application's evolution — the decision history behind why features exist in their current form. Related apps and jobs are derived after all three passes have produced findings, not before.
+Full REA-style observation runs unrestricted. In parallel, a gauntlet-style pass treats the application as if someone who works on it and troubleshoots it is communicating back: recovering purpose, main users, and how existing capabilities could be done more effectively. A third track reconstructs the application's evolution — the decision history behind why features exist in their current form. Related apps and jobs may be discovered during any track and refined as evidence arrives. Final synthesis reconciles the findings.
 
 ## Three tracks
 
@@ -13,7 +13,7 @@ Full REA-style observation runs unrestricted. In parallel, a gauntlet-style pass
 3. **Evolution track**  
    Reconstructs the decision history from public changelogs, release notes, help-center archives, and web archives. Distinguishes features that were deliberate architecture from features bolted on because a competitor shipped something or a user segment demanded it. The bolted-on features are the redesign candidates — the parts that can be done better without inheriting the original debt.
 
-The three tracks accumulate information. Where REA is silent or incomplete, the gauntlet track supplies industry and user-job context. The evolution track supplies the *why* behind each capability, which feeds both the feature options and the efficiency improvements. Related apps and jobs are recorded only after all three tracks have run.
+The three tracks accumulate information. Where REA is silent or incomplete, the gauntlet track supplies industry and user-job context. The evolution track supplies the *why* behind each capability, which feeds both the feature options and the efficiency improvements. Related apps and jobs are updated throughout concurrent execution.
 
 ## Purpose
 
@@ -37,7 +37,7 @@ The three tracks accumulate information. Where REA is silent or incomplete, the 
 1. Start REA observation with no restrictions.
 2. In parallel, classify category, primary job, and likely user types from the target's public face and any early observation.
 3. In parallel, sequence the public change history into a decision timeline: what shipped when, what prompted it, what it replaced.
-4. After all tracks have findings, record related apps and jobs.
+4. Record and refine related apps and jobs throughout execution; reconcile at handoff.
 5. Emit candidate additions and efficiency improvements, each with a one-line rationale and suggested components. Efficiency improvements prioritize the bolted-on features identified in step 3.
 
 No multi-turn owner interview. Classification and suggestions come from the target's presentation plus the observation and evolution results.
@@ -91,3 +91,10 @@ This file is advisory. It does not block or alter the REA path and does not chan
 
 - CRM / funnel builder → evolution shows contact import was bolted on late to match a competitor; redesign candidate is a first-class import pipeline. Related apps after observation: website builders, email, calendars, forms. Feature options: website from business name, branding kit, personal agent, easy import.
 - Voice / transcription tool → evolution shows daily summaries were added as a marketing checkbox; redesign candidate is a workflow model built from the transcript stream itself. Related: notes, task lists, content drafts. Feature options: daily workflow reconstruction, suggested newsletter drafts.
+
+## Workflow ecosystem and separated outputs
+Study the user's job before, during and after using the target, including switching to other apps, manual copy/paste, integrations and unmet outcomes. Compare only relevant products. Recover historical differentiators and later feature convergence using public evidence; do not infer causation from sequence alone. Hidden-truth hypotheses should challenge the assumption that the target's current feature order or interface boundaries are optimal.
+
+Keep four distinct outputs: (1) recovered original behavior with provenance and gaps; (2) independent reconstruction architecture; (3) advisory UX improvements, additional features and opportunities to reuse signals; (4) construction resource candidates for later owner-authorized acquisition and qualification. All supporting intelligence may run concurrently. Discovery does not authorize installation or product construction.
+
+The concurrent coordinator emits advisory.json partitioned into original, reconstruction, experience_improvement, added_feature, data_opportunity, resource_candidate and unclassified groups. Proposals are hypotheses/inferences, with benefit, tradeoff, smallest test and counterevidence; data opportunities additionally require signal, current use, proposed use and consent boundary. Source references remain unreviewed until independently checked. Aim for up to ten genuinely distinct feature candidates when justified, not ten at any cost. Data opportunities should distinguish ephemeral data from proven discarded data; require explicit consent and minimization, retention, deletion and review controls. Do not assume screen capture, voice history, model training or external publishing is authorized. Later acquisition belongs to an approved build stage; do not change original evidence or automatically adopt suggestions.

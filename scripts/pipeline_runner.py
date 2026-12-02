@@ -224,6 +224,11 @@ def phase_kit(inv: Path, manifest: dict, parallel_results: dict, research: list,
         "pre_mortem_required": True,
         "review_gate": "human_required_before_build_phase",
     }
+    intelligence = parallel_results.get("concurrent_intelligence", {})
+    if intelligence.get("advisory"):
+        advisory_path = Path(intelligence["advisory"])
+        if advisory_path.is_file() and advisory_path.resolve().is_relative_to(inv.resolve()):
+            kit["advisory_intelligence"] = json.loads(advisory_path.read_text(encoding="utf-8"))
     # Attach pre-mortem placeholders for each feature option.
     for feat in kit["feature_options"]:
         if isinstance(feat, dict) and "pre_mortem" not in feat:
