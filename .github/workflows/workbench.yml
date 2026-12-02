@@ -25,6 +25,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - run: python -m pip install -r requirements-runtime.txt -r requirements-native.txt
-      - run: python -m unittest discover -s tests -p test_provider_integration.py -v
-      - run: python -m unittest discover -s tests -p test_concurrent_intelligence.py -v
+      - run: npm install --prefix "${{ runner.temp }}/rea-fast-check" --ignore-scripts fast-check@4.3.0 pure-rand@7.0.1
+      - run: python -m unittest discover -s tests -v
+        env:
+          REA_SMOKE_NODE_MODULES: ${{ runner.temp }}/rea-fast-check/node_modules
+      - run: python scripts/workbench.py plan --kind web
+      - run: python scripts/gap_engine.py audit --slug runtime-smoke

@@ -130,7 +130,9 @@ def run(tool_id, command, args, *, root=ROOT):
         proc = subprocess.run(
             argv, cwd=run_dir, env={"PATH": os.defpath, "HOME": str(run_dir), "LC_ALL": "C.UTF-8",
                                    "PYTHONIOENCODING": "utf-8", "PYTHONDONTWRITEBYTECODE": "1",
-                                   "OPENBLAS_NUM_THREADS": "1", "MPLCONFIGDIR": str(run_dir / ".matplotlib")},
+                                   "OPENBLAS_NUM_THREADS": "1", "MPLCONFIGDIR": str(run_dir / ".matplotlib"),
+                                   # Windows CSPRNG/Winsock initialization aborts without SYSTEMROOT.
+                                   **({"SYSTEMROOT": os.environ.get("SYSTEMROOT", r"C:\Windows")} if os.name == "nt" else {})},
             stdin=subprocess.DEVNULL, capture_output=True, timeout=60,
         )
         exit_code, stdout, stderr = proc.returncode, proc.stdout, proc.stderr

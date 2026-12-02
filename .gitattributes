@@ -1,2 +1,4 @@
-# Qualification receipts record fixture SHA-256 values; keep bytes identical on every OS.
-fixtures/qualification/** -text
+# Receipts record fixture SHA-256 values; keep bytes identical on every OS.
+fixtures/** -text
+# Investigation receipts and artifacts are bound by SHA-256; autocrlf rewrites broke them on Windows.
+investigations/** -text

@@ -107,9 +107,9 @@ def phase_parallel(inv: Path, target: str, artifact: Path | None = None,
             source.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
             path = inv / "product_understanding.json"
             path.write_text(json.dumps(understanding, indent=2) + "\n", encoding="utf-8")
-            result.update(status="REVIEW_REQUIRED", evidence=str(source.relative_to(inv)),
+            result.update(status="REVIEW_REQUIRED", evidence=source.relative_to(inv).as_posix(),
                           sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
-                          output=str(path.relative_to(inv)),
+                          output=path.relative_to(inv).as_posix(),
                           reason="Existing form-oriented classifier is advisory; broader product analysis remains agent work.")
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
             result.update(status="FAIL", reason=type(exc).__name__)

@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from gap_engine import audit, load_routes
 from intelligence import item_check
 from promote_tool import promote
-from receipts import file_hash, read_json, validate_schema, verify_attempt, verify_receipt, write_json
+from receipts import file_hash, read_json, validate_schema, verify_attempt, verify_receipt, write_json, write_lock
 
 
 class RuntimeTests(unittest.TestCase):
@@ -40,6 +40,29 @@ class RuntimeTests(unittest.TestCase):
         self.assertEqual(run.returncode, 2, run.stderr)
         path = self.root / json.loads(run.stdout)["receipt"]
         return path, verify_receipt(path)
+
+    def test_write_lock_excludes_and_write_json_replaces_on_every_os(self):
+        import threading
+        import time
+        order = []
+
+        def worker(name):
+            with write_lock(self.case):
+                order.append(name + "+")
+                time.sleep(0.2)
+                order.append(name + "-")
+
+        threads = [threading.Thread(target=worker, args=(n,)) for n in "ab"]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(5)
+        self.assertEqual([x[1] for x in order], ["+", "-", "+", "-"], order)
+        target = self.case / "replace.json"
+        write_json(target, {"v": 1})
+        write_json(target, {"v": 2})
+        self.assertEqual(target.read_bytes(), b'{\n  "v": 2\n}\n')
+        self.assertEqual([p.name for p in self.case.iterdir() if p.name.startswith("tmp")], [])
 
     def test_schema_rejects_invalid_receipt(self):
         schema = read_json(ROOT / "registry/receipt_schema.json")

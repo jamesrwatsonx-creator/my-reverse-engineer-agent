@@ -14,7 +14,7 @@ class IntelligenceTests(unittest.TestCase):
         for n in ("registry/tools.json","templates/LAUNCH.md","knowledge/index.json"): (self.root/n).write_bytes((P/n).read_bytes())
         w.dump(self.root/"registry/index.json",{"investigations":[]})
         self.f=w.prepare(argparse.Namespace(slug="demo",name="Demo",target="https://example.com",kind="web",mode="research",goal="Test"),self.root)
-    def r(self,p): return {"path":str(p.relative_to(self.root)),"sha256":i.sha(p)}
+    def r(self,p): return {"path":p.relative_to(self.root).as_posix(),"sha256":i.sha(p)}
     def ready(self):
         ctx=w.load(self.f/"CONTEXT.json")
         for k in ("instruction_revision","tool_registry_revision","knowledge_revision"): ctx[k]="a"*40
@@ -37,8 +37,8 @@ class IntelligenceTests(unittest.TestCase):
         x={"id":"retry-variant","capability_id":"webhook-retry","kind":"VARIANT","proposer":"agent-a","summary":"Webhook retry pattern","context":"synthetic fixture","limitations":"not production","evidence":[self.r(f)],"fixture_receipt":self.r(f),"fixture_result":"PASS","license_review":"PASS","privacy_review":"PASS","comparison":self.r(comp),"claims_improvement":True}
         d=w.load(self.f/"LEARNING_DELTA.json"); d.update(assessment="ASSESSED",items=[x]); w.dump(self.f/"LEARNING_DELTA.json",d)
         self.assertTrue(i.audit("demo",self.root)["valid"])
-        with self.assertRaises(ValueError): i.review("demo",x["id"],"agent-a","validated","test",str(rev.relative_to(self.root)),self.root)
-        row=i.review("demo",x["id"],"agent-b","validated","test",str(rev.relative_to(self.root)),self.root)
+        with self.assertRaises(ValueError): i.review("demo",x["id"],"agent-a","validated","test",rev.relative_to(self.root).as_posix(),self.root)
+        row=i.review("demo",x["id"],"agent-b","validated","test",rev.relative_to(self.root).as_posix(),self.root)
         self.assertEqual(row["status"],"validated"); self.assertEqual(len(i.search("webhook retry",self.root)),1)
         f.write_text("changed")
         self.assertFalse(i.audit("demo",self.root)["valid"])

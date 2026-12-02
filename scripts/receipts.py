@@ -131,21 +131,42 @@ def verify_equivalence(receipt, gap):
 
 def write_json(path, data):
     """Replace a complete JSON file atomically in its own directory."""
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
-        temp_path = pathlib.Path(stream.name)
-        try:
+    stream = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=path.parent, delete=False)
+    temp_path = pathlib.Path(stream.name)
+    try:
+        with stream:
             json.dump(data, stream, indent=2, ensure_ascii=False)
             stream.write("\n")
             stream.flush()
             os.fsync(stream.fileno())
-            temp_path.replace(path)
-        finally:
-            temp_path.unlink(missing_ok=True)
+        temp_path.replace(path)  # after close: Windows cannot rename an open file
+    finally:
+        temp_path.unlink(missing_ok=True)
 
 
 @contextmanager
 def write_lock(directory):
-    """Serialize cooperating writers without a tracked lock file (POSIX)."""
+    """Serialize cooperating writers without a tracked lock file."""
+    if os.name == "nt":
+        # Windows cannot lock a directory handle; lock one byte of an untracked temp file keyed by the path.
+        import msvcrt
+        import time
+
+        key = digest(str(pathlib.Path(directory).resolve()).lower().encode())[:32]
+        with open(pathlib.Path(tempfile.gettempdir()) / f"rea-workbench-{key}.lock", "a+b") as stream:
+            stream.seek(0)
+            while True:
+                try:
+                    msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    time.sleep(0.05)
+            try:
+                yield
+            finally:
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_UNLCK, 1)
+        return
     import fcntl
 
     fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
