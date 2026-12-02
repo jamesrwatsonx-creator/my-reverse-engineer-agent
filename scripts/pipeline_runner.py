@@ -250,12 +250,22 @@ def main():
     parser.add_argument("--target", required=True, help="Target application or URL")
     parser.add_argument("--rea-artifact", type=Path, help="Reviewed authorized local JavaScript application artifact")
     parser.add_argument("--observation", type=Path, help="Reviewed sanitized observation JSON")
+    parser.add_argument("--intelligence-config", type=Path, help="Operator-approved concurrent semantic worker configuration")
     args = parser.parse_args()
 
     inv = phase_scaffold(args.slug, args.target)
     print(f"[1/5] scaffolded {inv}")
 
-    parallel = phase_parallel(inv, args.target, args.rea_artifact, args.observation)
+    if args.intelligence_config:
+        from concurrent_intelligence import run as run_intelligence
+        config = json.loads(args.intelligence_config.read_text(encoding="utf-8"))
+        initial_observation = json.loads(args.observation.read_text(encoding="utf-8")) if args.observation else None
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            intelligence = pool.submit(run_intelligence, inv, args.target, config, observation=initial_observation)
+            parallel = phase_parallel(inv, args.target, args.rea_artifact, args.observation)
+            parallel["concurrent_intelligence"] = intelligence.result()
+    else:
+        parallel = phase_parallel(inv, args.target, args.rea_artifact, args.observation)
     print(f"[2/5] parallel REA + understanding: { {k: v.get('status') for k, v in parallel.items()} }")
 
     manifest = json.loads((inv / "manifest.json").read_text())

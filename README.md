@@ -23,3 +23,7 @@ See [demo evidence](investigations/owned-form-demo/evidence/observation.json), [
 ## Next steps
 
 [Workflow](docs/WORKFLOW.md) and [Product understanding](docs/PRODUCT_UNDERSTANDING.md) govern this path. For general investigations see [agent instructions](AGENTS.md), [tool registry](registry/tools.json), [gap routes](registry/gap_routes.json), and [runtime status](docs/RUNTIME_STATUS.md). Existing documentation is retained. Build only after owner authorization.
+
+## Concurrent intelligence candidate
+
+Use Python 3.10+ with an operator-reviewed local JSON worker. The config contains `worker_command` (explicit argv array), `max_tasks` (default 16), `workers` (default 4), `timeout_seconds` (default 60), `scope`, `initial_context` and optional `allow_public_github_search` (default false). The worker receives the task, current evidence context, previous findings, and response instructions as JSON stdin, and returns JSON stdout. See `scripts/concurrent_intelligence.py` for the contract. Run on an existing case with `python scripts/concurrent_intelligence.py --slug example --target https://example.com --config local-config.json`, or pass `--intelligence-config local-config.json` to the bounded pipeline for a new case. Reports are preserved under the case intelligence-runs directory. No automatic installs or adoption; findings remain unreviewed. The current implementation provides dispatch-time feedback, not live in-flight agent injection. Run `python -m unittest discover -s tests -p test_concurrent_intelligence.py -v` for the owned contract tests.
