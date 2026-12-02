@@ -122,6 +122,10 @@ class PolicyTests(Base):
                 cap.public_query(bad, private)
         with self.assertRaises(ValueError):
             cap.requirement({"need": "pdf", "facets": ["secret-target parser"]}, private)
+        # A caller-provided depth is not proof the queries passed the privacy gate.
+        raw={**REQ,"depth":1,"queries":["secret-target parser"]}
+        with self.assertRaisesRegex(ValueError,"[Pp]rivate"):
+            cap.discover(raw,private=["secret-target"])
         self.assertEqual(cap.public_query("pdf  table   extraction", private), "pdf table extraction")
         # live Claude requirement rejected only for its comma (2026-12-02)
         self.assertEqual(cap.public_query("Extract features, promises and requirements", private),
@@ -136,6 +140,17 @@ class PolicyTests(Base):
         only = self.discover({"github": fake([LIB])})
         self.assertEqual(only["gaps"], ["ocr scanned pages"])
         self.assertEqual(only["composition"]["decision"], "adapt")
+
+    def test_single_metadata_match_leaves_reuse_for_fixture_validation(self):
+        req=cap.requirement({"need":"public release notes"})
+        skill=cap.candidate("skills_sh","skill","firecrawl-developer-index","firecrawl-developer-index",
+                            "Searches public release notes and API references",execution_usd=0)
+        skill["relevance"]=3
+        cap.evaluate_candidates(req,[skill])
+        comp=cap.compose_capabilities(req,[skill],Decider("off"))
+        self.assertEqual(comp["decision"],"adapt")
+        self.assertNotIn("reuse",comp["options"])
+        self.assertEqual(comp["components"][0]["key"],skill["key"])
 
 
 class JevTests(Base):
@@ -168,6 +183,8 @@ class JevTests(Base):
         self.assertEqual(shadow.metrics()["used_jev"], 0)
         low = Decider("advisory", call=self.answer(0, confidence=0.2), max_calls=50)
         self.assertEqual(self.discover({"github": fake([LIB])}, decider=low)["qualified"], base["qualified"])
+        self.assertEqual(low.metrics()["used_jev"],0)
+        self.assertIn("LOW_CONFIDENCE", {entry["status"] for entry in low.log})
         bad = Decider("advisory", call=lambda *a, **k: {"answers": {}, "usage": {"input_tokens": 1, "output_tokens": 1}}, max_calls=50)
         self.assertEqual(self.discover({"github": fake([LIB])}, decider=bad)["qualified"], base["qualified"])
         attempts = []
@@ -182,6 +199,14 @@ class JevTests(Base):
         budget = Decider("advisory", call=self.answer(), max_calls=1)
         self.discover({"github": fake([LIB])}, decider=budget)
         self.assertEqual(budget.metrics()["requests"], 1)
+
+    def test_missing_process_key_does_not_count_as_a_request(self):
+        with patch.dict("os.environ", {"TYPESAFE_API_KEY":""}):
+            d=Decider("advisory")
+            result=d.score("search_relevance",{},[{"id":"a"}],{"a":2})
+        self.assertEqual(result,{"a":2})
+        self.assertEqual(d.metrics()["requests"],0)
+        self.assertEqual(d.metrics()["fallback_reasons"],["FALLBACK:key_missing"])
 
     def test_metrics_score_agreement_per_item_and_usage(self):
         d = Decider("shadow", call=lambda *a, **k: {"model": "m1", "usage": {"input_tokens": 7, "output_tokens": 2},

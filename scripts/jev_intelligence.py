@@ -135,6 +135,8 @@ class Decider:
                 return self.cache[key],"CACHED",0
             if self.mode=="off" or self.disabled:
                 return None,"FALLBACK:"+(self.disabled or "off"),0
+            if self.call is api and not os.environ.get("TYPESAFE_API_KEY"):
+                return None,"FALLBACK:key_missing",0
             if self.calls>=self.max_calls:
                 return None,"FALLBACK:budget",0
             self.calls+=1
@@ -198,7 +200,10 @@ class Decider:
                     for r in batch:
                         s,c=valid_score(result["answers"][r["id"]],len(SCORE_LABELS)-1)
                         jev[r["id"]]=s if c>=self.min_confidence else None
-                    use=self.mode=="advisory"
+                    accepted=any(v is not None for v in jev.values())
+                    use=self.mode=="advisory" and accepted
+                    if not accepted:
+                        status="LOW_CONFIDENCE"
                     if use:
                         out.update({k:v for k,v in jev.items() if v is not None})
                 except Exception as exc:

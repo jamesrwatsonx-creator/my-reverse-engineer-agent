@@ -499,10 +499,13 @@ def compose_capabilities(req, cands, decider, max_parts=4, allow_paid=False):
         covered |= cover[best["key"]]
     uncovered = [f for f in req["facets"] if f not in covered]
     single_cover = cover[single["key"]] if single else set()
+    full_single_cover = single is not None and single_cover == set(req["facets"])
     feasible = {"build": "independent implementation of every facet"}
     if single and single_cover:
-        feasible["adapt"] = "extend " + single["name"] + " and build missing facets"
-    if single and single_cover == set(req["facets"]):
+        feasible["adapt"] = ("evaluate " + single["name"] + " on an owned fixture before reuse" if full_single_cover
+                             else "extend " + single["name"] + " and build missing facets")
+    # A single metadata match can be a useful lead, but weak support for reuse as-is.
+    if full_single_cover and len(single_cover) > 1:
         feasible["reuse"] = "reuse " + single["name"] + " as is"
     if len(chosen) > 1 and covered != single_cover:
         feasible["compose"] = "combine " + ", ".join(c["name"] for c in chosen) + ("; build " + ", ".join(uncovered) if uncovered else "")
@@ -517,7 +520,7 @@ def compose_capabilities(req, cands, decider, max_parts=4, allow_paid=False):
             "components": [{"key": c["key"], "name": c["name"], "url": c["url"], "facets": sorted(cover[c["key"]])} for c in chosen],
             "uncovered_facets": uncovered, "functional_overlap": overlap, "runtimes": runtimes,
             "dependency_note": "mixed runtimes increase integration cost" if len(runtimes) > 1 else "single or no runtime requirement",
-            "implementation_savings": f"{len(covered)}/{len(req['facets'])} facets from existing resources",
+            "implementation_savings": f"{len(covered)}/{len(req['facets'])} facets estimated from candidate metadata",
             "performance": "not measured", "portability": "host runtimes checked only",
             "classification": "reconstruction_method", "original_evidence": False,
             "note": "Proposed method only. A discovered library is not evidence that the original target uses it."}
@@ -675,7 +678,7 @@ def discover(req, *, sources=("local",), decider=None, memory=None, receipts_dir
     started = time.monotonic()
     decider = decider or Decider("off")
     memory = memory or Memory()
-    req = requirement(req, private_terms(private)) if not isinstance(req, dict) or "depth" not in req else req
+    req = requirement(req, private_terms(private))
     run_id = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + hashlib.sha256(json.dumps(req, sort_keys=True).encode()).hexdigest()[:10]
     t0 = time.monotonic()
     local = discover_local_capabilities(req) if "local" in sources else []
@@ -758,8 +761,8 @@ def coordinator_task(payload, timeout, *, settings, decider, memory, receipts_di
     comp = result["composition"]
     findings.append({"claim": f"Construction recommendation for '{req['need']}': {comp['decision']} ({comp['options'][comp['decision']]}); "
                               f"{comp['implementation_savings']}; uncovered: {', '.join(comp['uncovered_facets']) or 'none'}.",
-                     "classification": "INFERRED", "sources": [ref] + [c["url"] for c in comp["components"] if c["url"]] + ["evidence:" + e for e in evidence],
-                     "decision": payload["decision"], "counterevidence": "Lexical facet coverage and discovery gates only; performance not measured.",
+                         "classification": "INFERRED", "sources": [ref] + [c["url"] for c in comp["components"] if c["url"]] + ["evidence:" + e for e in evidence],
+                         "decision": payload["decision"], "counterevidence": "Facet coverage estimated from metadata; test functional suitability on an owned fixture.",
                      "implication": "Proposed reconstruction method; recovered original behavior stays separate.", "category": "reconstruction",
                      "rejected_count": len(result["rejected"]), "provider_status": {a["source"]: a["status"] for a in result["attempts"]}})
     followups = []

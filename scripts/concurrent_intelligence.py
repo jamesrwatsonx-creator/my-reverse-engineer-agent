@@ -242,6 +242,7 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
                 if route:
                     enqueue("discovery", route, "Gap " + str(gap.get("id")), requirement={"need": route, "mode": mode})
     def checkpoint():
+        state["unstarted"] = list(pending)
         save(output / "state.json", state)
     def absorb():
         """Coordinator-thread only. Returns True when no further evidence can arrive."""
@@ -288,11 +289,28 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
     state["jev_decisions"] = []
     started = 0
     def next_index():
-        # Alternate: FIFO starved discovery (live run 1), always-first starved model tasks (live run 3).
-        # Among model tasks a verified-evidence review goes first: it is queued last but later tasks cite it.
-        want = not (state["tasks"] and state["tasks"][-1]["track"] == "discovery")
-        return min(range(len(pending)), key=lambda i: ((pending[i]["track"] == "discovery") != want,
-                   not pending[i]["decision"].startswith("Engineering evidence review"), i))
+        # Alternate discovery and model tasks. Within each lane, give queued evidence
+        # reconsideration and facet followups a turn before the task budget runs out.
+        prior = state["tasks"]
+        want_discovery = not (prior and prior[-1]["track"] == "discovery")
+        def is_followup(task):
+            if task["track"] == "discovery":
+                return bool((task.get("requirement") or {}).get("depth"))
+            return task["decision"].startswith("Evidence reconsideration")
+
+        last = {}
+        for task in reversed(prior):
+            last.setdefault(task["track"] == "discovery", is_followup(task))
+            if len(last) == 2:
+                break
+
+        def priority(i):
+            task = pending[i]
+            lane = task["track"] == "discovery"
+            return (lane != want_discovery, not task["decision"].startswith("Engineering evidence review"),
+                    is_followup(task) == last.get(lane, False), i)
+
+        return min(range(len(pending)), key=priority)
     checkpoint()
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while True:
@@ -344,7 +362,6 @@ def run(case, target, config, *, worker=local_worker, search=github_worker, obse
                 task["finished_at"] = time.time()
             checkpoint()
     absorb()  # record evidence that arrived after the task budget was spent
-    state["unstarted"] = pending
     if discovery is not None:
         memory.save()
         state["discovery"] = {"sources": discovery.get("sources", ["local"]), "jev": decider.metrics(),

@@ -149,5 +149,31 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
             state = json.loads(Path(result["path"]).read_text())
         self.assertTrue(state["tasks"][0]["decision"].startswith("Engineering evidence review"))  # queued 10th, run first
 
+    def test_bounded_dispatch_gives_facet_and_evidence_followups_a_turn(self):
+        feed = EvidenceFeed()
+        evidence_id = "ev_" + "c" * 64
+
+        def worker(command, payload, timeout):
+            if payload["id"] == "task-1":
+                feed.publish({"evidence_id":evidence_id})
+                feed.close()
+                return {"findings":[],"followups":[{"track":"discovery","question":q,"decision":"d"} for q in ("first root","second root")]}
+            return {"findings":[],"followups":[]}
+
+        def discover(payload, timeout):
+            followups = [{"track":"discovery","question":"open facet","decision":"d",
+                          "requirement":{"need":"open facet","depth":1}}] if payload["question"] == "first root" else []
+            return {"findings":[],"followups":followups}
+
+        with tempfile.TemporaryDirectory() as d:
+            result = run(Path(d), "fixture", {"workers":1,"max_tasks":5}, worker=worker,
+                         discover=discover, evidence_feed=feed)
+            state = json.loads(Path(result["path"]).read_text())
+        tasks = state["tasks"]
+        self.assertEqual(tasks[3]["question"],"open facet")
+        self.assertTrue(tasks[4]["decision"].startswith("Evidence reconsideration"))
+        self.assertEqual(tasks[4]["input_evidence_ids"],[evidence_id])
+        self.assertIn("second root",{t["question"] for t in state["unstarted"]})
+
 if __name__=="__main__":
     unittest.main()
