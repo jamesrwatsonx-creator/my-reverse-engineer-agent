@@ -16,7 +16,7 @@ def inspect(path):
     def names(attr):
         return sorted(set(str(getattr(x,"name",x)) for x in getattr(binary,attr,[]) if str(getattr(x,"name",x))))
     result={"classification":"OBSERVED","sha256":before,"format":str(binary.format),
-            "architecture":str(binary.header.architecture),"entrypoint":int(binary.entrypoint),
+            "architecture":str(binary.abstract.header.architecture),"entrypoint":int(binary.entrypoint),
             "sections":names("sections"),"libraries":names("libraries"),
             "imports":names("imported_functions"),"exports":names("exported_functions"),
             "provider_version":lief.__version__,"functional_equivalence_verified":False}

@@ -3,11 +3,11 @@
   "review_date": "2026-11-25",
   "scope": "Default-branch latest commit queries and selected GitHub release tags. Not full history, package or runtime verification.; added twelve gap-closure sources with documentation and metadata review, no runtime verification.; upstream REA head refreshed; new catalog sources pending metadata scan.",
   "counts": {
-    "tracked": 179,
+    "tracked": 180,
     "head_observed": 113,
     "blocked": 5,
     "releases_observed": 20,
-    "not_checked": 61
+    "not_checked": 62
   },
   "records": [
     {
@@ -1811,6 +1811,16 @@
     },
     {
       "repository": "safety-research/agent-escape-bench",
+      "head_status": "NOT_CHECKED",
+      "head_sha": null,
+      "release_status": "NOT_CHECKED",
+      "release_tag": null,
+      "reviewed_sha": null,
+      "capability_review": "PENDING_DEEP_REVIEW",
+      "runtime_status": "NOT_RUN"
+    },
+    {
+      "repository": "lief-project/LIEF",
       "head_status": "NOT_CHECKED",
       "head_sha": null,
       "release_status": "NOT_CHECKED",
