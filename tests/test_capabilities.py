@@ -5,6 +5,7 @@ import tempfile
 import time
 import unittest
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -122,6 +123,9 @@ class PolicyTests(Base):
         with self.assertRaises(ValueError):
             cap.requirement({"need": "pdf", "facets": ["secret-target parser"]}, private)
         self.assertEqual(cap.public_query("pdf  table   extraction", private), "pdf table extraction")
+        # live Claude requirement rejected only for its comma (2026-12-02)
+        self.assertEqual(cap.public_query("Extract features, promises and requirements", private),
+                         "Extract features, promises and requirements")
 
     def test_gaps_composition_and_separation(self):
         r = self.discover({"github": fake([LIB]), "npm": fake([OCR])})
@@ -178,6 +182,29 @@ class JevTests(Base):
         budget = Decider("advisory", call=self.answer(), max_calls=1)
         self.discover({"github": fake([LIB])}, decider=budget)
         self.assertEqual(budget.metrics()["requests"], 1)
+
+    def test_metrics_score_agreement_per_item_and_usage(self):
+        d = Decider("shadow", call=lambda *a, **k: {"model": "m1", "usage": {"input_tokens": 7, "output_tokens": 2},
+                                                    "answers": {"a": {"type": "score", "score": 2.9, "confidence": 0.9},
+                                                                "b": {"type": "score", "score": 0.1, "confidence": 0.9}}})
+        d.score("search_relevance", {}, [{"id": "a"}, {"id": "b"}], {"a": 3, "b": 2})
+        m = d.metrics()
+        self.assertEqual(m["agreement_with_fallback"], "1/2")  # 2.9~3 agrees, 0.1 vs 2 differs
+        self.assertEqual((m["usage"], m["models"]), ({"input_tokens": 7, "output_tokens": 2}, ["m1"]))
+
+
+class McpRegistryTests(unittest.TestCase):
+    def test_phrase_without_hits_retries_longest_terms(self):
+        seen = []
+
+        def get_json(url, timeout, hosts):
+            q = parse_qs(urlparse(url).query)["search"][0]
+            seen.append(q)
+            return {"servers": [] if " " in q else [{"server": {"name": "io.x/" + q}}, {"server": {"name": "io.x/shared"}}]}
+        with patch.object(cap, "get_json", get_json):
+            names = [c["id"] for c in cap.search_mcp("pdf text extraction", 5, 5)]
+        self.assertEqual(seen, ["pdf text extraction", "extract", "text", "pdf"])
+        self.assertEqual(names, ["io.x/extract", "io.x/shared", "io.x/text", "io.x/pdf"])
 
 
 class CoordinatorTests(Base):

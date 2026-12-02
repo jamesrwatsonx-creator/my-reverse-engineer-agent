@@ -26,11 +26,33 @@ class ProviderTests(unittest.TestCase):
     def test_claude_envelope(self):
         from subprocess import CompletedProcess
         with patch.object(agent_worker,"executable",return_value="claude"),patch.object(agent_worker,"invoke",
-            return_value=CompletedProcess([],0,json.dumps({"result":'{"findings":[],"followups":[]}'}),"")) as call:
-            self.assertEqual(agent_worker.run("claude",{}),{"findings":[],"followups":[]})
+            return_value=CompletedProcess([],0,json.dumps({"result":'{"findings":[],"followups":[]}',"total_cost_usd":0.02}),"")) as call:
+            result=agent_worker.run("claude",{})
+            self.assertEqual((result["findings"],result["followups"],result["worker_usage"]["total_cost_usd"]),([],[],0.02))
             argv=call.call_args.args[0]
             self.assertIn("--strict-mcp-config",argv)
+            self.assertIn("discovery",json.loads(argv[argv.index("--json-schema")+1])["properties"]["followups"]["items"]["properties"]["track"]["enum"])
             self.assertNotIn("--dangerously-skip-permissions",argv)
+
+    def test_invalid_claude_result_names_cause_without_model_text(self):
+        from subprocess import CompletedProcess
+        with patch.object(agent_worker,"executable",return_value="claude"),patch.object(agent_worker,"invoke",
+            return_value=CompletedProcess([],0,json.dumps({"result":"```json\nsecret-model-text","total_cost_usd":0.1}),"")):
+            with self.assertRaises(ValueError) as e:
+                agent_worker.run("claude",{})
+        self.assertIn("JSONDecodeError",str(e.exception))
+        self.assertNotIn("secret-model-text",str(e.exception))
+
+    def test_structured_output_preferred_and_still_validated(self):
+        from subprocess import CompletedProcess
+        def envelope(structured):
+            return CompletedProcess([],0,json.dumps({"result":"prose, not JSON","structured_output":structured}),"")
+        with patch.object(agent_worker,"executable",return_value="claude"):
+            with patch.object(agent_worker,"invoke",return_value=envelope({"findings":[],"followups":[]})):
+                self.assertEqual(agent_worker.run("claude",{})["followups"],[])
+            bad={"findings":[],"followups":[{"track":"nowhere","question":"q","decision":"d"}]}
+            with patch.object(agent_worker,"invoke",return_value=envelope(bad)),self.assertRaises(ValueError):
+                agent_worker.run("claude",{})
 
 if __name__=="__main__":
     unittest.main()

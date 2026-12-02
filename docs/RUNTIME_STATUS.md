@@ -35,7 +35,9 @@ Fixture-scoped and pending independent review. Catalog `runtime_status` stays `N
 | Browser scenario, Playwright trace, OpenAPI | VERIFIED | 2 transactions; 16 trace events; 2 operations |
 | Static vs observed endpoints | PARTIAL | Literal URLs match. `API + "/path"` stays unresolved, so use runtime capture as the fallback |
 | Native function matching | PARTIAL | 293 symbol pairs; unnamed functions need byte or analyze_function observations |
-| Jev, Codex/Claude workers | NOT_QUALIFIED_LIVE | Mocked tests only; no live receipt |
+| Jev typed decisions | VERIFIED | Live `jev-1.14.0`, 150-280 ms per request; advisory ranking improved two compared runs and never changed a gate. [Receipt](qualification/jev-claude-live.json) |
+| Claude CLI worker | VERIFIED_WITH_LIMITATIONS | 4 bounded live runs: structured output, evidence exchange, concurrent discovery, depth-1 followups; 8 defects fixed |
+| Codex CLI worker | NOT_QUALIFIED_LIVE | Independent assignment: [CODEX_ASSIGNMENT.md](qualification/CODEX_ASSIGNMENT.md) |
 
 Windows-unavailable REA lanes (process capture, GDB/Rizin, packet, signal, firmware extraction, Wakaru, pwntools) remain Linux-only. The workbench gap engine, receipts, promotion and fast-check smoke now pass on Windows and run in the windows-provider CI job (root causes and fixes in [capability-discovery.json](qualification/capability-discovery.json)).
 

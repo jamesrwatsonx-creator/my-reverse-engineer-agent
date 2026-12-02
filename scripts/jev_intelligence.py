@@ -124,7 +124,7 @@ class Decider:
         if mode not in {"off","shadow","advisory"}:
             raise ValueError("Jev mode must be off, shadow or advisory")
         self.mode,self.max_calls,self.min_confidence,self.model,self.call,self.timeout=mode,max_calls,min_confidence,model,call,timeout
-        self.calls,self.log,self.cache,self.disabled=0,[],{},None
+        self.calls,self.log,self.cache,self.disabled,self.tokens,self.models=0,[],{},None,[0,0],set()
         import threading
         self.lock=threading.Lock()
 
@@ -146,6 +146,8 @@ class Decider:
                 raise ValueError("Invalid usage")
             with self.lock:
                 self.cache[key]=result
+                self.tokens=[self.tokens[0]+usage["input_tokens"],self.tokens[1]+usage["output_tokens"]]
+                self.models.add(str(result.get("model")))
             return result,"JEV",round((time.monotonic()-start)*1000)
         except Exception as exc:
             if isinstance(exc,RuntimeError):  # missing key: stop trying for this run
@@ -153,9 +155,14 @@ class Decider:
             return None,"FALLBACK:"+type(exc).__name__,round((time.monotonic()-start)*1000)
 
     def _record(self, decision, status, ms, fallback, jev, used):
+        if isinstance(jev,dict):  # scores agree per item on the same rounded label, not exact float equality
+            pairs=[(v,fallback.get(k)) for k,v in jev.items() if v is not None and fallback.get(k) is not None]
+            agrees=[round(a)==round(b) for a,b in pairs]
+        else:
+            agrees=[] if jev is None else [jev==fallback]
         with self.lock:
             self.log.append({"decision":decision,"status":status,"elapsed_ms":ms,"fallback":fallback,
-                             "jev":jev,"used":"jev" if used else "fallback","agrees":jev is None or jev==fallback})
+                             "jev":jev,"used":"jev" if used else "fallback","agrees":agrees})
 
     def choose(self, decision, state, options, fallback):
         """options: {id: short public description}; fallback: deterministic choice id."""
@@ -199,10 +206,13 @@ class Decider:
     def metrics(self):
         with self.lock:
             log=list(self.log)
+            tokens,models=list(self.tokens),sorted(self.models)
         jev=[x for x in log if x["status"] in {"JEV","LOW_CONFIDENCE"}]
+        items=[a for x in jev for a in x["agrees"]]
         return {"mode":self.mode,"requests":self.calls,"decisions":len(log),
                 "jev_answers":len(jev),"used_jev":sum(x["used"]=="jev" for x in log),
-                "agreement_with_fallback":sum(x["agrees"] for x in jev),
+                "agreement_with_fallback":f"{sum(items)}/{len(items)}",
+                "usage":{"input_tokens":tokens[0],"output_tokens":tokens[1]},"models":models,
                 "mean_jev_ms":round(sum(x["elapsed_ms"] for x in jev)/len(jev)) if jev else None,
                 "fallback_reasons":sorted({x["status"] for x in log if x["status"].startswith("FALLBACK")}),
                 "note":"Usefulness is agreement and changed selections against the deterministic baseline, not request speed."}

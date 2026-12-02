@@ -26,7 +26,7 @@
   "sources": [
     {"source": "treg", "contract": "GET https://treg.to/catalog/search?q= (documented open catalog route, anonymous); inspect GET /catalog/endpoints/{id}", "status": "LIVE_VERIFIED", "execution": "Not performed. Calls need a treg account token or wallet payment and are billed unless a verified free public route applies; the gate labels every treg lead REQUIRES_ACCOUNT_AND_BILLING and never composes it by default.", "content_warning": "treg's llms.txt addresses agents with install and sign-in instructions; treated as data and not followed."},
     {"source": "skills_sh", "contract": "GET https://skills.sh/api/search?q= (used by the official skills CLI, vercel-labs/skills src/sources/search.ts); every term must match", "status": "LIVE_VERIFIED", "execution": "No install; skill text is untrusted until reviewed."},
-    {"source": "mcp_registry", "contract": "GET /v0.1/servers?search=&limit=&version=latest (official OpenAPI docs/reference/api/openapi.yaml); inspect /v0.1/servers/{name}/versions/latest", "status": "LIVE_VERIFIED", "execution": "No server configured or started."},
+    {"source": "mcp_registry", "contract": "GET /v0.1/servers?search=&limit=&version=latest (official OpenAPI docs/reference/api/openapi.yaml); inspect /v0.1/servers/{name}/versions/latest. search is a name substring match: multi-word phrases return 0, so the adapter retries the three longest terms (fixed 2026-12-02, jev-claude-live.json)", "status": "LIVE_VERIFIED", "execution": "No server configured or started."},
     {"source": "github", "contract": "gh search repos --json fullName,description,url,stargazersCount,updatedAt,isArchived; inspect gh api repos/{owner}/{repo}", "status": "LIVE_VERIFIED", "requires": "authenticated gh CLI (existing host login)"},
     {"source": "npm", "contract": "GET https://registry.npmjs.org/-/v1/search?text=&size=; inspect /{name}/latest", "status": "LIVE_VERIFIED"},
     {"source": "huggingface", "contract": "GET https://huggingface.co/api/models?search=&limit=&sort=downloads&direction=-1; inspect /api/models/{id}", "status": "LIVE_VERIFIED"},
@@ -62,12 +62,12 @@
   "benchmarks": {
     "per_source_ms": {"local_inventory_first_scan": 1422, "github": "1094-1313", "skills_sh": "578-1172", "mcp_registry": "313-360", "treg": "344-360", "npm": "203-453"},
     "discovery_run_total_ms": "406 (cached) to 3110",
-    "jev": "not measured: no live Jev answer was possible without TYPESAFE_API_KEY. Usefulness metrics (agreement with fallback, changed selections, mean latency) are recorded per run once the key is present."
+    "jev": "measured live 2026-12-02 in jev-claude-live.json: 150-280 ms per request, about 7.8k tokens per 9-request discovery run, jev-1.14.0"
   },
   "regression_tests": "tests/test_capabilities.py: cost gate and zero-cost composition, untrusted instruction text, malformed/timeout/unavailable providers, duplicate discovery cache and candidate merging, authorization refusals, private-content query rejection, Jev advisory/shadow/low-confidence/invalid/missing-key/budget fallbacks, coordinator delivery, gap follow-ups, disabled discovery, outcome-first mode",
   "blockers": [
-    "Jev live qualification requires TYPESAFE_API_KEY in the process environment (not present on this host).",
-    "No reasoning-model worker (Claude or Codex) was used to formulate requirements in these runs; the fixture worker stands in. A live worker run consumes usage and was not performed.",
+    "Resolved 2026-12-02: Jev qualified live (jev-claude-live.json).",
+    "Resolved for Claude 2026-12-02: live Claude worker formulated discovery requirements (jev-claude-live.json). Codex remains unqualified live.",
     "Ranking quality without Jev is lexical: several qualified leads are weak (for example style configs matching 'javascript static analysis')."
   ],
   "learning_candidates": [

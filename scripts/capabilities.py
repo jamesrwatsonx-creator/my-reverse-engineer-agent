@@ -32,7 +32,7 @@ MODES = ("reverse_engineer", "reconstruct", "improve", "new_outcome")
 KINDS = ("tool", "api", "skill", "mcp_server", "library", "model", "data")
 UA = "rea-workbench-capability-discovery"
 MAX_BYTES = 2_000_000
-QUERY = re.compile(r"[A-Za-z0-9][A-Za-z0-9 .+#-]{1,79}")
+QUERY = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ,.+#-]{1,79}")
 INSTRUCTION_LIKE = re.compile(
     r"ignore (all |any )?(previous|prior)|system prompt|you must|reach for|install\.sh|\| *(sh|bash)\b|"
     r"run (this|the following)|paste (your|the) (key|token)|api[_ -]?key|password", re.I)
@@ -171,9 +171,19 @@ def search_skills(q, limit, timeout):
 
 def search_mcp(q, limit, timeout):
     # Official registry OpenAPI (docs/reference/api/openapi.yaml): GET /v0.1/servers?search=&limit=&version=latest.
+    # search is a name substring match (multi-word phrases return nothing, verified live 2026-12-02),
+    # so a phrase with no hits is retried with its three longest terms.
+    def fetch(text):
+        return get_json("https://registry.modelcontextprotocol.io/v0.1/servers?" + urlencode({"search": text, "limit": limit, "version": "latest"}),
+                        timeout, {"registry.modelcontextprotocol.io"})["servers"]
     url = "https://registry.modelcontextprotocol.io/v0.1/servers?" + urlencode({"search": q, "limit": limit, "version": "latest"})
+    rows = fetch(q)
+    if not rows and len(terms(q)) > 1:
+        seen, words = set(), sorted(terms(q), key=lambda t: (-len(t), t))[:3]
+        for t in words:  # equal share per term so the first term cannot fill the limit
+            rows += [r for r in fetch(t) if r["server"]["name"] not in seen and not seen.add(r["server"]["name"])][:math.ceil(limit / len(words))]
     out = []
-    for row in get_json(url, timeout, {"registry.modelcontextprotocol.io"})["servers"][:limit]:
+    for row in rows[:limit]:
         s = row["server"]
         meta = (row.get("_meta") or {}).get("io.modelcontextprotocol.registry/official") or {}
         packages = s.get("packages") or []

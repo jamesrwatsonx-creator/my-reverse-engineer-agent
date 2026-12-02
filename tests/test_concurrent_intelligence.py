@@ -113,5 +113,31 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
         result=local_worker([sys.executable,"-c","import json,sys; p=json.load(sys.stdin); print(json.dumps({'findings': [], 'followups': [], 'echo': p['target']}))"],{"target":"fixture"},5)
         self.assertEqual(result["echo"],"fixture")
 
+    def test_worker_failure_cause_is_recorded(self):
+        cmd=[sys.executable,"-c","import sys; print('worker-error: ValueError: Invalid worker response', file=sys.stderr); sys.exit(1)"]
+        with self.assertRaises(RuntimeError) as e:
+            local_worker(cmd,{},5)
+        self.assertIn("Invalid worker response",str(e.exception))
+
+    def test_worker_output_is_utf8_on_every_platform(self):
+        # Runs agent_worker.main with a stubbed provider; on Windows the pipe default was cp1252.
+        scripts=str(Path(__file__).resolve().parents[1]/"scripts")
+        code=("import sys; sys.path.insert(0,%r); import agent_worker as w; "
+              "w.run=lambda *a: {'findings':[],'followups':[],'text':'\\u2192 \\u2013 \\u2019'}; "
+              "sys.argv=['w','--provider','claude']; w.main()") % scripts
+        self.assertEqual(local_worker([sys.executable,"-c",code],{},10)["text"],"→ – ’")
+
+    def test_discovery_followups_are_not_starved_by_model_tasks(self):
+        def worker(command, payload, timeout):
+            ups=[{"track":"discovery","question":"need "+str(i),"decision":"d"} for i in range(3)] if payload["id"]=="task-1" else []
+            return {"findings":[],"followups":ups}
+        with tempfile.TemporaryDirectory() as d:
+            # workers=1: task-1 finishes before the next dispatch, so its discovery followups compete with 9 queued tasks
+            result=run(Path(d),"fixture",{"workers":1,"max_tasks":5},worker=worker,
+                       discover=lambda payload, timeout: {"findings":[],"followups":[]})
+            state=json.loads(Path(result["path"]).read_text())
+        tracks=["discovery" if t["track"]=="discovery" else "model" for t in state["tasks"]]
+        self.assertEqual(tracks,["model","discovery","model","discovery","model"])  # neither kind starves the other
+
 if __name__=="__main__":
     unittest.main()
