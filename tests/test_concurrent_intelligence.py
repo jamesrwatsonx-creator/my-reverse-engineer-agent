@@ -110,6 +110,31 @@ class ConcurrentIntelligenceTest(unittest.TestCase):
         self.assertEqual(state["shared_evidence"], [])
         self.assertEqual(result["tasks"], 2)
 
+    def test_reconsideration_receives_prior_findings_even_if_evidence_arrived_first(self):
+        feed = EvidenceFeed()
+        engineering_ran = threading.Event()
+        evidence_id = "ev_" + "d" * 64
+
+        def worker(command, payload, timeout):
+            if payload["id"] == "task-1":
+                feed.publish({"evidence_id": evidence_id})
+                feed.close()
+                engineering_ran.wait(5)
+                time.sleep(0.3)  # Keep product running while other work can finish.
+                return {"findings":[finding("Prior product assessment", payload["decision"])], "followups":[]}
+            if payload["decision"].startswith("Engineering evidence review"):
+                engineering_ran.set()
+            return {"findings":[], "followups":[]}
+
+        with tempfile.TemporaryDirectory() as d:
+            result = run(Path(d), "fixture", {"workers":2,"max_tasks":16}, worker=worker, evidence_feed=feed)
+            state = json.loads(Path(result["path"]).read_text())
+        product = next(t for t in state["tasks"] if t["id"] == "task-1")
+        revisit = next(t for t in state["tasks"] if t["track"] == "product" and t["decision"].startswith("Evidence reconsideration"))
+        self.assertLessEqual(product["finished_at"], revisit["started_at"])
+        self.assertIn("task-1-0", revisit["input_finding_ids"])
+        self.assertIn(evidence_id, revisit["input_evidence_ids"])
+
     def test_real_subprocess_json_contract(self):
         result=local_worker([sys.executable,"-c","import json,sys; p=json.load(sys.stdin); print(json.dumps({'findings': [], 'followups': [], 'echo': p['target']}))"],{"target":"fixture"},5)
         self.assertEqual(result["echo"],"fixture")

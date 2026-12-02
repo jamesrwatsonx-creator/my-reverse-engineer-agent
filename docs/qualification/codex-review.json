@@ -1878,7 +1878,8 @@
           "priority": "essential",
           "input_evidence_ids": [
             "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
-          ]
+          ],
+          "prior_finding_available": false
         },
         {
           "id": "task-25",
@@ -1886,9 +1887,11 @@
           "priority": "essential",
           "input_evidence_ids": [
             "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a"
-          ]
+          ],
+          "prior_finding_available": true
         }
       ],
+      "reconsideration_defect": "Product reconsideration started 15.09 seconds before the first product output. Experience reconsideration received its earlier findings. Final regression verifies that reconsideration waits for prior findings while ready engineering work proceeds.",
       "coalesced_discovery": [
         {
           "task": "task-11",
@@ -2013,6 +2016,7 @@
     "corrections": [
       "Scope as-is reuse to passing reviewed fixtures. Keep estimated facets and components consistent with the selected build, adapt, or compose plan.",
       "Avoid repeating an attempted facet query and keep discovery-proposed fixture design optional while preserving it in the queue.",
+      "Wait for earlier same-track responses before dispatching evidence reconsideration. Do not consume limited slots on optional work while an essential reconsideration is waiting.",
       "Keep TypeSafe key out of worker, REA and catalog subprocess environments. Reject it from outbound queries, enforce the same privacy check for legacy GitHub searches, and keep local inventory metadata out of Jev judgments.",
       "Constrain GitHub search and skill enrichment to public repositories. Reject instruction-like metadata before semantic deduplication and omit external exception text from provider status.",
       "Count cache hits and measure actual request latency separately from successful judgment count and budget fallbacks."
@@ -2025,7 +2029,7 @@
       "Use bounded supervised practical investigations with explicit acceptance and review. The fixture does not support unattended completeness claims."
     ],
     "regression": {
-      "local": "99 tests, 98 passed and one skipped because fast-check is absent locally. Real REA and opt-in public discovery passed.",
+      "local": "100 tests, 99 passed and one skipped because fast-check is absent locally. Real REA and opt-in public discovery passed.",
       "audits": "Workbench validation, qualification and runtime-smoke gap audits, and four-item learning audit structurally valid. No functional equivalence or promotion.",
       "ci_workflow": "WorkBench structural and smoke tests, Ubuntu test and Windows windows-provider jobs for the published commit."
     },
