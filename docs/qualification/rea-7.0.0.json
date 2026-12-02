@@ -1,0 +1,201 @@
+{
+  "receipt_kind": "host-qualification",
+  "note": "Sanitized host qualification on owned fixtures. Not an adapter receipt (registry/receipt_schema.json) and not catalog promotion; independent review is still required. Paths are replaced by <FIXTURES> (fixtures/qualification/rea7) and <WORK> (a disposable scratch directory).",
+  "date_utc": "2026-12-02",
+  "session": "Claude Code 2.1.334 (claude-opus-5-5), MCP client claude-code",
+  "host": {
+    "os": "Windows 11 Pro 10.0.26300 x64",
+    "shell": "Windows PowerShell 5.1 and Git Bash",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "python": "3.11.9 (.runtime-venv)",
+    "jdk": "OpenJDK 25.0.5 LTS",
+    "ghidra": "12.2 PUBLIC via GHIDRA_INSTALL_DIR (application.java.min=25)",
+    "compiler": "MSVC 2022 Community (cl /O1 /GS- /Zi), used only to build owned fixtures",
+    "browser": "Google Chrome; REA reported Chromium 158.0.8127.89"
+  },
+  "rea": {
+    "package": "rea-agents 7.0.0 (npm latest 7.0.0)",
+    "node_engines": "^22.23.4 || ^24.22.1 || >=26.12.1",
+    "upstream_release": "rea-agents-7.0.0 at fc6867c5145d81031fe7637a56b75e4b720f20c9 (2026-11-30)",
+    "upstream_main_observed": "7d8c7666904d7bee786874a2e3f538ad412e77f3 (2026-12-02); commits after the release tag not reviewed"
+  },
+  "classification_key": {
+    "VERIFIED": "Executed on the owned fixture and the result was checked against an independent expectation.",
+    "PARTIAL": "Executed, but a stated limitation prevents the full intended result.",
+    "BLOCKED": "Not executable on this host as configured.",
+    "NOT_QUALIFIED_LIVE": "Only mocked or structural tests exist; no live receipt."
+  },
+  "scope": "controlled-owned-fixture results; they do not establish general-purpose or production capability on real targets",
+  "fixtures": {
+    "<FIXTURES>/jsapp/main.js": "5225aa68d217ef109c6228ecc745136cc1b29ea06a30719f906446db99697af2",
+    "<FIXTURES>/jsapp/package.json": "672b536b06e9cf98c239e3389db2dd0f285828b3c012c59b0447c94755eb5dc7",
+    "<FIXTURES>/jsapp-literal/main.js": "ae0584ad2d56bd79f233b1d78c5b61487be6e1247e64e6588027b3afb088fbf6",
+    "<FIXTURES>/native/v1.c": "e6006df0a416f0cdc7b546c1b186e27cbc1ef71cbcd03045548e45dd5bc2d935",
+    "<FIXTURES>/native/v2.c": "9d9df2ed497adc4003b70c58326f625e52679e2d5d77356ac0c0abcb640f1917",
+    "<FIXTURES>/web/index.html": "f44565596e267d52c988ddadf3fa99413216cdc8583655a07822a89b32cf95f4",
+    "<FIXTURES>/web/api/items/42": "ed62d26b62b6207b22a433590a71e5a4ce61062a7ebd097ea4b72b0ea29fd033",
+    "<FIXTURES>/web/openapi.json": "7815407b0a4e4e70f6d9891a846ec324727da90aa2a8b20ed243537025f53462",
+    "<FIXTURES>/web/record_trace.js": "b55b03d535be7d21bff12aa344d8b5eec73338daced5dd05ce3e68a95805aaea"
+  },
+  "results": [
+    {
+      "capability": "REA live MCP session and skill alignment",
+      "status": "VERIFIED",
+      "method": "MCP binary_session {expected_package_version: \"7.0.0\", refresh_candidates: true}",
+      "observed": {"package": "rea-agents 7.0.0", "server": "rea 7.0.0", "mcp_sdk": "2.4.0", "protocol": "2026-07-28",
+                   "mcp_tools": 274, "cli_commands": 217, "mcp_prompts": 6,
+                   "catalog_combined_sha256": "982808a2c693f75dcd9dcad9bd78a1384c4320648272550e85226f6f6309fa75",
+                   "skill": "reverse-engineer-anything expected_version 63", "alignment": "aligned",
+                   "ghidra_candidate": "available"},
+      "limitations": ["MCP calls were not individually timed by the host."]
+    },
+    {
+      "capability": "Ghidra native decompilation with independent behavioral verification",
+      "status": "VERIFIED",
+      "method": "cl /O1 /GS- /Zi <FIXTURES>/native/v1.c; MCP open_binary {provider_id: ghidra}; search_bytes 355A5A0000 (xor eax,0x5a5a); procedure_pseudo_code 0x1400073d4 {detail: complete}",
+      "observed": {"binary_sha256": "1e4a7cbb93d60ea86e62a34e4a54c317b976dfc47062da4bd1684ca3ca11357f",
+                   "provider": "ghidra 12.2", "function": "FUN_1400073d4 (RVA 0x73d4)",
+                   "pseudocode": "uVar1 = 7; for (; *param_1 != 0; param_1++) uVar1 = uVar1 * 0x1f + *param_1; return uVar1 ^ 0x5a5a;",
+                   "evidence_id": "ev_d7c23a0eff5a19790741d40513796a5cf41ff2da38d2ca8ae809ec125b234e8a",
+                   "independent_check": "v1.exe abc printed 326817; a Python reimplementation of the pseudocode returned 326817 for 'abc' and 2074303695 for the value observed by Frida",
+                   "rea_doctor_ghidra": "all ghidra checks healthy, 1420 ms",
+                   "build_seconds": 6.7},
+      "limitations": ["MSVC output is not byte-reproducible; rebuild and recheck behavior rather than the binary hash.",
+                      "The /Zi PDB was not applied in this REA Ghidra session; user functions appeared as FUN_ names and were located by a unique constant.",
+                      "Fixture is 2 small functions in a statically linked CRT; not evidence of decompilation quality on optimized or obfuscated production code."]
+    },
+    {
+      "capability": "Frida runtime instrumentation",
+      "status": "VERIFIED",
+      "method": "MCP list_frida_devices; start_frida_session {mode: spawn, device_id: local, program: <WORK>/v1.exe, argv: [\"abc\"]}; load_frida_script (Interceptor.attach at module base + 0x73d4); resume_frida_session; frida_session_status; close_frida_session",
+      "observed": {"devices": ["local", "socket", "barebone"], "frida_npm": "17.23.2 (bundled in rea-agents)",
+                   "native_binding": "build/frida_binding.node present (135663104 bytes)",
+                   "hook_message": {"arg": "abc", "ret": 326817},
+                   "evidence_id": "ev_19f07b9b78339f5b925a8d462b5baaea2f83c184b3f6d0f3579aa2c7869975c3"},
+      "limitations": ["The npm install-script warning is not blocking: frida/scripts/install.js exits 0 when build/frida_binding.node already exists.",
+                      "REA argv holds program arguments only. Passing the program path as argv[0] shifts every argument by one (observed: argv[1] became the executable path).",
+                      "close_frida_session reports target_state unknown by design; REA never kills the target."]
+    },
+    {
+      "capability": "JavaScript application analysis and semantic tracing",
+      "status": "VERIFIED",
+      "method": "MCP analyze_javascript_application {input_path: <FIXTURES>/jsapp, detail: complete}; trace_javascript_semantics {application: {kind: retained-evidence, evidence_id}, query: {seed: {kind: semantic-node, node_id: <loadItem parameter id>}, direction: forward-influence}}; CLI rea trace-javascript-semantics <request.json> with the complete record inline",
+      "observed": {"graph": "10 nodes, 10 edges", "semantic": "78 nodes, 70 relations, 28 unknowns",
+                   "trace": "status partial, 15 nodes, 14 relations, 2 functions, 5 relevant unknowns: loadItem.id -> buildUrl(id) parameter -> path -> return -> url -> fetch argument",
+                   "trace_evidence_id": "ev_cdbd32d542abd620e98a40af6c41366e21a1d889a9dc0f4e27fdc75d0a161d47",
+                   "cli_trace_ms": 2117,
+                   "previous_failure_cause": "query shape is hidden by the compact MCP input profile: it requires {seed: {kind, ...}, direction}. Working seed kinds: semantic-node {node_id}, literal {value}; function requires fingerprint_sha256."},
+      "limitations": ["The trace stops at the fetch call as a dynamic-call unknown; static reachability is not runtime execution.",
+                      "CLI trace accepts the complete record inline or a retained-evidence reference with --evidence-bundle, not an evidence-file path."]
+    },
+    {
+      "capability": "Pipeline complete-evidence acquisition (scripts/pipeline_runner.py via scripts/rea_evidence.py)",
+      "status": "VERIFIED",
+      "method": "python scripts/pipeline_runner.py --slug <temp> --target 'owned fixture' --rea-artifact <FIXTURES>/jsapp --intelligence-config <deterministic fixture worker>",
+      "observed": {"command": "rea analyze-javascript-application <FIXTURES>/jsapp --detail complete --json --no-retain",
+                   "evidence_delivery": "COMPLETE", "bytes": 171150,
+                   "sha256": "a045f66e6d1a2505b537734f3867760c41f6e1a5042a02a30435fc466ba9ce1c",
+                   "evidence_id": "ev_0fc29e6f0ee697169d4a544c536cd2306218b9df40ee597428b617ab333dc61a",
+                   "structural_checks": "classify(): operation, predicate, evidence_id form, graph nodes/edges lists, no delivery/summary envelope; REA inspect-analysis-view re-admission returned parent_digest equal to evidence_id; stored bytes hash equals stdout hash",
+                   "analysis_coverage": "application complete, not truncated; semantic status unknown (as REA reports), no truncation or omission",
+                   "prior_behaviour": "the old command (no --detail) exited 0 with a 12 KB agent-budget-summary and retained the 171 KB Evidence in the private REA cache",
+                   "pipeline_ms": 6775},
+      "limitations": ["The raw evidence embeds the local input path and is not committed.",
+                      "evidence_id depends on the analyzed input path, so the same fixture at another path yields a different identifier."]
+    },
+    {
+      "capability": "Live evidence delivery to concurrent tracks",
+      "status": "VERIFIED",
+      "method": "Same pipeline run; deterministic FIXTURE worker that only reports which evidence its dispatch snapshot carried (no analysis, no model).",
+      "observed": {"coordinator_tasks": 17, "unstarted": 0, "feed": "closed",
+                   "tracks_with_completed_task_carrying_evidence": ["construction", "ecosystem", "engineering", "evolution", "experience", "gauntlet", "product"]},
+      "limitations": ["Delivery is a compact digest (counts, up to 50 endpoints and functions, path, hash, evidence_id); workers that need more must read the referenced file.",
+                      "The pipeline's observation-based product_understanding classifier does not consume REA evidence.",
+                      "Before this change no REA evidence reached any track; it is now delivered at dispatch, and tracks that ran earlier receive one bounded reconsideration task within max_tasks."]
+    },
+    {
+      "capability": "Browser scenario capture",
+      "status": "VERIFIED",
+      "method": "python -m http.server 8765 --bind 127.0.0.1 in <FIXTURES>/web; MCP capture_browser_scenario {browser: {mode: launch, executable_path: <Chrome>}, start_url: http://127.0.0.1:8765/index.html, actions: [click role=button name=Load, wait 500 ms], capture: {network: {response_body: true}}, detail: summary}",
+      "observed": {"browser": "Chromium 158.0.8127.89, provider-owned process, terminated on cleanup",
+                   "steps": "3 completed", "transactions": "2 (document, fetch /api/items/42), both 2xx",
+                   "duration_ms": 2144,
+                   "evidence_id": "ev_4ecaf37059f736094ad125dbd23dc84894b38b0e032219727b50baa43d3fde89"},
+      "limitations": ["Single loopback page; request causality is not inferred by REA."]
+    },
+    {
+      "capability": "Playwright trace inspection",
+      "status": "VERIFIED",
+      "method": "node <FIXTURES>/web/record_trace.js <rea-agents playwright-core 1.65.1> <WORK> <Chrome>; MCP inspect_playwright_trace {path: <WORK>/trace.zip, view: events network+action-before}",
+      "observed": {"trace_sha256": "e98b068f762fc699e09551553617a00299197047374796ae612ecce4a8da9fbc",
+                   "events": "16 (5 action-before, 5 action-after, 1 console, 2 network, 3 screenshots), 0 diagnostics",
+                   "actions": ["newPage", "goto", "click internal:role=button[name=\"Load\"i]", "waitForSelector", "textContent"],
+                   "network": ["GET /index.html 200", "GET /api/items/42 200"],
+                   "recording_ms": 1371,
+                   "evidence_id": "ev_954e125482c7f7cb7e987f65130895845016c333157405bdb745e088f8e4357b"},
+      "limitations": ["Trace and HAR bytes are regenerated per run and not committed; DOM and resource contents are not analyzed by REA."]
+    },
+    {
+      "capability": "OpenAPI contract inspection",
+      "status": "VERIFIED",
+      "method": "MCP inspect_api_contract {path: <FIXTURES>/web/openapi.json, view: api-contract operations}",
+      "observed": {"source_sha256": "7815407b0a4e4e70f6d9891a846ec324727da90aa2a8b20ed243537025f53462",
+                   "operations": ["GET /api/items/{id} (/paths/~1api~1items~1{id}/get)", "POST /api/items (/paths/~1api~1items/post)"],
+                   "evidence_id": "ev_023c3f3c5d3c24f7c6311a975f49ef447eaeec71cbf7cef9c844286d8c75085b"},
+      "limitations": ["Structural inventory only; references, schemas and security are not analyzed. GraphQL not tested."]
+    },
+    {
+      "capability": "Static and observed endpoint comparison",
+      "status": "PARTIAL",
+      "method": "MCP inspect_web_network_capture {format: har} on the recorded HAR; compare_static_and_observed_endpoints with retained application and capture Evidence",
+      "observed": {"har_sha256": "64240161fa5e40d721666e5a054269f458b02ba71c0bffff7cf56a84f7eff3d9",
+                   "constant_concatenation_fixture": "3 static endpoints, all unknown/partial-target, 0 matched (evidence ev_80a5a1fea42df25e99afc5c93cc2c6687777942fe45c6da7679855ce5c7e3cb6)",
+                   "literal_url_fixture": "/api/items/42 matched; /api/admin/stats not-observed-in-capture; 1 observed group without static match (evidence ev_c4a929ec1bc2f9c74dad34c570052d8b3dca96e9d2e5ffb3efe95e4ab29422fc)"},
+      "limitations": ["URLs built as const + string (API + \"/path\") stay partial in REA 7.0.0 endpoint extraction and cannot match. REA keeps the expression text; the pipeline digest reports these as unresolved_endpoints instead of folding constants.",
+                      "Fallback: treat runtime capture (browser scenario or HAR) as authoritative for those requests, and use trace_javascript_semantics with a literal seed on the path fragment to locate the composing code."]
+    },
+    {
+      "capability": "Native function matching",
+      "status": "PARTIAL",
+      "method": "list_procedures {detail: summary} for v1.exe and v2.exe (v2 changes only the xor constant); match_native_functions with both retained inventories",
+      "observed": {"functions_each": 2724, "matched": 293, "only_left": 2391, "only_right": 2391, "unresolved": 12,
+                   "left_byte_fingerprints": 0, "right_byte_fingerprints": 0,
+                   "evidence_id": "ev_fc3473ae797ff5ffa6bc8cd3a7e6f04766bdfab6702335998083a57ed16b105e"},
+      "limitations": ["Without observations only unique exact symbols pair; FUN_ names stay unpaired, so the changed function was not isolated.",
+                      "Supported route, not yet exercised: supply left_observations/right_observations from read_bytes or analyze_function Evidence, then compare_functions on dossier pairs."]
+    },
+    {
+      "capability": "LIEF structural native parser (previous qualification)",
+      "status": "VERIFIED",
+      "method": "tests/test_provider_integration.py::test_real_native_parser",
+      "observed": {"lief": "0.17.6", "ci_run": "GitHub Actions 46831449159: test and windows-provider jobs success (2026-12-02)",
+                   "local_windows": "passed 2026-12-02 in .runtime-venv"},
+      "limitations": ["Parses the CI/host Python interpreter only; structural evidence, not feature proof."]
+    },
+    {
+      "capability": "Jev typed decisions (previous work)",
+      "status": "NOT_QUALIFIED_LIVE",
+      "method": "tests/test_jev_intelligence.py (mocked client)",
+      "observed": {"tests": "3 passed locally", "doctor": "TYPESAFE_API_KEY not present; no network request made"},
+      "limitations": ["No live call, latency, cost or decision-quality comparison exists."]
+    },
+    {
+      "capability": "Codex and Claude reasoning workers (previous work)",
+      "status": "NOT_QUALIFIED_LIVE",
+      "method": "tests/test_provider_integration.py::test_claude_envelope (mocked subprocess); runtime_setup.py doctor",
+      "observed": {"codex": "codex-cli 0.173.0 available", "claude": "2.1.334 available"},
+      "limitations": ["No receipt of runtime_setup.py probe exists; a live probe consumes usage and was not run here."]
+    }
+  ],
+  "host_restrictions": {
+    "windows_unavailable_in_rea": ["capture_process_scenario", "start_gdb_session", "start_rizin_debug_session", "inspect_binary_layout", "inspect_recorded_crash", "inspect_packet_capture", "inspect_packet_fields", "decode_signal_recording", "extract_firmware", "inspect_firmware_regions", "recover_javascript_sources", "inspect_evm_interface", "macOS-only native tools", "Hopper"],
+    "not_configured": ["IDA (REA_IDA_MCP_CONFIG)", "Kuna (REA_KUNA_COMMAND)", "adb", "apktool", "jadx-headless-mcp", "JEB", "WABT"],
+    "fallback": "Run those lanes on a Linux x64 host or CI runner with the provider REA names in its remediation; do not emulate them on Windows.",
+    "workbench_windows_gaps": "tests/test_runtime.py, tests/test_gap_engine.py and one tests/test_intelligence.py case fail on Windows at commit 7870686 before this change. Observed causes: receipts.write_json renames a file that is still open (WinError 32) and write_lock imports POSIX fcntl; a 'Receipt input hash mismatch' and the test_intelligence audit failure were not diagnosed (CRLF checkout is suspected, unverified). The gap engine and adapter receipts are qualified on Linux CI only."
+  },
+  "learning_candidates": [
+    "Over-budget REA results are summaries unless --detail complete is requested; verify delivery structurally and with REA re-admission, never by exit code or size.",
+    "Compact MCP schemas can hide nested query shapes; read the validation error's expected fields instead of guessing."
+  ]
+}

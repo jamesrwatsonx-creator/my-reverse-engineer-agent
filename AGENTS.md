@@ -76,7 +76,7 @@ Read docs/ADVANCED_ANALYSIS.md before selecting providers. Prefer current upstre
 
 ## Runtime Verification Status
 
-Fast-check, Kaitai, Z3 and PM4Py have reviewed local `SMOKE_PASSED` receipts. Other providers remain `NOT_RUN`. See docs/RUNTIME_STATUS.md for exact pins and receipts.
+Fast-check, Kaitai, Z3 and PM4Py have reviewed local `SMOKE_PASSED` receipts. Other providers remain `NOT_RUN`; REA 7.0.0 and Ghidra 12.2 have a fixture-scoped host qualification (docs/qualification/rea-7.0.0.json) awaiting independent review. See docs/RUNTIME_STATUS.md for exact pins and receipts.
 
 Keep `provider_execution_allowed` false in the pure planner. Use docs/ADAPTER_CONTRACT.md to run a selected adapter after explicit fixture authorization, version, freshness and license checks. Append the receipt and its digest to the canonical gap attempt. Run the gap audit at handoff. A smoke PASS covers tool invocation and preserves both gap status axes. A scoped `VERIFIED_ALTERNATIVE` needs a held-out receipt and evidence and may leave knowledge UNKNOWN. Runtime promotion records a candidate in LEARNING_DELTA and keeps the existing independent review, regression and transfer gates.
 
@@ -88,6 +88,8 @@ During authorized investigation, cross-reference a proportionate set of comparab
 
 ## Local provider adapters
 Use runtime_setup.py to qualify the local host; dependency installation is explicit and isolated. Built-in CLI workers are provisional until a real probe succeeds. Only pass sanitized approved context; do not assume CLI read-only filesystem settings restrict external MCPs. Review host connector configuration before live runs. Native LIEF evidence is structural, not proof of feature implementation. Keep provider selection/promotion and independent verification gates intact.
+
+REA evidence acquisition: use scripts/rea_evidence.py (pipeline default). Never label a REA budget summary, cache-retained result, paged view or file of unverified identity as complete evidence; completeness requires the structural check plus REA re-admission. The installed REA version must equal the registry pin (7.0.0), otherwise requalify. Host qualification is not catalog promotion. See docs/qualification/rea-7.0.0.json for fixture-scoped results and PARTIAL/BLOCKED lanes.
 
 ## Optional Jev acceleration
 Use Jev for bounded typed judgments, not original reasoning or evidence verification. Default off; shadow scheduling only until measured against the unchanged baseline. Preserve all observations and deterministic authorization rules. Use approved public/minimized context only. Review existing jev-guard and jev-ultrafast as candidate integrations; never silently install user-global hooks or require an additional text-model key. Actual provider failures fall back to baseline. Do not claim speedup from API availability.

@@ -20,4 +20,23 @@ python adapters/fastcheck_adapter.py --slug runtime-smoke --gap-id fast-check --
 python scripts/gap_engine.py audit --slug runtime-smoke
 ```
 
+## REA 7.0.0 host qualification (2026-12-02, Windows 11)
+
+Fixture-scoped and pending independent review. Catalog `runtime_status` stays `NOT_RUN`. Full receipt: [qualification/rea-7.0.0.json](qualification/rea-7.0.0.json). Fixtures: [fixtures/qualification/rea7](../fixtures/qualification/rea7).
+
+| Lane | Result | Fixture observation |
+|---|---|---|
+| MCP session and skill alignment | VERIFIED | rea-agents 7.0.0, 274 MCP tools, skill version 63, aligned |
+| Ghidra 12.2 decompilation | VERIFIED | Recovered `h=7; h=h*0x1f+c; return h^0x5a5a`, matching program output, a Python reimplementation and a Frida hook |
+| Frida instrumentation | VERIFIED | Spawn, hook and resume; the hook returned 326817 for `abc`. `argv` holds arguments only |
+| JS analysis and semantic trace | VERIFIED | 14-relation trace from a `semantic-node` seed; reproduced with the CLI and an inline record |
+| Pipeline complete evidence | VERIFIED | `--detail complete`; exact bytes; REA re-admission; 171150 bytes (the old command saved a 12 KB summary) |
+| Live delivery to tracks | VERIFIED | Product, experience, evolution, ecosystem, gauntlet, construction and engineering tasks carried the evidence (deterministic fixture worker) |
+| Browser scenario, Playwright trace, OpenAPI | VERIFIED | 2 transactions; 16 trace events; 2 operations |
+| Static vs observed endpoints | PARTIAL | Literal URLs match. `API + "/path"` stays unresolved, so use runtime capture as the fallback |
+| Native function matching | PARTIAL | 293 symbol pairs; unnamed functions need byte or analyze_function observations |
+| Jev, Codex/Claude workers | NOT_QUALIFIED_LIVE | Mocked tests only; no live receipt |
+
+Windows-unavailable REA lanes (process capture, GDB/Rizin, packet, signal, firmware extraction, Wakaru, pwntools) and the workbench gap-engine and receipt tests (pre-existing Windows failures: an open-file rename and POSIX `fcntl`) are qualified on Linux only.
+
 Use the emitted receipt path for a new promotion review. See the adapter contract for the other pins and the orchestrator command. [Adapter contract](ADAPTER_CONTRACT.md)

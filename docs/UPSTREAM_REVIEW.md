@@ -18,3 +18,16 @@ Mandatory all-resource refresh: follow docs/RESOURCE_FRESHNESS.md at every inves
 
 ## Targeted follow-up 2026-11-25
 Main observed 2bb554e8b05b945b1bf6cfe7d25b9b1ca0b60e5c, two commits ahead of b16df9d6; latest observed GitHub release remains rea-agents-6.10.1. Main CLI oversized Evidence retention changes delivery shape; verify package/runtime and cache privacy/pagination before adoption. See ADVANCED_ANALYSIS.md for other native capabilities. No npm check, runtime test, fork synchronization or full deep review.
+
+## REA 7.0.0 review and host qualification 2026-12-02
+- Reviewer/session: Claude Code 2.1.334 (claude-opus-5-5) on Windows 11, branch architecture/concurrent-gauntlet-runtime. Previous receipt: targeted follow-up 2026-11-25 (main 2bb554e8, release 6.10.1).
+- Upstream main observed: [7d8c7666904d7bee786874a2e3f538ad412e77f3](https://github.com/morluto/rea/commit/7d8c7666904d7bee786874a2e3f538ad412e77f3), 909 commits ahead of 2bb554e8. Latest release: [rea-agents-7.0.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0) (2026-11-30, tag commit fc6867c5). npm `rea-agents` latest: 7.0.0. Installed: 7.0.0, MCP catalog 274 tools, skill reverse-engineer-anything 63, alignment aligned. Owner fork not rechecked.
+- Range reviewed: 7.0.0 release notes, Highlights and the complete BREAKING CHANGES section. The 909-commit source range and post-release main commits were not reviewed.
+- Breaking changes with repository impact:
+  - Omitted `detail` can return a budget summary and retain complete Evidence in REA's private cache (CLI). Impact: scripts/pipeline_runner.py saved a 12 KB summary as `evidence/rea.json`. Disposition: ADOPTED FIX. scripts/rea_evidence.py requests `--detail complete --no-retain`, keeps exact bytes, classifies the record and has REA re-admit the file (semantic identifier re-derived). Tests: tests/test_rea_evidence.py.
+  - Doctor JSON now reports `checks[].classification` (`healthy`). Disposition: runtime_setup.py doctor reads that shape.
+  - Target failure fields (`details.failure_kind`, `retry`), parameter budgets (`details.limit`), kebab-case CLI options, Android/UEFI/Mach-O/ESP-IDF/devicetree/desktop decoder changes: NO IMPACT. No repository code parses them; recheck before adding consumers.
+- Node: rea-agents 7.0.0 requires `^22.23.4 || ^24.22.1 || >=26.12.1`; host Node v24.22.1 satisfies it. Ghidra 12.2 requires JDK 25+ (`application.java.min=25`); host OpenJDK 25.0.5. CI uses Node 22 without REA; REA-dependent tests skip there.
+- Evidence and limitations: docs/qualification/rea-7.0.0.json (owned fixtures only; endpoint comparison and native matching PARTIAL; Linux-only REA lanes BLOCKED on Windows).
+- Replit: not rechecked in this session (BLOCKED for this receipt); the platform remains a candidate per REPLIT.md.
+- Next check: before the next REA execution, compare main beyond 7d8c7666 and any release after 7.0.0; requalify if the installed version differs from the registry pin.
