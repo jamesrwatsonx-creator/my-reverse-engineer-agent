@@ -3,7 +3,7 @@
 
 Five-phase sequence:
 1. scaffold   - create investigation directory and manifest
-2. parallel   - fire REA observation and product-understanding generator concurrently
+2. parallel   - analyze a reviewed local artifact and supplied observation concurrently
 3. research   - second-pass open-source search for each committed gap; collision detection
 4. post       - discarded-data, simultaneous-steps, outside-workflow mining
 5. kit        - emit rebuild_kit.json with receipts, feature options, pre-mortems
@@ -16,6 +16,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import hashlib
+import re
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -23,7 +26,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
-INVESTIGATIONS = Path("investigations")
+INVESTIGATIONS = Path(__file__).resolve().parents[1] / "investigations"
 
 
 def utc_now() -> str:
@@ -31,7 +34,11 @@ def utc_now() -> str:
 
 
 def phase_scaffold(slug: str, target: str) -> Path:
+    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+        raise ValueError("Invalid investigation slug")
     inv = INVESTIGATIONS / slug
+    if inv.exists():
+        raise ValueError("Investigation already exists; preserve existing evidence and use the documented resume workflow")
     inv.mkdir(parents=True, exist_ok=True)
     (inv / "evidence").mkdir(exist_ok=True)
     (inv / "receipts").mkdir(exist_ok=True)
@@ -51,49 +58,84 @@ def phase_scaffold(slug: str, target: str) -> Path:
     return inv
 
 
-def phase_parallel(inv: Path, target: str) -> dict:
-    """Phase 2: REA observation and product-understanding run concurrently."""
-    results = {"rea": None, "product_understanding": None}
+def phase_parallel(inv: Path, target: str, artifact: Path | None = None,
+                   observation: Path | None = None) -> dict:
+    """Run a reviewed local REA input and consume a supplied authorized observation.
 
-    def run_rea():
-        # Prefer a global `rea` (npm i -g rea-agents), then npx, then record BLOCKED.
-        import shutil
-        out = inv / "evidence" / "rea.json"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        cmd = None
-        if shutil.which("rea"):
-            cmd = ["rea", "--help"]
-        elif shutil.which("npx"):
-            cmd = ["npx", "-y", "rea-agents@latest", "--help"]
-        if not cmd:
-            return {"status": "BLOCKED", "reason": "Neither `rea` nor `npx` found on PATH",
-                    "workaround": "Install Node.js 22+ then run: npm install --global rea-agents   (or npx rea-agents setup)"}
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-        # For a real investigation replace --help with the appropriate analyze-* command and target path.
-        result = {"status": "ran" if proc.returncode == 0 else "FAIL",
-                  "command": cmd, "exit_code": proc.returncode,
-                  "stdout": proc.stdout[:1500], "stderr": proc.stderr[:1500]}
-        out.write_text(json.dumps(result, indent=2) + "\n")
+    URL acquisition remains an agent responsibility. No automatic installation,
+    network probing, or assumption that an arbitrary URL is a CLI artifact.
+    """
+    def write_receipt(name, result):
+        path = inv / "receipts" / (name + ".json")
+        path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         return result
 
-    def run_understanding():
-        script = Path("scripts/product_understanding.py")
-        if script.exists():
-            proc = subprocess.run(
-                [sys.executable, str(script), "--slug", inv.name, "--description", target],
-                capture_output=True, text=True, timeout=120,
-            )
-            return {"status": "ran", "exit_code": proc.returncode, "stderr": proc.stderr[:2000]}
-        return {"status": "BLOCKED", "reason": "product_understanding.py missing"}
+    def run_rea():
+        result = {"status": "BLOCKED", "functional_equivalence_verified": False}
+        if artifact is None:
+            result["reason"] = "Supply a reviewed, authorized local JavaScript application artifact via --rea-artifact; URL observation requires the agent's authorized browser workflow."
+            return write_receipt("rea", result)
+        exe = shutil.which("rea")
+        if not exe:
+            result["reason"] = "Installed REA executable unavailable; no automatic installation."
+            return write_receipt("rea", result)
+        if not artifact.exists():
+            result["reason"] = "Local artifact does not exist."
+            return write_receipt("rea", result)
+        cmd = [exe, "analyze-javascript-application", str(artifact.resolve()), "--json"]
+        result["command"] = cmd
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+            result["exit_code"] = proc.returncode
+            if proc.returncode != 0:
+                result.update(status="FAIL", reason="REA returned a nonzero exit code")
+            else:
+                data = json.loads(proc.stdout)
+                if not isinstance(data, dict) or not data:
+                    raise ValueError("Expected nonempty JSON object")
+                # JSON is a candidate evidence artifact, not a verified finding.
+                path = inv / "evidence" / "rea.json"
+                path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+                result.update(status="REVIEW_REQUIRED", evidence=str(path.relative_to(inv)),
+                              sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                              reason="Provider output requires evidence-contract and scope review")
+        except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
+            result.update(status="FAIL", reason=type(exc).__name__)
+        return write_receipt("rea", result)
 
+    def run_understanding():
+        result = {"status": "BLOCKED"}
+        if observation is None:
+            result["reason"] = "No authorized observation supplied; target URL alone is not product evidence."
+            return write_receipt("product_understanding", result)
+        try:
+            data = json.loads(observation.read_text(encoding="utf-8"))
+            from observation_understanding import build_understanding_from_observation
+            understanding = build_understanding_from_observation(data)
+            source = inv / "evidence" / "observation.json"
+            source.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+            path = inv / "product_understanding.json"
+            path.write_text(json.dumps(understanding, indent=2) + "\n", encoding="utf-8")
+            result.update(status="REVIEW_REQUIRED", evidence=str(source.relative_to(inv)),
+                          sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                          output=str(path.relative_to(inv)),
+                          reason="Existing form-oriented classifier is advisory; broader product analysis remains agent work.")
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            result.update(status="FAIL", reason=type(exc).__name__)
+        return write_receipt("product_understanding", result)
+
+    results = {}
     with ThreadPoolExecutor(max_workers=2) as pool:
-        futs = {pool.submit(run_rea): "rea", pool.submit(run_understanding): "product_understanding"}
-        for fut in as_completed(futs):
-            key = futs[fut]
+        futures = {pool.submit(run_rea): "rea", pool.submit(run_understanding): "product_understanding"}
+        for future in as_completed(futures):
+            name = futures[future]
             try:
-                results[key] = fut.result()
+                results[name] = future.result()
             except Exception as exc:
-                results[key] = {"status": "ERROR", "error": str(exc)}
+                results[name] = write_receipt(name, {"status": "FAIL", "reason": type(exc).__name__})
+    results["product_evolution"] = write_receipt("product_evolution", {
+        "status": "BLOCKED", "reason": "Historical source investigation is not implemented in this runner."
+    })
     return results
 
 
@@ -177,6 +219,8 @@ def phase_kit(inv: Path, manifest: dict, parallel_results: dict, research: list,
         "feature_options": manifest.get("feature_options", []),
         "efficiency_improvements": manifest.get("efficiency_improvements", []),
         "ux_consolidation_options": manifest.get("ux_consolidation_options", []),
+        "status": "PARTIAL",
+        "functional_equivalence_verified": False,
         "pre_mortem_required": True,
         "review_gate": "human_required_before_build_phase",
     }
@@ -190,7 +234,9 @@ def phase_kit(inv: Path, manifest: dict, parallel_results: dict, research: list,
     path = inv / "rebuild_kit.json"
     path.write_text(json.dumps(kit, indent=2))
     manifest["phases_completed"].append("kit")
-    manifest["completed_at"] = utc_now()
+    manifest["status"] = "PARTIAL"
+    manifest["functional_equivalence_verified"] = False
+    manifest["kit_emitted_at"] = utc_now()
     (inv / "manifest.json").write_text(json.dumps(manifest, indent=2))
     return path
 
@@ -199,15 +245,17 @@ def main():
     if sys.argv[1:] == ["--demo"]:
         from demo_runtime import run
         raise SystemExit(run())
-    parser = argparse.ArgumentParser(description="Run the full reverse-engineering pipeline")
+    parser = argparse.ArgumentParser(description="Run a bounded partial investigation pipeline")
     parser.add_argument("--slug", required=True, help="Investigation slug")
     parser.add_argument("--target", required=True, help="Target application or URL")
+    parser.add_argument("--rea-artifact", type=Path, help="Reviewed authorized local JavaScript application artifact")
+    parser.add_argument("--observation", type=Path, help="Reviewed sanitized observation JSON")
     args = parser.parse_args()
 
     inv = phase_scaffold(args.slug, args.target)
     print(f"[1/5] scaffolded {inv}")
 
-    parallel = phase_parallel(inv, args.target)
+    parallel = phase_parallel(inv, args.target, args.rea_artifact, args.observation)
     print(f"[2/5] parallel REA + understanding: { {k: v.get('status') for k, v in parallel.items()} }")
 
     manifest = json.loads((inv / "manifest.json").read_text())
@@ -219,8 +267,9 @@ def main():
 
     kit_path = phase_kit(inv, manifest, parallel, research, post)
     print(f"[5/5] rebuild kit emitted: {kit_path}")
-    print("Review gate: human approval required before build phase.")
+    print("PARTIAL: review required; no functional equivalence claimed.")
+    return 2
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
